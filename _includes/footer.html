@@ -1,0 +1,32 @@
+<footer class="site-footer">
+  <div class="footer-bar">
+    <div class="fb-brand">
+      <div class="wm">{{ site.title }}</div>
+      <div class="by">
+        <span class="cc">&copy; {{ site.time | date: "%Y" }} {{ site.title }}</span>
+        <span class="cc">Design inspired by <a href="https://claude.dev">claude.dev</a></span>
+      </div>
+    </div>
+    <div class="footer-col fcol-5">
+      <h2 class="fh">Pages</h2>
+      <ul>
+        {%- for item in site.data.nav %}{% unless item.external %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.label | escape }}</a></li>
+        {%- endunless %}{% endfor %}
+      </ul>
+    </div>
+    <div class="footer-col fcol-7">
+      <h2 class="fh">Elsewhere</h2>
+      <ul>
+        {%- for item in site.data.links %}
+        <li><a href="{{ item.url | escape }}">{{ item.label | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div class="fnews">
+      <h2 class="fh">Email</h2>
+      <a class="fn-row" href="mailto:{{ site.email }}"><span>{{ site.email }}</span>{% include icon.html name="arrow-e" class="fn-arr" %}</a>
+      <p class="fn-note">Primary address. The others are listed on the <a href="{{ '/' | relative_url }}#email">About</a> page.</p>
+    </div>
+  </div>
+</footer>

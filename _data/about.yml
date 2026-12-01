@@ -1,0 +1,42 @@
+# Content of the About page.
+#
+# Keep the double quotes around every value: they make punctuation such as
+# ":" safe. Text may contain Markdown links, written [text](https://...).
+# "icon" is the name of a pixel icon from _dev/icons.txt.
+
+intro:
+  chips:
+    - "Postdoc"
+    - "KU Leuven"
+  title: "Hi! My name is Jingkun Qiu (仇竞昆)."
+  text: "I am a Postdoc at [KU Leuven](https://www.kuleuven.be/wieiswie/en/person/00187394) under the supervision of Professor [Ingrid Van Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)."
+
+education:
+  - date: "Jun 2026"
+    icon: "cap"
+    title: "Ph.D. in Statistics at [Peking University](https://www.gsm.pku.edu.cn/statistic/)"
+    text: "Under the supervision of Professor [Song Xi Chen (陈松蹊)](https://www.songxichen.com)"
+
+  - date: "Jun 2021"
+    icon: "book"
+    title: "B.Sc. in Statistics at [Xiamen University](https://stats.xmu.edu.cn/)"
+
+interests:
+  - title: "Limit theorems"
+    icon: "infinity"
+
+  - title: "High dimensional statistical inference"
+    icon: "tesseract"
+
+  - title: "Statistical theory for climate change studies"
+    icon: "thermo"
+
+emails:
+  - address: "jingkun.qiu@kuleuven.be"
+    note: "Primary"
+
+  - address: "jkqiu@stu.pku.edu.cn"
+    note: "Valid until Dec 2026"
+
+  - address: "jkqiu@stu.xmu.edu.cn"
+    note: "Permanent"

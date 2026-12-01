@@ -1,0 +1,49 @@
+# Presentations, newest first.
+#
+# Keep the double quotes around every value: they make punctuation such as
+# ":" safe.
+#
+#   date      shown in the date column
+#   event     name of the conference
+#   url       (optional) link for the conference
+#   location  city and country
+#   session   session name. A session with "Invited" in its name is filed
+#             under the Invited tab, one with "Contributed" under Contributed.
+#   title     title of the talk
+#   featured  (optional) true for the one talk shown large at the top
+
+- date: "Aug 2–7, 2025"
+  event: "Joint Statistical Meetings"
+  url: "https://ww2.amstat.org/meetings/jsm/2025/index.cfm"
+  location: "Nashville, USA"
+  session: "Contributed Session: Advances in Statistical Inference"
+  title: "Optimally Adaptive Test for High Dimensional Hypotheses via Minimax Deficiency."
+  featured: true
+
+- date: "Jul 11–13, 2025"
+  event: "Joint Conference on Statistics and Data Science in China"
+  url: "https://www.jconf-sds.com/en/web/index/25705"
+  location: "Hangzhou, China"
+  session: "Invited Session IS095: Advanced Statistical Methods in Geophysics"
+  title: "Effects of Spatial Dependence and Non-Gaussianity on Errors-in-Variables Regression Models."
+
+- date: "Jul 12–14, 2024"
+  event: "Joint Conference on Statistics and Data Science in China"
+  url: "https://jcsds2024.scimeeting.cn"
+  location: "Kunming, China"
+  session: "Contributed Session CS03: High-Dimensional Statistical Inference"
+  title: "Beyond Detection Boundary: Minimax Deficiency for Two-Sample Mean Tests in High Dimensions."
+
+- date: "Jul 6–8, 2024"
+  event: "IMS China Meeting"
+  url: "https://conferences.koushare.com/2024IMS"
+  location: "Yinchuan, China"
+  session: "Contributed Session CS015: High Dimensional Statistical Inference"
+  title: "Beyond Detection Boundary: Minimax Deficiency for Two-Sample Mean Tests in High Dimensions."
+
+- date: "Jun 28–30, 2024"
+  event: "ICSA China Conference"
+  url: "https://icsa.zuel.edu.cn"
+  location: "Wuhan, China"
+  session: "Invited Session 24CHI37: High-Dimensional Data Analysis and Variable Selection"
+  title: "Self-Normalized Cramér Type Moderate Deviation Theorem for Gaussian Approximation."

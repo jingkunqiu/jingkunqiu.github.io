@@ -1,0 +1,88 @@
+---
+layout: default
+title: Presentations
+description: "Conference presentations by Jingkun Qiu (仇竞昆)."
+photo:
+  src: /29-p.jpg
+  width: 1440
+  height: 960
+  alt: "Speaker in a white T-shirt holding a microphone and a slide clicker during a talk at JCSDS."
+---
+{%- comment %} Content comes from _data/presentations.yml. {% endcomment -%}
+{%- assign talks = site.data.presentations -%}
+{%- assign lead = talks | where: "featured", true | first -%}
+{%- assign i = 1 -%}
+
+{%- comment %}
+  Work out which talk types are in use, to build the filter tabs:
+  invited first, then contributed, then anything else.
+{% endcomment -%}
+{%- assign type_list = "" -%}
+{%- for item in talks -%}
+  {%- capture type %}{% include talk-type.html talk=item %}{% endcapture -%}
+  {%- assign type_list = type_list | append: type | append: "," -%}
+{%- endfor -%}
+{%- assign all_types = type_list | split: "," -%}
+{%- assign preferred = "invited,contributed" | split: "," -%}
+{%- assign tab_list = "" -%}
+{%- for t in preferred -%}
+  {%- if all_types contains t %}{% assign tab_list = tab_list | append: t | append: "," %}{% endif -%}
+{%- endfor -%}
+{%- assign rest = all_types | uniq | sort -%}
+{%- for t in rest -%}
+  {%- unless preferred contains t %}{% assign tab_list = tab_list | append: t | append: "," %}{% endunless -%}
+{%- endfor -%}
+{%- assign types = tab_list | split: "," -%}
+
+<div class="list-top stag" style="--i:{{ i }}">
+  <h1 class="tabs"><span class="on">Presentations</span></h1>
+  <p class="list-aside" data-count>{{ talks | size }} talks</p>
+  {%- if types.size > 1 %}
+  <div class="tabs filters" data-tabs hidden>
+    <button type="button" class="on" data-filter="all" aria-pressed="true">All <span class="n">{{ talks | size }}</span></button>
+    {%- for t in types %}
+    {%- assign n = 0 -%}
+    {%- for x in all_types %}{% if x == t %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+    <button type="button" data-filter="{{ t }}" aria-pressed="false">{{ t | capitalize }} <span class="n">{{ n }}</span></button>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</div>
+
+<ul class="list talks" role="list">
+  {%- if lead %}
+  {%- assign i = i | plus: 1 %}
+  {%- capture type %}{% include talk-type.html talk=lead %}{% endcapture %}
+  {%- assign icon_name = "screen" %}{% if type == "invited" %}{% assign icon_name = "mic" %}{% endif %}
+  <li class="feat stag" style="--i:{{ i }}" data-type="{{ type }}">
+    <div class="feat-tile">{% include icon.html name=icon_name %}</div>
+    <div class="feat-body">
+      <div class="feat-meta">
+        <span class="chips"><span class="chip solid">{{ lead.date | escape }}</span><span class="chip">{{ type | capitalize }}</span></span>
+        <span class="feat-side">{{ lead.location | escape }}</span>
+      </div>
+      <p class="feat-title">{{ lead.title | escape }}</p>
+      <div class="feat-by">
+        <p>{% if lead.url %}<a href="{{ lead.url | escape }}">{{ lead.event | escape }}</a>{% else %}{{ lead.event | escape }}{% endif %}</p>
+        <p class="dim">{{ lead.session | escape }}</p>
+      </div>
+    </div>
+  </li>
+  {%- endif %}
+  {%- for item in talks %}
+  {%- unless item.featured %}
+  {%- assign i = i | plus: 1 %}
+  {%- capture type %}{% include talk-type.html talk=item %}{% endcapture %}
+  {%- assign icon_name = "screen" %}{% if type == "invited" %}{% assign icon_name = "mic" %}{% endif %}
+  <li class="row has-meta stag" style="--i:{{ i }}" data-type="{{ type }}">
+    <div class="row-when">{% include icon.html name=icon_name %}<span class="row-date">{{ item.date | escape }}</span></div>
+    <div class="row-body">
+      <p class="row-title">{{ item.title | escape }}</p>
+      <p class="row-sub">{% if item.url %}<a href="{{ item.url | escape }}">{{ item.event | escape }}</a>{% else %}{{ item.event | escape }}{% endif %}</p>
+      <p class="row-sub dim">{{ item.session | escape }}</p>
+    </div>
+    <div class="row-meta">{{ item.location | escape }}</div>
+  </li>
+  {%- endunless %}
+  {%- endfor %}
+</ul>

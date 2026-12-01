@@ -1,2 +1,21 @@
-layout: page
-title: Jingkun Qiu
+# Site-wide settings. Page content lives in _data/ (see README.md).
+
+title: "Jingkun Qiu"
+title_zh: "仇竞昆"
+tagline: "Postdoc at KU Leuven."
+description: >-
+  Jingkun Qiu (仇竞昆) is a Postdoc at KU Leuven. Research interests: limit
+  theorems, high dimensional statistical inference, and statistical theory for
+  climate change studies.
+email: "jingkun.qiu@kuleuven.be"
+url: "https://jingkunqiu.github.io"
+baseurl: ""
+
+# The design is in _layouts/, _includes/ and assets/, not in a GitHub Pages theme.
+theme: null
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

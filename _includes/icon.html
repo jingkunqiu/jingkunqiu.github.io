@@ -1,0 +1,7 @@
+{%- assign icon = site.data.icons[include.name] | default: site.data.icons.dot -%}
+<svg class="pxg{% if include.class %} {{ include.class }}{% endif %}" viewBox="0 0 {{ icon.w }} {{ icon.h }}" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="{{ icon.d }}"/></svg>
+{%- comment -%}
+  Draws a pixel icon from _data/icons.yml.
+  Usage: {% include icon.html name="mail" class="optional-class" %}
+  (This comment sits last so that the include leaves no stray whitespace.)
+{%- endcomment -%}

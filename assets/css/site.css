@@ -1,0 +1,1272 @@
+/* ==========================================================================
+   Jingkun Qiu, personal homepage.
+
+   The visual language follows claude.dev: warm paper, near-black ink, one
+   terracotta accent, a 12-column grid, monospace labels, hairline-ruled rows
+   and pixel icons. Everything here is hand-written for this site.
+
+   Contents
+     1. Fonts            6. Lists                      11. Motion
+     2. Tokens           7. Featured block             12. Responsive
+     3. Base             8. Rows, sections, figure     13. Print
+     4. Navigation       9. Footer
+     5. Page frame      10. Small parts
+   ========================================================================== */
+
+/* 1. Fonts ------------------------------------------------------------------
+   Self-hosted, SIL Open Font License 1.1 (licences in assets/fonts/). */
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../fonts/figtree-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* 2. Tokens ----------------------------------------------------------------- */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #faf9f5;
+  --panel: #edeae2;
+  --ink: #141413;
+  --ink-2: #4c4b45;
+  --ink-3: #73726b;
+  --ink-4: #a8a69d;
+  --accent: #c15f3c;
+  --paper: #141413; /* solid chips and buttons */
+  --line: rgb(20 20 19 / 0.22);
+  --line-soft: rgb(20 20 19 / 0.11);
+
+  /* Chinese text falls through to the reader's system font. */
+  --cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+    "Noto Sans SC", "Source Han Sans SC", "WenQuanYi Micro Hei";
+  --sans: "Figtree", var(--cjk), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", var(--cjk), monospace;
+
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --gutter: 2rem;
+  --pxg: 32px; /* size of a row icon */
+  --tile: 96px; /* size of the icon in a featured block */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --panel: #121110;
+    --ink: #faf9f5;
+    --ink-2: #b0aea5;
+    --ink-3: #87867f;
+    --ink-4: #5e5d59;
+    --accent: #d97757;
+    --paper: #faf9f5;
+    --line: rgb(250 249 245 / 0.16);
+    --line-soft: rgb(250 249 245 / 0.09);
+  }
+}
+
+/* 3. Base ------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 112.5%;
+  overflow-x: clip;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--ink-4) var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Links inside running text. */
+.feat-by a,
+.row-title a,
+.row-sub a,
+.fn-note a,
+.cc a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.12s, text-decoration-color 0.12s;
+}
+
+.feat-by a:hover,
+.row-title a:hover,
+.row-sub a:hover,
+.fn-note a:hover,
+.cc a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+/* Pixel icons (see _includes/icon.html). */
+.pxg {
+  display: block;
+  flex: none;
+  width: var(--pxg);
+  height: var(--pxg);
+  fill: currentColor;
+}
+
+.skip {
+  position: absolute;
+  top: -100px;
+  left: var(--gutter);
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--paper);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+/* 4. Navigation -------------------------------------------------------------- */
+
+.nav {
+  position: relative;
+  z-index: 20;
+  padding: 14px 0;
+}
+
+.nav-in {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  min-height: 67px; /* 22px of padding above a 45px row */
+  padding: 22px var(--gutter) 0;
+}
+
+.nav-brand {
+  grid-column: 1;
+  display: inline-flex;
+  width: max-content;
+  color: var(--accent);
+}
+
+.mark {
+  display: block;
+  width: 54px;
+  height: 38px;
+  fill: currentColor;
+}
+
+.nav-links {
+  display: contents;
+}
+
+.nav-links a,
+.nav-panel a {
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+}
+
+.nav-links a:nth-child(1) {
+  grid-column: 3;
+}
+
+.nav-links a:nth-child(2) {
+  grid-column: 5;
+}
+
+.nav-links a:nth-child(3) {
+  grid-column: 7;
+}
+
+.nav-links a:nth-child(4) {
+  grid-column: 9;
+}
+
+/* The key hints are set lighter in weight, not in colour, to stay legible. */
+.nav-links .k {
+  margin-right: 6px;
+  font-weight: 300;
+  transition: color 0.15s;
+}
+
+.nav-links a.on,
+.nav-links a:hover {
+  color: var(--ink);
+}
+
+.nav-links a.on .k,
+.nav-links a:hover .k {
+  color: var(--ink-2);
+}
+
+.nav .ext {
+  --pxg: 7px;
+  margin-left: 7px;
+}
+
+.nav-cta {
+  grid-column: 11 / 13;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 36px;
+  padding: 8px 16px;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.btn.solid {
+  background: var(--paper);
+  color: var(--bg);
+  box-shadow: 0 0 0 0 var(--paper);
+}
+
+.btn.solid:hover {
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+.nav-burger {
+  display: none;
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-right: -7px;
+}
+
+.nav-burger i {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  height: 2px;
+  background: var(--ink);
+  transition: transform 0.25s var(--ease-out), opacity 0.2s;
+}
+
+.nav-burger i:nth-child(1) {
+  top: 11px;
+}
+
+.nav-burger i:nth-child(2) {
+  top: 17px;
+}
+
+.nav-burger i:nth-child(3) {
+  top: 23px;
+}
+
+.nav.menu-open .nav-burger i:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav.menu-open .nav-burger i:nth-child(2) {
+  opacity: 0;
+}
+
+.nav.menu-open .nav-burger i:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.nav-panel {
+  display: none;
+}
+
+.nav-panel a {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.nav-panel .k {
+  margin-right: 8px;
+  color: var(--ink-3);
+  font-weight: 300;
+}
+
+.nav-panel a.on {
+  color: var(--ink);
+}
+
+/* 5. Page frame -------------------------------------------------------------- */
+
+.wrap {
+  flex: 1;
+  padding: 0 var(--gutter);
+}
+
+.below {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+}
+
+/* Left rail: the name, kept in view while the page scrolls. */
+.rail {
+  grid-column: 1 / 4;
+  position: sticky;
+  top: 2rem;
+  margin-top: 4rem;
+}
+
+.wm {
+  font-family: var(--mono);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.wm a {
+  display: block;
+  width: fit-content;
+}
+
+.wm-en {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.wm-zh {
+  display: block;
+  margin-top: 0.55rem;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+}
+
+.wm-caret {
+  display: none;
+}
+
+.rail-sub {
+  margin-top: 1rem;
+  padding-right: 40px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+/* Right column: the content of the page. */
+.col {
+  grid-column: 5 / 13;
+  min-width: 0;
+}
+
+.list-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 2rem;
+  margin-top: 4rem;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.tabs {
+  display: flex;
+  gap: 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tabs > * {
+  padding: 2px 0;
+  color: var(--ink-3);
+  letter-spacing: inherit;
+  text-transform: inherit;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.tabs button:hover {
+  color: var(--ink-2);
+}
+
+.tabs .on {
+  color: var(--ink);
+}
+
+.tabs .n {
+  margin-left: 2px;
+  font-weight: 300;
+}
+
+.tabs .on .n {
+  color: var(--ink-2);
+}
+
+.list-aside {
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.list-aside.keys-hint {
+  text-transform: none;
+}
+
+/* 6. Lists -------------------------------------------------------------------
+   A list is one grid shared by its featured block and its rows, so the icon
+   and date column lines up down the page. That column is two of the eight
+   tracks of the content column, or wider when a date needs the room. */
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(25%, max-content) minmax(0, 1fr) auto;
+}
+
+.feat,
+.row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 25% minmax(0, 1fr) auto; /* without subgrid support */
+  grid-template-columns: subgrid;
+  position: relative;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-soft);
+  transition: opacity 0.25s;
+}
+
+/* Reading aid: the entry under the pointer stays, the others step back. */
+@media (hover: hover) {
+  .list:hover > :not(:hover) {
+    opacity: 0.35;
+  }
+
+  /* Redraw the rule above the hovered entry, which belongs to a dimmed one. */
+  .list > :hover::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: color-mix(in srgb, var(--ink) 11%, var(--bg));
+  }
+}
+
+/* 7. Featured block ---------------------------------------------------------- */
+
+.feat {
+  align-items: center;
+}
+
+.feat-tile {
+  grid-column: 1;
+  place-self: start;
+  padding: calc(var(--tile) / 8);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.feat-tile .pxg {
+  --pxg: var(--tile);
+}
+
+.feat-body {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: calc(var(--tile) * 1.25);
+}
+
+.feat-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+.chips {
+  display: flex;
+  font-size: 0.75rem;
+}
+
+.chip {
+  padding: 2px 8px;
+  border: 1px solid var(--line-soft);
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.chip.solid {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--bg);
+}
+
+.feat-side {
+  margin-left: auto;
+}
+
+.feat-title {
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.feat-by {
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* 8. Rows, sections, figure -------------------------------------------------- */
+
+.row {
+  align-items: start;
+}
+
+.row-when {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  padding-right: 24px;
+  white-space: nowrap;
+}
+
+.row-when .pxg {
+  margin: 0 24px 0 4px;
+  color: var(--ink-3);
+}
+
+.row-date,
+.row-meta {
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.row-body {
+  grid-column: 2 / -1;
+  min-width: 0;
+  padding-right: 28px;
+}
+
+.row.has-meta .row-body {
+  grid-column: 2;
+}
+
+.row-meta {
+  grid-column: 3;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.row-title {
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.row-sub {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.row-sub + .row-sub {
+  margin-top: 0;
+}
+
+/* Centre the first line of text against the icon. */
+@supports (margin-top: 1lh) {
+  .row-title,
+  .row-meta {
+    margin-top: calc((var(--pxg) - 1lh) / 2);
+  }
+}
+
+.sec {
+  margin-top: 72px;
+}
+
+.sec-lbl {
+  margin-bottom: 1.5rem;
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.sec .list {
+  border-top: 1px solid var(--line-soft);
+}
+
+.shot {
+  margin-top: 72px;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+}
+
+.shot img {
+  width: 100%;
+}
+
+.shot figcaption {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* 9. Footer ------------------------------------------------------------------ */
+
+.site-footer {
+  margin-top: 80px;
+}
+
+.footer-bar {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  padding: 44px var(--gutter) 54px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.fb-brand {
+  grid-column: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.fb-brand .wm {
+  font-size: 1.25rem;
+}
+
+.fb-brand .by {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 60px;
+}
+
+.cc {
+  color: var(--ink-3);
+  font-size: 0.625rem;
+  line-height: 16px;
+}
+
+.fcol-5 {
+  grid-column: 5 / 7;
+}
+
+.fcol-7 {
+  grid-column: 7 / 9;
+}
+
+.fnews {
+  grid-column: 9 / 13;
+}
+
+.fh {
+  margin-bottom: 12px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-col a {
+  display: block;
+  width: fit-content;
+  line-height: 1.6;
+  white-space: nowrap;
+  transition: opacity 0.25s;
+}
+
+.footer-bar:has(.footer-col a:hover) .footer-col a:not(:hover) {
+  opacity: 0.35;
+}
+
+.fn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+  transition: border-color 0.12s;
+}
+
+.fn-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fn-row:hover,
+.fn-row:focus-visible {
+  border-color: var(--ink-2);
+}
+
+.fn-arr {
+  --pxg: 14px;
+  height: 10px;
+  color: var(--ink-3);
+  transition: color 0.12s;
+}
+
+.fn-row:hover .fn-arr {
+  color: var(--ink);
+}
+
+.fn-note {
+  max-width: 506px;
+  margin-top: 10px;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* 10. Small parts ------------------------------------------------------------ */
+
+/* Chinese names set beside their English form. */
+.zh {
+  margin-left: 0.2em;
+  color: var(--ink-3);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.addr {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.dim {
+  color: var(--ink-3);
+}
+
+/* 11. Motion ----------------------------------------------------------------- */
+
+/* Content rises into place in reading order; --i is the position. */
+.stag {
+  animation: stag-in 0.5s var(--ease-out)
+    calc(var(--stag-at, 90ms) + var(--i, 0) * 70ms) backwards;
+}
+
+@keyframes stag-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Rows that come back after a filter change. */
+.pop {
+  animation: stag-in 0.45s var(--ease-out) calc(var(--p, 0) * 60ms) backwards;
+}
+
+/* First page of a visit: the name is typed out and the mark is stacked. */
+.intro {
+  --type: calc(var(--n, 11) * 55ms);
+  --stag-at: 820ms;
+}
+
+.intro .wm-en {
+  overflow: hidden;
+  width: calc(var(--n, 11) * 1ch);
+  animation: wm-type calc(var(--n, 11) * 55ms) steps(var(--n, 11), end) 140ms backwards;
+}
+
+@keyframes wm-type {
+  from {
+    width: 0;
+  }
+}
+
+.intro .wm-caret {
+  display: inline-block;
+  width: 0.52em;
+  height: 0.86em;
+  margin-left: 4px;
+  background: var(--ink);
+  transform: translateY(0.08em);
+  animation: wm-caret 1.5s step-end forwards;
+}
+
+@keyframes wm-caret {
+  0%,
+  52% {
+    opacity: 1;
+  }
+
+  64% {
+    opacity: 0;
+  }
+
+  76% {
+    opacity: 1;
+  }
+
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.intro .wm-zh {
+  animation: stag-in 0.5s var(--ease-out) 760ms backwards;
+}
+
+.intro .mark rect,
+.nav-brand:hover .mark rect {
+  animation: mark-drop 0.42s var(--ease-out) calc(var(--d, 0) * 32ms) backwards;
+}
+
+@keyframes mark-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+/* A soft cross-fade between pages, where the browser supports it. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+
+  .intro .wm-en {
+    width: auto;
+  }
+
+  .intro .wm-caret {
+    display: none;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* 12. Responsive -------------------------------------------------------------
+   Three widths: wide (the grid above), narrow desktop, and one column. */
+
+/* Narrow desktop: on the talks list the place moves under the date, which
+   leaves the title the full width of its column. */
+@media (min-width: 1081px) and (max-width: 1319px) {
+  .talks .row {
+    grid-template-rows: auto 1fr;
+  }
+
+  .talks .row.has-meta .row-body {
+    grid-column: 2 / -1;
+    grid-row: 1 / span 2;
+  }
+
+  .talks .row-meta {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 0;
+    padding: 0 24px 0 60px;
+    text-align: left;
+  }
+}
+
+/* One column: the links fold into a menu and the rail sits above the content. */
+@media (max-width: 1080px) {
+  .nav-in {
+    display: flex;
+    gap: 12px;
+    min-height: 45px;
+    padding: 0 var(--gutter);
+  }
+
+  .nav-brand {
+    margin-right: auto;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-burger {
+    display: block;
+  }
+
+  .nav.menu-open .nav-panel {
+    display: block;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    padding: 10px var(--gutter) 16px;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--bg);
+  }
+
+  /* Without JavaScript the menu cannot open, so show the links. */
+  html:not(.js) .nav-burger {
+    display: none;
+  }
+
+  html:not(.js) .nav-panel {
+    display: block;
+    padding: 10px var(--gutter) 0;
+  }
+
+  .keys-hint {
+    display: none;
+  }
+
+  .below,
+  .list {
+    display: block;
+  }
+
+  .rail {
+    position: static;
+  }
+
+  .rail-sub {
+    max-width: 560px;
+    padding: 0;
+  }
+
+  .feat {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem 0;
+    --tile: 48px;
+  }
+
+  .feat-tile {
+    align-self: flex-start;
+    margin-bottom: 1rem;
+    padding: calc(var(--tile) * 3 / 16);
+  }
+
+  .feat-body {
+    min-height: 0;
+  }
+
+  .feat-title {
+    line-height: 1.3;
+  }
+
+  .feat-side {
+    margin-left: 0;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 1rem;
+    padding: 1rem 0 1rem calc(var(--pxg) + 1rem);
+  }
+
+  .row-when {
+    display: contents;
+  }
+
+  .row-when .pxg {
+    position: absolute;
+    top: calc(1rem + 4px);
+    left: 0;
+    margin: 0;
+  }
+
+  .row-body,
+  .row.has-meta .row-body {
+    flex: 0 0 100%;
+    padding: 0;
+  }
+
+  .row-date {
+    order: 1;
+  }
+
+  .row-meta {
+    order: 2;
+    text-align: left;
+  }
+
+  .row-title,
+  .row-meta {
+    margin-top: 0;
+  }
+
+  .sec,
+  .shot {
+    margin-top: 56px;
+  }
+
+  .footer-bar {
+    row-gap: 34px;
+  }
+
+  .fb-brand {
+    display: contents;
+  }
+
+  .fb-brand .wm {
+    grid-column: 1 / -1;
+    order: -2;
+  }
+
+  .fb-brand .by {
+    grid-column: 1 / -1;
+    order: 99;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fcol-5 {
+    grid-column: 1 / 5;
+  }
+
+  .fcol-7 {
+    grid-column: 5 / 9;
+  }
+
+  .fnews {
+    grid-column: 9 / 13;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 1.5rem;
+  }
+
+  .nav {
+    padding: 12px 0;
+  }
+
+  .btn {
+    font-size: 15px;
+  }
+
+  .site-footer {
+    margin-top: 56px;
+  }
+
+  .footer-bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 1.5rem;
+    padding: 36px var(--gutter) 44px;
+  }
+
+  .fcol-5,
+  .fcol-7 {
+    grid-column: auto;
+  }
+
+  .fnews {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 13. Print ------------------------------------------------------------------ */
+
+@media print {
+  .nav,
+  .site-footer,
+  .skip,
+  .keys-hint,
+  .filters {
+    display: none !important;
+  }
+
+  .stag,
+  .intro * {
+    animation: none !important;
+  }
+
+  .below {
+    display: block;
+  }
+
+  .rail {
+    position: static;
+    margin-top: 0;
+  }
+
+  .row,
+  .feat,
+  .shot {
+    break-inside: avoid;
+  }
+}

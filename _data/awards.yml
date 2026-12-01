@@ -1,0 +1,37 @@
+# Awards, in the order they are shown.
+#
+# Keep the double quotes around every value: they make punctuation such as
+# ":" safe.
+#
+#   year      shown in the date column
+#   title     name of the award
+#   title_zh  (optional) Chinese name, shown after the title
+#   org       awarding body
+#   url       (optional) link for the awarding body
+#   icon      (optional) pixel icon from _dev/icons.txt; "medal" if left out
+#   featured  (optional) true for the one award shown large at the top
+
+- year: "2025"
+  title: "Hannan Graduate Student Travel Award"
+  org: "Institute of Mathematical Statistics"
+  url: "https://imstat.org/2025/05/15/ims-travel-awards-2025-meet-the-winners"
+  icon: "trophy"
+  featured: true
+
+- year: "2020 & 2025"
+  title: "National Scholarship"
+  title_zh: "国家奖学金"
+  org: "Ministry of Education of the People's Republic of China"
+  icon: "star"
+
+- year: "2025"
+  title: "Ph.D. Student Presidential Scholarship"
+  title_zh: "博士研究生校长奖学金"
+  org: "Peking University"
+  icon: "medal"
+
+- year: "2025"
+  title: "Outstanding Teaching Assistant"
+  title_zh: "优秀助教"
+  org: "Guanghua School of Management, Peking University"
+  icon: "board"

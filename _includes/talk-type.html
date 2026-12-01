@@ -1,0 +1,14 @@
+{%- comment -%}
+  Prints the type of a talk: its "type" field if it has one, otherwise
+  worked out from the session name.
+  Usage: {% capture type %}{% include talk-type.html talk=item %}{% endcapture %}
+{%- endcomment -%}
+{%- if include.talk.type -%}
+  {{- include.talk.type | downcase | strip -}}
+{%- elsif include.talk.session contains "Invited" -%}
+  invited
+{%- elsif include.talk.session contains "Contributed" -%}
+  contributed
+{%- else -%}
+  other
+{%- endif -%}

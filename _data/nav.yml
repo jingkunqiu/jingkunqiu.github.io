@@ -1,0 +1,19 @@
+# The four links in the top bar, in order. "key" is the keyboard shortcut.
+# Layout note: the top bar is designed for exactly four links.
+
+- key: "1"
+  label: "About"
+  url: "/"
+
+- key: "2"
+  label: "Publications"
+  url: "https://scholar.google.com/citations?user=5B0mXiQAAAAJ"
+  external: true
+
+- key: "3"
+  label: "Awards"
+  url: "/awards.html"
+
+- key: "4"
+  label: "Presentations"
+  url: "/presentations.html"

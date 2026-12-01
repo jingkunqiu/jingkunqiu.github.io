@@ -1,0 +1,14 @@
+{%- assign heights = "1,2,4,5,4,2,1" | split: "," -%}
+<svg class="mark" viewBox="0 0 54 38" width="54" height="38" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+{%- for h in heights -%}
+  {%- assign col = forloop.index0 -%}
+  {%- assign count = h | plus: 0 -%}
+  {%- for row in (1..count) -%}
+    <rect x="{{ col | times: 8 }}" y="{{ row | times: -8 | plus: 40 }}" width="6" height="6" style="--d:{{ row | plus: col }}"/>
+  {%- endfor -%}
+{%- endfor -%}
+</svg>
+{%- comment -%}
+  The site mark: a histogram built from squares, like balls settling in a
+  Galton board. Seven columns, 6 x 6 squares on an 8 unit pitch.
+{%- endcomment -%}
