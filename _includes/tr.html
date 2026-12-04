@@ -1,0 +1,29 @@
+{%- comment -%}
+  Prints one field of a data entry in the language of the page.
+  On Chinese pages it prints <key>_zh when the entry has one, else <key>.
+    item  the entry, e.g. one award
+    key   the field, e.g. "title"
+    md    true when the field may contain Markdown links
+    en    false to leave an English fallback on a Chinese page unmarked
+          (by default it is marked lang="en")
+  Usage: {% include tr.html item=award key="title" en=true %}
+{%- endcomment -%}
+{%- assign tr_key = include.key -%}
+{%- assign tr_key_zh = tr_key | append: "_zh" -%}
+{%- assign tr_value = include.item[tr_key] -%}
+{%- assign tr_fallback = true -%}
+{%- assign tr_zh = include.item[tr_key_zh] | default: "" | strip -%}
+{%- if page.lang == "zh" and tr_zh != "" -%}
+  {%- assign tr_value = tr_zh -%}
+  {%- assign tr_fallback = false -%}
+{%- endif -%}
+{%- if include.md -%}
+  {%- assign tr_out = tr_value | markdownify | remove: "<p>" | remove: "</p>" | strip -%}
+{%- else -%}
+  {%- assign tr_out = tr_value | escape -%}
+{%- endif -%}
+{%- if page.lang == "zh" and tr_fallback and include.en != false -%}
+<span lang="en">{{ tr_out }}</span>
+{%- else -%}
+{{ tr_out }}
+{%- endif -%}

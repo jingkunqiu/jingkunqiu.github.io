@@ -1,0 +1,72 @@
+{%- comment %} The Talks page, in either language. Content comes from _data/presentations.yml. {% endcomment -%}
+{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign talks = site.data.presentations -%}
+{%- include lead-index.html items=talks -%}
+{%- assign i = 1 -%}
+{%- assign type_list = "" -%}
+{%- for item in talks -%}
+  {%- capture type %}{% include talk-type.html talk=item %}{% endcapture -%}
+  {%- assign type_list = type_list | append: type | append: "," -%}
+{%- endfor -%}
+{%- assign types = type_list | split: "," -%}
+{%- include filter-leads.html types=type_list lead_index=lead_index -%}
+
+<div class="list-top stag" style="--i:{{ i }}">
+  <h1 class="tabs"><span class="on">{{ page.title }}</span></h1>
+  <p class="list-aside" data-count>{{ talks | size }} {{ L.count.presentations }}</p>
+  {%- include filter-tabs.html items=talks types=type_list order="invited,contributed,workshop" label=L.filter_talks %}
+</div>
+
+{%- comment %}
+  First the entries shown large: the featured one, then, hidden until their
+  filter tab is chosen, the first entry of every other type. Then a row for
+  every entry; the featured entry's row is hidden until a tab is chosen
+  where another entry is shown large. assets/js/site.js switches them.
+{% endcomment %}
+<ul class="list talks" role="list">
+  {%- for at in lead_at %}
+  {%- assign n = at | plus: 0 %}
+  {%- assign lead = talks[n] %}
+  {%- assign type = types[n] %}
+  {%- assign icon_name = "screen" %}{% if type == "invited" %}{% assign icon_name = "mic" %}{% elsif type == "workshop" %}{% assign icon_name = "book" %}{% endif %}
+  {%- if forloop.first %}
+  {%- assign i = i | plus: 1 %}
+  <li class="feat stag" style="--i:{{ i }}" data-type="{{ type | escape }}" data-entry="{{ n }}" data-lead="{{ lead_for[forloop.index0] | escape }}">
+  {%- else %}
+  <li class="feat" data-type="{{ type | escape }}" data-entry="{{ n }}" data-lead="{{ lead_for[forloop.index0] | escape }}" hidden>
+  {%- endif %}
+    <div class="feat-tile">{% include icon.html name=icon_name %}</div>
+    <div class="feat-body">
+      <div class="feat-meta">
+        <span class="chips"><span class="chip solid">{% include tr.html item=lead key="date" %}</span><span class="chip">{% if L.type[type] %}{{ L.type[type] }}{% else %}<span lang="en">{{ type | capitalize | escape }}</span>{% endif %}</span></span>
+        <span class="feat-side">{% include tr.html item=lead key="location" %}</span>
+      </div>
+      <p class="feat-title">{% include tr.html item=lead key="title" en=true %}</p>
+      <div class="feat-by">
+        {%- assign talk_url = lead.url %}{% if page.lang == "zh" and lead.url_zh %}{% assign talk_url = lead.url_zh %}{% endif %}
+        <p>{% if talk_url %}<a href="{{ talk_url | escape }}">{% include tr.html item=lead key="event" en=true %}</a>{% else %}{% include tr.html item=lead key="event" en=true %}{% endif %}</p>
+        <p class="dim">{% include tr.html item=lead key="session" en=true %}</p>
+      </div>
+    </div>
+  </li>
+  {%- endfor %}
+  {%- for item in talks %}
+  {%- assign type = types[forloop.index0] %}
+  {%- assign icon_name = "screen" %}{% if type == "invited" %}{% assign icon_name = "mic" %}{% elsif type == "workshop" %}{% assign icon_name = "book" %}{% endif %}
+  {%- if forloop.index0 == lead_index %}
+  <li class="row has-meta" data-type="{{ type | escape }}" data-entry="{{ forloop.index0 }}" hidden>
+  {%- else %}
+  {%- assign i = i | plus: 1 %}
+  <li class="row has-meta stag" style="--i:{{ i }}" data-type="{{ type | escape }}" data-entry="{{ forloop.index0 }}">
+  {%- endif %}
+    <div class="row-when">{% include icon.html name=icon_name %}<span class="row-date">{% include tr.html item=item key="date" %}</span></div>
+    <div class="row-body">
+      <p class="row-title">{% include tr.html item=item key="title" en=true %}</p>
+      {%- assign talk_url = item.url %}{% if page.lang == "zh" and item.url_zh %}{% assign talk_url = item.url_zh %}{% endif %}
+      <p class="row-sub">{% if talk_url %}<a href="{{ talk_url | escape }}">{% include tr.html item=item key="event" en=true %}</a>{% else %}{% include tr.html item=item key="event" en=true %}{% endif %}</p>
+      <p class="row-sub dim">{% include tr.html item=item key="session" en=true %}</p>
+    </div>
+    <div class="row-meta">{% include tr.html item=item key="location" %}</div>
+  </li>
+  {%- endfor %}
+</ul>

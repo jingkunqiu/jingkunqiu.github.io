@@ -1,0 +1,19 @@
+{%- comment %} The page shown for addresses that do not exist, in either language. {% endcomment -%}
+{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+<div class="list-top stag" style="--i:1">
+  <h1 class="tabs"><span class="on">{{ page.title }}</span></h1>
+  {% include keys-hint.html %}
+</div>
+
+<ul class="list" role="list">
+  <li class="feat stag" style="--i:2">
+    <div class="feat-tile">{% include icon.html name="question" %}</div>
+    <div class="feat-body">
+      <div class="feat-meta">
+        <span class="chips"><span class="chip solid">404</span><span class="chip">{{ L.not_found_chip }}</span></span>
+      </div>
+      <p class="feat-title">{{ L.not_found_title }}</p>
+      <p class="feat-by">{{ L.not_found_before }}<a href="{% include page-url.html ref='about' lang=page.lang %}">{{ L.not_found_link }}</a>{{ L.not_found_after }}</p>
+    </div>
+  </li>
+</ul>

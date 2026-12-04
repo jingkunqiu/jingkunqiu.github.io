@@ -1,0 +1,30 @@
+{%- comment -%}
+  Filter tabs for a list whose entries have a type (publications, talks).
+    items  the entries
+    types  every entry's type, in entry order, joined with commas
+    order  the types to show first, joined with commas
+  Prints nothing when the entries are all of one type. The tabs stay hidden
+  until assets/js/site.js shows them, so pages without JavaScript are unaffected.
+{%- endcomment -%}
+{%- assign ft_L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign ft_all = include.types | split: "," -%}
+{%- assign ft_order = include.order | split: "," -%}
+{%- assign ft_list = "" -%}
+{%- for t in ft_order -%}
+  {%- if ft_all contains t %}{% assign ft_list = ft_list | append: t | append: "," %}{% endif -%}
+{%- endfor -%}
+{%- assign ft_rest = ft_all | uniq | sort -%}
+{%- for t in ft_rest -%}
+  {%- unless ft_order contains t %}{% assign ft_list = ft_list | append: t | append: "," %}{% endunless -%}
+{%- endfor -%}
+{%- assign ft_types = ft_list | split: "," -%}
+{%- if ft_types.size > 1 %}
+<div class="tabs filters" data-tabs role="group" aria-label="{{ include.label | escape }}" hidden>
+  <button type="button" class="on" data-filter="all" aria-pressed="true">{{ ft_L.all }} <span class="n">{{ include.items | size }}</span></button>
+  {%- for t in ft_types %}
+  {%- assign ft_n = 0 -%}
+  {%- for x in ft_all %}{% if x == t %}{% assign ft_n = ft_n | plus: 1 %}{% endif %}{% endfor %}
+  <button type="button" data-filter="{{ t | escape }}" aria-pressed="false">{% if ft_L.types[t] %}{{ ft_L.types[t] }}{% else %}<span lang="en">{{ t | capitalize | escape }}</span>{% endif %} <span class="n">{{ ft_n }}</span></button>
+  {%- endfor %}
+</div>
+{%- endif -%}

@@ -3,5 +3,9 @@
 - label: "Google Scholar"
   url: "https://scholar.google.com/citations?user=5B0mXiQAAAAJ"
 
+- label: "ORCID"
+  url: "https://orcid.org/0009-0004-5901-5140"
+
 - label: "KU Leuven"
+  label_zh: "鲁汶大学"
   url: "https://www.kuleuven.be/wieiswie/en/person/00187394"

@@ -1,37 +1,59 @@
 # Awards, in the order they are shown.
 #
 # Keep the double quotes around every value: they make punctuation such as
-# ":" safe.
+# ":" safe; inside a value, write \" for a double quote and \\ for a
+# backslash. A field ending in _zh is shown on the Chinese page instead of the
+# field before it; without one, the Chinese page shows the English text.
 #
 #   year      shown in the date column
 #   title     name of the award
-#   title_zh  (optional) Chinese name, shown after the title
 #   org       awarding body
 #   url       (optional) link for the awarding body
 #   icon      (optional) pixel icon from _dev/icons.txt; "medal" if left out
 #   featured  (optional) true for the one award shown large at the top
 
-- year: "2025"
-  title: "Hannan Graduate Student Travel Award"
+- year: "2026"
+  title: "New Researcher Travel Award"
+  title_zh: "新研究者旅行奖"
   org: "Institute of Mathematical Statistics"
-  url: "https://imstat.org/2025/05/15/ims-travel-awards-2025-meet-the-winners"
-  icon: "trophy"
+  org_zh: "国际数理统计学会（IMS）"
+  url: "https://imstat.org/2026/04/29/recipients-of-the-2026-ims-new-researcher-travel-awards-announced/"
+  icon: "plane"
   featured: true
 
+- year: "2026"
+  title: "Outstanding Doctoral Dissertation Award"
+  title_zh: "优秀博士学位论文"
+  org: "Peking University"
+  org_zh: "北京大学"
+  icon: "star"
+
+- year: "2025"
+  title: "Hannan Graduate Student Travel Award"
+  title_zh: "Hannan 研究生旅行奖"
+  org: "Institute of Mathematical Statistics"
+  org_zh: "国际数理统计学会（IMS）"
+  url: "https://imstat.org/2025/05/15/ims-travel-awards-2025-meet-the-winners/"
+  icon: "plane"
+
 - year: "2020 & 2025"
+  year_zh: "2020、2025"
   title: "National Scholarship"
   title_zh: "国家奖学金"
-  org: "Ministry of Education of the People's Republic of China"
-  icon: "star"
+  org: "Ministry of Education of the People’s Republic of China"
+  org_zh: "中华人民共和国教育部"
+  icon: "trophy"
 
 - year: "2025"
   title: "Ph.D. Student Presidential Scholarship"
   title_zh: "博士研究生校长奖学金"
   org: "Peking University"
+  org_zh: "北京大学"
   icon: "medal"
 
 - year: "2025"
-  title: "Outstanding Teaching Assistant"
+  title: "Excellence in Teaching Assistantship"
   title_zh: "优秀助教"
-  org: "Guanghua School of Management, Peking University"
-  icon: "board"
+  org: "UG&PG Programs Office, Guanghua School of Management, Peking University"
+  org_zh: "北京大学光华管理学院本科研究生项目办公室"
+  icon: "star"

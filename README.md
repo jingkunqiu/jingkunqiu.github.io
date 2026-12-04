@@ -1,6 +1,6 @@
 # jingkunqiu.github.io
 
-Source of my personal homepage, <https://jingkunqiu.github.io>.
+Source of my personal homepage, <https://jingkunqiu.github.io>, in English and in Chinese (<https://jingkunqiu.github.io/zh/>).
 
 GitHub Pages rebuilds the site about a minute after every commit to `main`.
 
@@ -10,45 +10,64 @@ The text of the site lives in a few small files. Edit them on GitHub, commit, an
 
 | To change | Edit |
 | --- | --- |
-| Name, tagline under the name, primary email | `_config.yml` |
-| About page: introduction, education, research interests, email addresses | `_data/about.yml` |
+| Name, tagline under the name, primary email, the description search engines show | `_config.yml` (the descriptions of the other pages are at the top of each page file) |
+| Home page: introduction, experience, research interests, email addresses | `_data/about.yml` |
+| Publications | `_data/publications.yml` |
 | Awards | `_data/awards.yml` |
-| Presentations | `_data/presentations.yml` |
-| Links in the top bar | `_data/nav.yml` |
+| Talks | `_data/presentations.yml` |
+| Links in the top bar, their order and their shortcut letters | `_data/nav.yml` |
 | Links under "Elsewhere" in the footer | `_data/links.yml` |
+| Words around the content (buttons, headings, labels) | `_data/i18n.yml` |
 
-Each file starts with a comment that explains its fields. To add an award or a talk, copy an existing block, paste it where it should appear, and change the values.
+Each file starts with a comment that explains its fields. To add a paper, an award or a talk, copy an existing block, paste it where it should appear, and change the values.
 
-Two rules keep the build working:
+### English and Chinese
+
+Both languages come from the same files. A field whose name ends in `_zh` is the Chinese version of the field before it:
+
+```yaml
+- year: "2025"
+  title: "National Scholarship"
+  title_zh: "国家奖学金"
+```
+
+The English pages show `title`, the Chinese pages show `title_zh`. When an entry has no `_zh` field, the Chinese page shows the English text, which is what you want for paper and talk titles.
+
+Three rules keep the build working:
 
 - keep the double quotes around every value;
-- keep the indentation as it is (two spaces, no tabs).
+- keep the indentation as it is (two spaces, no tabs);
+- inside a value, write a backslash before a double quote (`\"`) and two backslashes for one backslash (`\\`), for example `"On \"optimal\" tests"` or `"$\\ell_2$-norm"`. Better still, type symbols directly (ℓ₂, α). A single backslash before a letter turns into an invisible character or stops the build.
 
-If a commit breaks one of these, GitHub sends an email that the page build failed and the site stays on the previous version until the file is fixed.
+If a commit breaks one of these, GitHub sends an email that the page build failed, naming the file and line, and the site stays on the previous version until the file is fixed.
+
+Mark one entry per list with `featured: true` to show it large at the top. When you copy that entry to make a new one, remove the line from one of the two (if two are marked, the first is shown large and the other stays in the list). On the Publications and Talks pages, each filter tab also shows one entry large: the featured entry when it belongs to that tab, otherwise the first entry of the tab in the file. Without a featured entry, no entry is shown large.
 
 ### Photos
 
-Each page shows one photo, set in the `photo:` block at the top of `index.html`, `awards.html` and `presentations.html`. To replace one, upload the new image and update `src`, `width` and `height` (in pixels) and `alt` (a short description for readers who cannot see the image). Add a `caption: "..."` line to show a caption under the photo.
+The Home, Awards and Talks pages each show one photo, set in the `photo:` block at the top of the page file: `index.html`, `awards.html` and `presentations.html` for English, and the files of the same name in `zh/` for Chinese. To replace one, upload the new image and update `src`, `width` and `height` (in pixels) and `alt` (a short description for readers who cannot see the image) in both files. To show a caption under the photo, add a line `  caption: "..."` inside the `photo:` block, indented by two spaces like `alt:`.
 
 ### Icons
 
 The `icon` fields take one of these names:
 
-`hi` `cap` `book` `infinity` `tesseract` `thermo` `mail` `trophy` `plane` `star` `medal` `board` `screen` `mic` `question` `dot`
+`hi` `chat` `cap` `book` `building` `journal` `paper` `infinity` `tesseract` `thermo` `mail` `trophy` `plane` `star` `medal` `board` `screen` `mic` `question` `dot`
 
 The icons are drawn as ASCII art in `_dev/icons.txt`. To change one or add a new one, edit that file and run `python3 _dev/build_icons.py`, which rewrites `_data/icons.yml`.
 
 ## How it is put together
 
-The site is plain Jekyll, built by GitHub Pages with no plugins and no theme.
+The site is plain Jekyll, built by GitHub Pages with its default plugins and no theme. Any Markdown file you add to the repository becomes an English page of the site (one inside `zh/` becomes a Chinese page). To add a page in both languages with its own place in the top bar, copy `publications.html` and `zh/publications.html`, give both the same new `ref:` (and the Chinese one a `permalink:` under `/zh/`), and add that `ref` to `_data/nav.yml`, with a shortcut letter that no other link uses.
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `awards.html`, `presentations.html`, `404.html` | The pages. Each one lays out the content of a data file. |
+| `index.html`, `publications.html`, `awards.html`, `presentations.html`, `404.html` | The English pages: settings at the top, then one line that brings in the page body. |
+| `zh/` | The Chinese pages, the same way. |
+| `_includes/pages/` | The page bodies, shared by both languages. |
 | `_layouts/default.html` | The frame shared by every page. |
-| `_includes/` | Top bar, footer, site mark and the icon helper. |
+| `_includes/` | Top bar, footer, site mark, icon helper and the language helper `tr.html`. |
 | `assets/css/site.css` | All of the styles. |
-| `assets/js/site.js` | Optional extras: the menu on small screens, the number-key shortcuts and the filter on the Presentations page. The site works without it. |
+| `assets/js/site.js` | Optional extras: the menu on small screens, the letter-key shortcuts and the filter tabs on the Publications and Talks pages. The site works without it. |
 | `assets/fonts/` | The two typefaces, with their licences. |
 
 To preview changes on your own computer, install Ruby, then run `gem install jekyll webrick` once and `jekyll serve` in this folder.

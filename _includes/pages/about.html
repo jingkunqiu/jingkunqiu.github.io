@@ -1,0 +1,73 @@
+{%- comment %} The home page, in either language. Content comes from _data/about.yml. {% endcomment -%}
+{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign about = site.data.about -%}
+{%- assign i = 1 -%}
+
+<div class="list-top stag" style="--i:{{ i }}">
+  <h2 class="tabs"><span class="on">{{ page.title }}</span></h2>
+  {% include keys-hint.html %}
+</div>
+
+<ul class="list" role="list">
+  {%- assign i = i | plus: 1 %}
+  {%- if page.lang == "zh" and about.intro.chips_zh %}{% assign chips = about.intro.chips_zh %}{% else %}{% assign chips = about.intro.chips %}{% endif %}
+  <li class="feat stag" style="--i:{{ i }}">
+    <div class="feat-tile">{% if page.lang == "zh" %}{% include icon.html name="chat" %}{% else %}{% include icon.html name="hi" %}{% endif %}</div>
+    <div class="feat-body">
+      <div class="feat-meta">
+        <span class="chips">
+          {%- for chip in chips -%}
+          <span class="chip{% if forloop.first %} solid{% endif %}">{{ chip | escape }}</span>
+          {%- endfor -%}
+        </span>
+      </div>
+      <p class="feat-title">{% include tr.html item=about.intro key="title" %}</p>
+      <p class="feat-by">{% include tr.html item=about.intro key="text" md=true %}</p>
+    </div>
+  </li>
+  {%- for item in about.experience %}
+  {%- assign i = i | plus: 1 %}
+  <li class="row stag" style="--i:{{ i }}">
+    <div class="row-when">{% include icon.html name=item.icon %}<span class="row-date"><span class="from">{% include tr.html item=item key="start" %}</span> <span class="to">&ndash; {% if item.end %}{% include tr.html item=item key="end" %}{% else %}{{ L.present }}{% endif %}</span></span></div>
+    <div class="row-body">
+      <p class="row-title">{% include tr.html item=item key="title" md=true %}</p>
+      {%- if item.text %}
+      <p class="row-sub">{% include tr.html item=item key="text" md=true %}</p>
+      {%- endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ul>
+
+{%- assign i = i | plus: 1 %}
+<section class="sec" aria-labelledby="interests">
+  <h2 class="sec-lbl stag" id="interests" style="--i:{{ i }}">{{ L.research_interests }}</h2>
+  <ul class="list" role="list">
+    {%- for item in about.interests %}
+    {%- assign i = i | plus: 1 %}
+    <li class="row stag" style="--i:{{ i }}">
+      <div class="row-when">{% include icon.html name=item.icon %}<span class="row-date">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span></div>
+      <div class="row-body">
+        <p class="row-title">{% include tr.html item=item key="title" %}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+{%- assign i = i | plus: 1 %}
+<section class="sec" aria-labelledby="email">
+  <h2 class="sec-lbl stag" id="email" style="--i:{{ i }}">{{ L.email }}</h2>
+  <ul class="list" role="list">
+    {%- for item in about.emails %}
+    {%- assign i = i | plus: 1 %}
+    <li class="row has-meta stag" style="--i:{{ i }}">
+      <div class="row-when">{% include icon.html name="mail" %}<span class="row-date">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span></div>
+      <div class="row-body">
+        <p class="row-title"><a class="addr" href="mailto:{{ item.address | escape }}">{{ item.address | escape | replace: "@", "<wbr>@" }}</a></p>
+      </div>
+      <div class="row-meta">{% include tr.html item=item key="note" %}</div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

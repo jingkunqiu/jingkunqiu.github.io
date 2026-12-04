@@ -1,0 +1,12 @@
+{%- comment -%}
+  Prints the date of a paper in the language of the page, from its "date"
+  field written YYYY-MM-DD: "Jun 23, 2026" on English pages and
+  "2026年6月23日" on Chinese pages. A paper with only a "year" shows the year.
+  Usage: {% include pub-date.html pub=item %}
+{%- endcomment -%}
+{%- assign pd_date = include.pub.date | default: "" | strip -%}
+{%- if pd_date != "" -%}
+  <time datetime="{{ pd_date | date: "%Y-%m-%d" }}">{% if page.lang == "zh" %}{{ pd_date | date: "%Y年%-m月%-d日" }}{% else %}{{ pd_date | date: "%b %-d, %Y" }}{% endif %}</time>
+{%- else -%}
+  {{- include.pub.year | escape -}}
+{%- endif -%}

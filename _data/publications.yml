@@ -1,0 +1,53 @@
+# Publications, newest first.
+#
+# Keep the double quotes around every value: they make punctuation such as
+# ":" safe; inside a value, write \" for a double quote and \\ for a
+# backslash. A field ending in _zh is shown on the Chinese page instead of the
+# field before it; titles and author names stay in English on both pages.
+#
+#   date      shown in the date column, written YYYY-MM-DD: "2026-06-23"
+#             appears as Jun 23, 2026 on the English page and as
+#             2026年6月23日 on the Chinese page. For a journal article, the
+#             day it first appeared online; for a preprint, the day of its
+#             latest arXiv version.
+#   type      journal or preprint (the filter tab it goes under)
+#   title     title of the paper; it links to "url"
+#   authors   in order; your own name is set in bold
+#   venue     journal name, or the arXiv number of a preprint
+#   details   (optional) volume, issue and pages, or a note such as
+#             "published online"
+#   url       the DOI link of a journal article, or the arXiv page
+#   arxiv     (optional) arXiv page of a journal article
+#   featured  (optional) true for the one paper shown large at the top
+
+- date: "2026-06-23"
+  type: "journal"
+  title: "Optimally adaptive test for high dimensional hypotheses via minimax deficiency"
+  authors: "Jingkun Qiu, Song Xi Chen, Yumou Qiu"
+  venue: "Journal of the American Statistical Association"
+  details: "published online"
+  details_zh: "在线发表"
+  url: "https://doi.org/10.1080/01621459.2026.2692074"
+  featured: true
+
+- date: "2026-05-07"
+  type: "preprint"
+  title: "Errors-in-variables regression for dependent data with estimated error covariance matrix: To prewhiten or not?"
+  authors: "Jingkun Qiu, Hanyue Chen, Song Xi Chen"
+  venue: "arXiv:2601.01351"
+  url: "https://arxiv.org/abs/2601.01351"
+
+- date: "2025-11-10"
+  type: "preprint"
+  title: "Asymptotics of higher criticism via Gaussian approximation"
+  authors: "Jingkun Qiu"
+  venue: "arXiv:2511.06789"
+  url: "https://arxiv.org/abs/2511.06789"
+
+- date: "2025-06-26"
+  type: "journal"
+  title: "Self-normalized Cramér type moderate deviation theorem for Gaussian approximation"
+  authors: "Jingkun Qiu, Song Xi Chen, Qi-Man Shao"
+  venue: "The Annals of Statistics"
+  details: "53(3), 1319–1346"
+  url: "https://doi.org/10.1214/25-AOS2507"

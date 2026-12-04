@@ -1,0 +1,7 @@
+{%- comment -%}
+  Prints the type of a paper in lower case, without commas or surrounding
+  spaces, so "Journal" and "journal " mean the same and every paper keeps
+  exactly one type.
+  Usage: {% capture type %}{% include pub-type.html pub=item %}{% endcapture %}
+{%- endcomment -%}
+{{- include.pub.type | downcase | remove: "," | strip -}}

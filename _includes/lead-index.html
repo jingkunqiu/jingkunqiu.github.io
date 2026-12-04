@@ -1,0 +1,11 @@
+{%- comment -%}
+  Finds the one entry shown large at the top: the first with featured: true
+  (written with or without quotes). Sets lead_index to its position, or to -1.
+  Every other entry, including a second "featured" one, stays in the list.
+  Usage: {% include lead-index.html items=awards %}
+{%- endcomment -%}
+{%- assign lead_index = -1 -%}
+{%- for li_item in include.items -%}
+  {%- assign li_flag = li_item.featured | downcase -%}
+  {%- if li_flag == "true" and lead_index == -1 -%}{%- assign lead_index = forloop.index0 -%}{%- endif -%}
+{%- endfor -%}

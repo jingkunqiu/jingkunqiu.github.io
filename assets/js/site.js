@@ -1,74 +1,135 @@
-/* Small enhancements. The site reads and navigates fine without this file. */
+/* Small enhancements. The site reads and navigates fine without this file:
+   if it does not run, the inline script in the layout drops the "js" class
+   and the page falls back to its no-JavaScript layout. */
 (function () {
   "use strict";
 
+  var root = document.documentElement;
   var nav = document.querySelector(".nav");
 
   /* Menu button on narrow screens. */
   var burger = nav && nav.querySelector(".nav-burger");
-  if (burger) {
+  var panel = document.getElementById("nav-panel");
+  if (burger && panel) {
+    var isOpen = function () {
+      return nav.classList.contains("menu-open");
+    };
     var setOpen = function (open) {
       nav.classList.toggle("menu-open", open);
       burger.setAttribute("aria-expanded", String(open));
     };
     burger.addEventListener("click", function () {
-      setOpen(!nav.classList.contains("menu-open"));
+      setOpen(!isOpen());
     });
     document.addEventListener("click", function (event) {
       if (!nav.contains(event.target)) setOpen(false);
     });
+    /* Escape closes the menu; from inside it, focus goes back to the button. */
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") setOpen(false);
-    });
-    window.matchMedia("(min-width: 1081px)").addEventListener("change", function () {
+      if (event.key !== "Escape" || !isOpen()) return;
+      var inPanel = panel.contains(document.activeElement);
       setOpen(false);
+      if (inPanel) burger.focus();
+    });
+    /* Tabbing out of the top bar closes the menu, so it never covers focus. */
+    nav.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !nav.contains(event.relatedTarget)) setOpen(false);
+    });
+    /* Widening the window past the menu breakpoint closes the menu and keeps
+       focus on the same link in the top bar. */
+    window.matchMedia("(min-width: 1081px)").addEventListener("change", function () {
+      var index = Array.prototype.indexOf.call(panel.querySelectorAll("a"), document.activeElement);
+      setOpen(false);
+      var twin = nav.querySelectorAll(".nav-links a")[index];
+      if (index >= 0 && twin) twin.focus();
+    });
+    /* A page restored by the Back button comes back with the menu closed. */
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) setOpen(false);
     });
   }
 
-  /* Number keys follow the links in the top bar: [1] About, [2] ... */
-  document.addEventListener("keydown", function (event) {
-    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-    if (!/^[0-9a-z]$/i.test(event.key)) return;
-    var target = event.target;
-    if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
-    var link = document.querySelector('.nav-links a[data-key="' + event.key.toLowerCase() + '"]');
-    if (!link) return;
-    event.preventDefault();
-    link.click();
-  });
+  /* Tell the layout that this script runs. */
+  root.setAttribute("data-site-js", "");
 
-  /* Mark Chinese text as Chinese, so that browsers pick Chinese glyphs and
-     screen readers a Chinese voice. Names typed in the data files, such as
-     "Song Xi Chen (陈松蹊)", need no special markup this way. */
-  var main = document.getElementById("main");
-  if (main && document.createTreeWalker) {
-    var han = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/;
-    var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
-    var texts = [];
-    while (walker.nextNode()) texts.push(walker.currentNode);
-    texts.forEach(function (node) {
-      var parent = node.parentNode;
-      if (!parent || parent.closest("[lang^='zh'], script, style")) return;
-      var match = han.exec(node.nodeValue);
-      while (match) {
-        var rest = node.splitText(match.index);
-        var after = rest.splitText(match[0].length);
-        var span = document.createElement("span");
-        span.lang = "zh-Hans";
-        parent.replaceChild(span, rest);
-        span.appendChild(rest);
-        node = after;
-        match = han.exec(node.nodeValue);
-      }
+  /* Letter keys follow the links in the top bar: [P] Publications, [A] ...
+     A button in the footer turns them off (WCAG 2.1.4); the choice is kept.
+     The links are marked with aria-keyshortcuts here, not in the page, so
+     the shortcuts are announced only while they work. */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[data-key]"));
+  var toggle = document.querySelector("[data-keys-toggle]");
+  var keysOff = false;
+
+  var readKeys = function () {
+    try {
+      keysOff = localStorage.getItem("keys") === "off";
+    } catch (e) {}
+  };
+
+  var applyKeys = function () {
+    root.classList.toggle("keys-off", keysOff);
+    navLinks.forEach(function (link) {
+      if (keysOff) link.removeAttribute("aria-keyshortcuts");
+      else link.setAttribute("aria-keyshortcuts", link.getAttribute("data-key").toUpperCase());
+    });
+    if (toggle) toggle.textContent = toggle.getAttribute(keysOff ? "data-label-on" : "data-label-off");
+  };
+
+  if (navLinks.length) {
+    readKeys();
+    applyKeys();
+    if (toggle) {
+      toggle.hidden = false;
+      toggle.addEventListener("click", function () {
+        keysOff = !keysOff;
+        try {
+          localStorage.setItem("keys", keysOff ? "off" : "on");
+        } catch (e) {}
+        applyKeys();
+      });
+    }
+    /* Follow the latest choice on a page restored by Back or Forward, and in
+       other open tabs. */
+    window.addEventListener("pageshow", function (event) {
+      if (!event.persisted) return;
+      readKeys();
+      applyKeys();
+    });
+    window.addEventListener("storage", function (event) {
+      if (event.key !== "keys") return;
+      readKeys();
+      applyKeys();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (keysOff || event.repeat || event.defaultPrevented || event.isComposing) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (!/^[0-9a-z]$/i.test(event.key)) return;
+      var target = event.target;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      var key = event.key.toLowerCase();
+      var link = navLinks.filter(function (a) {
+        return a.getAttribute("data-key") === key;
+      })[0];
+      if (!link) return;
+      event.preventDefault();
+      /* As on claude.dev, the key of the page you are on does nothing, so the
+         chosen filter tab and the scroll position stay. */
+      if (link.getAttribute("aria-current") === "page") return;
+      link.click();
     });
   }
 
-  /* Filter tabs on the Presentations page. */
+  /* Filter tabs on the Publications and Talks pages. The stylesheet shows
+     them from the first paint; this makes them work. As on claude.dev, each
+     tab shows one entry large: the one whose data-lead names the tab (see
+     _includes/filter-leads.html). That entry's row stays hidden meanwhile.
+     Also as on claude.dev, the entries change at once, without animation. */
   var tabs = document.querySelector("[data-tabs]");
   if (tabs) {
-    var items = Array.prototype.slice.call(document.querySelectorAll("[data-type]"));
+    var items = Array.prototype.slice.call(document.querySelectorAll(".list > li[data-type]"));
     var buttons = Array.prototype.slice.call(tabs.querySelectorAll("button[data-filter]"));
     var count = document.querySelector("[data-count]");
+    var main = document.getElementById("main");
 
     tabs.hidden = false;
     if (count) count.hidden = true;
@@ -84,18 +145,40 @@
         other.setAttribute("aria-pressed", String(on));
       });
 
-      var shown = 0;
+      var lead = items.filter(function (item) {
+        var tabsFor = item.getAttribute("data-lead");
+        return tabsFor !== null && tabsFor.split(",").indexOf(filter) >= 0;
+      })[0];
+      var leadEntry = lead ? lead.getAttribute("data-entry") : null;
+
+      /* A shorter list would make the browser scroll the page up, moving the
+         tab just clicked away from the pointer. Hold the height of the page
+         while the entries change, then give back only the room below the
+         window. No transition, so the height applies at once even under the
+         reduced-motion rule. */
+      var bottom = window.scrollY + window.innerHeight;
+      if (main) {
+        main.style.transitionProperty = "none";
+        main.style.minHeight = main.getBoundingClientRect().height + "px";
+      }
+
+      /* leadEntry is null on a page without large variants, for example a
+         page still cached from an earlier version of the site: then every
+         row of the tab is shown. */
       items.forEach(function (item) {
-        var show = filter === "all" || item.getAttribute("data-type") === filter;
+        var show = item.hasAttribute("data-lead")
+          ? item === lead
+          : (filter === "all" || item.getAttribute("data-type") === filter) &&
+            (leadEntry === null || item.getAttribute("data-entry") !== leadEntry);
         item.hidden = !show;
-        item.classList.remove("stag", "pop");
-        if (show) {
-          item.style.setProperty("--p", shown);
-          void item.offsetWidth; /* restart the entrance animation */
-          item.classList.add("pop");
-          shown += 1;
-        }
+        /* An entry shown again would replay its page-load entrance. */
+        item.classList.remove("stag");
       });
+
+      if (main) {
+        var spare = Math.floor(root.scrollHeight - bottom);
+        if (spare > 0) main.style.minHeight = Math.max(0, main.getBoundingClientRect().height - spare) + "px";
+      }
     });
   }
 })();

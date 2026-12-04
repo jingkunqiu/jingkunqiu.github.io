@@ -1,0 +1,21 @@
+{%- assign kh_L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign kh_keys = "" | split: "" -%}
+{%- for kh_item in site.data.nav -%}
+  {%- assign kh_key = kh_item.key | strip | upcase -%}
+  {%- if kh_key != "" -%}{%- assign kh_keys = kh_keys | push: kh_key -%}{%- endif -%}
+{%- endfor -%}
+{%- if kh_keys.size > 0 -%}
+<p class="list-aside keys-hint">{{ kh_L.keys_before }}
+{%- for kh_key in kh_keys -%}
+  {%- if forloop.index > 1 -%}{%- if forloop.last -%}{{ kh_L.keys_or }}{%- else -%}{{ kh_L.keys_sep }}{%- endif -%}{%- endif -%}
+  {{- kh_key | escape -}}
+{%- endfor -%}
+{{ kh_L.keys_after }}</p>
+{%- endif -%}
+{%- comment -%}
+  The hint beside the first heading of the home and 404 pages, "Press P, A,
+  T or H to navigate", with the letters from _data/nav.yml (links without a
+  letter are left out). The stylesheet hides it without JavaScript and when
+  the shortcuts are turned off.
+  (This comment sits last so that the include leaves no stray whitespace.)
+{%- endcomment -%}

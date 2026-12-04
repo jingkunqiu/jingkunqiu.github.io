@@ -1,17 +1,34 @@
-<nav class="nav" aria-label="Main">
+{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- if page.lang == "zh" -%}
+  {%- assign nav_name = site.title_zh -%}{%- assign nav_other = "en" -%}
+{%- else -%}
+  {%- assign nav_name = site.title -%}{%- assign nav_other = "zh" -%}
+{%- endif -%}
+{%- assign nav_twin = nil -%}
+{%- if page.ref -%}{%- assign nav_twin = site.pages | where: "ref", page.ref | where: "lang", nav_other | first -%}{%- endif -%}
+<nav class="nav" aria-label="{{ L.nav_label }}">
   <div class="nav-in">
-    <a class="nav-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">{% include mark.html %}</a>
+    <a class="nav-brand" href="{% include page-url.html ref='about' lang=page.lang %}" aria-label="{{ nav_name | escape }}{{ L.label_sep }}{{ L.home }}">{% include mark.html %}</a>
     <div class="nav-links">
       {%- for item in site.data.nav %}
-      <a href="{% if item.external %}{{ item.url | escape }}{% else %}{{ item.url | relative_url }}{% endif %}" data-key="{{ item.key }}" aria-keyshortcuts="{{ item.key }}"{% if page.url == item.url %} class="on" aria-current="page"{% endif %}><span class="k" aria-hidden="true">[{{ item.key }}]</span><span class="w">{{ item.label | escape }}</span>{% if item.external %}{% include icon.html name="arrow-ne" class="ext" %}{% endif %}</a>
+      {%- capture nav_href %}{% if item.url %}{{ item.url | escape }}{% else %}{% include page-url.html ref=item.ref lang=page.lang %}{% endif %}{% endcapture %}
+      {%- assign nav_key = item.key | strip | downcase %}
+      <a href="{{ nav_href }}"{% if nav_key != "" %} data-key="{{ nav_key | escape }}"{% endif %}{% if item.ref and item.ref == page.ref %} class="on" aria-current="page"{% endif %}>{% if nav_key != "" %}<span class="k" aria-hidden="true">[{{ nav_key | upcase | escape }}]</span>{% endif %}<span class="w">{% include tr.html item=item key="label" %}</span>{% if item.url %}{% include icon.html name="arrow-ne" class="ext" %}{% endif %}</a>
       {%- endfor %}
     </div>
-    <div class="nav-cta"><a class="btn solid" href="mailto:{{ site.email }}">Email me</a></div>
-    <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-panel"><i></i><i></i><i></i></button>
+    <div class="nav-cta">
+      {%- if nav_twin %}
+      <a class="btn ghost lang" href="{{ nav_twin.url | relative_url }}" hreflang="{{ L.switch_lang }}" lang="{{ L.switch_lang }}">{{ L.switch }}</a>
+      {%- endif %}
+      <a class="btn solid" href="mailto:{{ site.email | escape }}">{{ L.email_me }}</a>
+    </div>
+    <button class="nav-burger" type="button" aria-label="{{ L.menu }}" aria-expanded="false" aria-controls="nav-panel"><i></i><i></i><i></i></button>
   </div>
   <div class="nav-panel" id="nav-panel">
     {%- for item in site.data.nav %}
-    <a href="{% if item.external %}{{ item.url | escape }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if page.url == item.url %} class="on" aria-current="page"{% endif %}><span class="k" aria-hidden="true">[{{ item.key }}]</span><span class="w">{{ item.label | escape }}</span>{% if item.external %}{% include icon.html name="arrow-ne" class="ext" %}{% endif %}</a>
+    {%- capture nav_href %}{% if item.url %}{{ item.url | escape }}{% else %}{% include page-url.html ref=item.ref lang=page.lang %}{% endif %}{% endcapture %}
+    {%- assign nav_key = item.key | strip | upcase %}
+    <a href="{{ nav_href }}"{% if item.ref and item.ref == page.ref %} class="on" aria-current="page"{% endif %}>{% if nav_key != "" %}<span class="k" aria-hidden="true">[{{ nav_key | escape }}]</span>{% endif %}<span class="w">{% include tr.html item=item key="label" %}</span>{% if item.url %}{% include icon.html name="arrow-ne" class="ext" %}{% endif %}</a>
     {%- endfor %}
   </div>
 </nav>

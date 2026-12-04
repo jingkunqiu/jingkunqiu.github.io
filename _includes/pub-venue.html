@@ -1,0 +1,12 @@
+{%- comment -%}
+  Prints where a paper appeared: venue, details and an arXiv link if any.
+  Usage: {% include pub-venue.html pub=item %}
+{%- endcomment -%}
+<span lang="en">{{ include.pub.venue | escape }}</span>
+{%- if include.pub.details -%}
+  {%- if page.lang == "zh" and include.pub.details_zh %}，{% else %}, {% endif -%}
+  {%- include tr.html item=include.pub key="details" en=true -%}
+{%- endif -%}
+{%- if include.pub.arxiv -%}
+  <span class="sep" aria-hidden="true">/</span><a href="{{ include.pub.arxiv | escape }}">arXiv</a>
+{%- endif -%}

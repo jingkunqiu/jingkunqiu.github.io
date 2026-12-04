@@ -1,32 +1,35 @@
+{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- if page.lang == "zh" %}{% assign foot_name = site.title_zh %}{% else %}{% assign foot_name = site.title %}{% endif -%}
 <footer class="site-footer">
   <div class="footer-bar">
     <div class="fb-brand">
-      <div class="wm">{{ site.title }}</div>
+      <div class="wm">{{ foot_name | escape }}</div>
       <div class="by">
-        <span class="cc">&copy; {{ site.time | date: "%Y" }} {{ site.title }}</span>
-        <span class="cc">Design inspired by <a href="https://claude.dev">claude.dev</a></span>
+        <span class="cc">&copy; {{ site.time | date: "%Y" }} {{ foot_name | escape }}</span>
+        <span class="cc">{{ L.credit }} <a href="https://claude.dev">claude.dev</a></span>
+        <button type="button" class="cc keys-toggle" data-keys-toggle data-label-off="{{ L.keys_turn_off }}" data-label-on="{{ L.keys_turn_on }}" hidden>{{ L.keys_turn_off }}</button>
       </div>
     </div>
     <div class="footer-col fcol-5">
-      <h2 class="fh">Pages</h2>
-      <ul>
-        {%- for item in site.data.nav %}{% unless item.external %}
-        <li><a href="{{ item.url | relative_url }}">{{ item.label | escape }}</a></li>
+      <h2 class="fh">{{ L.pages }}</h2>
+      <ul role="list">
+        {%- for item in site.data.nav %}{% unless item.url %}
+        <li><a href="{% include page-url.html ref=item.ref lang=page.lang %}">{% include tr.html item=item key="label" %}</a></li>
         {%- endunless %}{% endfor %}
       </ul>
     </div>
     <div class="footer-col fcol-7">
-      <h2 class="fh">Elsewhere</h2>
-      <ul>
+      <h2 class="fh">{{ L.elsewhere }}</h2>
+      <ul role="list">
         {%- for item in site.data.links %}
-        <li><a href="{{ item.url | escape }}">{{ item.label | escape }}</a></li>
+        <li><a href="{{ item.url | escape }}">{% include tr.html item=item key="label" %}</a></li>
         {%- endfor %}
       </ul>
     </div>
     <div class="fnews">
-      <h2 class="fh">Email</h2>
-      <a class="fn-row" href="mailto:{{ site.email }}"><span>{{ site.email }}</span>{% include icon.html name="arrow-e" class="fn-arr" %}</a>
-      <p class="fn-note">Primary address. The others are listed on the <a href="{{ '/' | relative_url }}#email">About</a> page.</p>
+      <h2 class="fh">{{ L.email }}</h2>
+      <a class="fn-row" href="mailto:{{ site.email | escape }}"><span>{{ site.email | escape | replace: "@", "<wbr>@" }}</span>{% include icon.html name="arrow-e" class="fn-arr" %}</a>
+      <p class="fn-note">{{ L.primary_before }}<a href="{% include page-url.html ref='about' lang=page.lang %}#email">{{ L.primary_link }}</a>{{ L.primary_after }}</p>
     </div>
   </div>
 </footer>

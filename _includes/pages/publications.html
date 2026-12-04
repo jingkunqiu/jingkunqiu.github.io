@@ -1,0 +1,73 @@
+{%- comment %} The Publications page, in either language. Content comes from _data/publications.yml. {% endcomment -%}
+{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign pubs = site.data.publications -%}
+{%- include lead-index.html items=pubs -%}
+{%- capture me %}<b class="me">{{ site.title }}</b>{% endcapture -%}
+{%- assign i = 1 -%}
+{%- assign type_list = "" -%}
+{%- for item in pubs -%}
+  {%- capture type %}{% include pub-type.html pub=item %}{% endcapture -%}
+  {%- assign type_list = type_list | append: type | append: "," -%}
+{%- endfor -%}
+{%- assign types = type_list | split: "," -%}
+{%- include filter-leads.html types=type_list lead_index=lead_index -%}
+
+<div class="list-top stag" style="--i:{{ i }}">
+  <h1 class="tabs"><span class="on">{{ page.title }}</span></h1>
+  <p class="list-aside" data-count>{{ pubs | size }} {{ L.count.publications }}</p>
+  {%- include filter-tabs.html items=pubs types=type_list order="journal,preprint" label=L.filter_papers %}
+</div>
+
+{%- comment %}
+  First the entries shown large: the featured one, then, hidden until their
+  filter tab is chosen, the first entry of every other type. Then a row for
+  every entry; the featured entry's row is hidden until a tab is chosen
+  where another entry is shown large. assets/js/site.js switches them.
+{% endcomment %}
+<ul class="list" role="list">
+  {%- for at in lead_at %}
+  {%- assign n = at | plus: 0 %}
+  {%- assign lead = pubs[n] %}
+  {%- assign type = types[n] %}
+  {%- if forloop.first %}
+  {%- assign i = i | plus: 1 %}
+  <li class="feat stag" style="--i:{{ i }}" data-type="{{ type | escape }}" data-entry="{{ n }}" data-lead="{{ lead_for[forloop.index0] | escape }}">
+  {%- else %}
+  <li class="feat" data-type="{{ type | escape }}" data-entry="{{ n }}" data-lead="{{ lead_for[forloop.index0] | escape }}" hidden>
+  {%- endif %}
+    <div class="feat-tile">{% if type == "journal" %}{% include icon.html name="journal" %}{% else %}{% include icon.html name="paper" %}{% endif %}</div>
+    <div class="feat-body">
+      <div class="feat-meta">
+        <span class="chips"><span class="chip solid">{% include pub-date.html pub=lead %}</span><span class="chip">{% if L.type[type] %}{{ L.type[type] }}{% else %}<span lang="en">{{ type | capitalize | escape }}</span>{% endif %}</span></span>
+      </div>
+      <p class="feat-title" lang="en"><a class="plain" href="{{ lead.url | escape }}">{{ lead.title | escape }}</a></p>
+      <div class="feat-by">
+        <p lang="en">{{ lead.authors | escape | replace: site.title, me }}</p>
+        <p class="dim">{% include pub-venue.html pub=lead %}</p>
+      </div>
+    </div>
+  </li>
+  {%- endfor %}
+  {%- for item in pubs %}
+  {%- assign type = types[forloop.index0] %}
+  {%- if forloop.index0 == lead_index %}
+  <li class="row" data-type="{{ type | escape }}" data-entry="{{ forloop.index0 }}" hidden>
+  {%- else %}
+  {%- assign i = i | plus: 1 %}
+  <li class="row stag" style="--i:{{ i }}" data-type="{{ type | escape }}" data-entry="{{ forloop.index0 }}">
+  {%- endif %}
+    <div class="row-when">{% if type == "journal" %}{% include icon.html name="journal" %}{% else %}{% include icon.html name="paper" %}{% endif %}<span class="row-date">{% include pub-date.html pub=item %}</span></div>
+    <div class="row-body">
+      <p class="row-title" lang="en"><a class="plain" href="{{ item.url | escape }}">{{ item.title | escape }}</a></p>
+      <p class="row-sub" lang="en">{{ item.authors | escape | replace: site.title, me }}</p>
+      <p class="row-sub dim">{% include pub-venue.html pub=item %}</p>
+    </div>
+  </li>
+  {%- endfor %}
+</ul>
+
+{%- assign scholar = site.data.links | where: "label", "Google Scholar" | first %}
+{%- if scholar %}
+{%- assign i = i | plus: 1 %}
+<p class="more stag" style="--i:{{ i }}"><a href="{{ scholar.url | escape }}">{{ L.scholar_more }}{% include icon.html name="arrow-ne" class="ext" %}</a></p>
+{%- endif %}

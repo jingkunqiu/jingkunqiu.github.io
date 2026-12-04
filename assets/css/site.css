@@ -122,7 +122,7 @@ html {
   font-size: 112.5%;
   overflow-x: clip;
   scrollbar-gutter: stable;
-  scrollbar-color: var(--ink-4) var(--bg);
+  scrollbar-color: var(--ink-3) var(--bg); /* thumb 4.6:1 against the track */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -192,7 +192,7 @@ h2 {
 .fn-note a,
 .cc a {
   text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: var(--ink-3); /* a link must be visible as a link */
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: color 0.12s, text-decoration-color 0.12s;
@@ -327,6 +327,7 @@ h2 {
   justify-self: end;
   display: flex;
   align-items: center;
+  gap: 8px;
 }
 
 .btn {
@@ -334,12 +335,14 @@ h2 {
   align-items: center;
   justify-content: center;
   min-width: 48px;
-  height: 36px;
-  padding: 8px 16px;
+  min-height: 36px;
+  padding: 7px 15px;
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 0.889rem;
   line-height: 1;
+  border: 1px solid transparent; /* drawn as an outline in forced-colours mode */
   white-space: nowrap;
+  -webkit-user-select: none;
   user-select: none;
   transition: box-shadow 0.2s ease-in-out;
 }
@@ -352,6 +355,15 @@ h2 {
 
 .btn.solid:hover {
   box-shadow: 0 0 0 2px var(--paper);
+}
+
+/* The language switch: a quiet outlined button beside "Email me". */
+.btn.ghost {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.btn.ghost:hover {
+  box-shadow: inset 0 0 0 1px var(--ink-3);
 }
 
 .nav-burger {
@@ -367,8 +379,8 @@ h2 {
   position: absolute;
   left: 7px;
   right: 7px;
-  height: 2px;
-  background: var(--ink);
+  height: 0;
+  border-top: 2px solid var(--ink); /* a border survives forced-colours mode */
   transition: transform 0.25s var(--ease-out), opacity 0.2s;
 }
 
@@ -451,24 +463,24 @@ h2 {
   width: fit-content;
 }
 
-.wm-en {
+.wm-name {
   display: inline-block;
   white-space: nowrap;
   vertical-align: bottom;
 }
 
-.wm-zh {
-  display: block;
-  margin-top: 0.55rem;
-  color: var(--ink-2);
-  font-family: var(--sans);
-  font-size: 1.25rem;
-  line-height: 1.2;
-  letter-spacing: 0.12em;
+/* Chinese characters are set a little apart, as in the title of a book. */
+.wm:lang(zh) {
+  letter-spacing: 0.08em;
 }
 
 .wm-caret {
   display: none;
+}
+
+/* Keep the (invisible, after the intro) caret on the name's line. */
+.rail .wm {
+  white-space: nowrap;
 }
 
 .rail-sub {
@@ -519,8 +531,14 @@ h2 {
   color: var(--ink-2);
 }
 
-.tabs .on {
+.tabs .on,
+.tabs .on:hover {
   color: var(--ink);
+}
+
+.filters {
+  flex-wrap: wrap;
+  row-gap: 6px;
 }
 
 .tabs .n {
@@ -546,6 +564,26 @@ h2 {
   text-transform: none;
 }
 
+/* The letter keys need the script, and can be turned off. */
+html:not(.js) .keys-hint,
+html:not(.js) .nav-links .k,
+html:not(.js) .nav-panel .k,
+.keys-off .keys-hint,
+.keys-off .nav-links .k,
+.keys-off .nav-panel .k {
+  display: none;
+}
+
+/* Show the filter tabs from the first paint, so the list does not jump
+   when the script runs; the layout script undoes this if it never runs. */
+.js .filters[data-tabs][hidden] {
+  display: flex !important;
+}
+
+.js .list-aside[data-count] {
+  display: none;
+}
+
 /* 6. Lists -------------------------------------------------------------------
    A list is one grid shared by its featured block and its rows, so the icon
    and date column lines up down the page. That column is two of the eight
@@ -553,14 +591,16 @@ h2 {
 
 .list {
   display: grid;
-  grid-template-columns: minmax(25%, max-content) minmax(0, 1fr) auto;
+  /* At least 25%, and at least room for a 15-character date beside its icon,
+     so the title column starts at the same place on every page. */
+  grid-template-columns: minmax(max(25%, calc(84px + 7.875rem)), max-content) minmax(0, 1fr) auto;
 }
 
 .feat,
 .row {
   display: grid;
   grid-column: 1 / -1;
-  grid-template-columns: 25% minmax(0, 1fr) auto; /* without subgrid support */
+  grid-template-columns: max(25%, 12.75rem) minmax(0, 1fr) auto; /* without subgrid */
   grid-template-columns: subgrid;
   position: relative;
   padding: 16px 0;
@@ -570,7 +610,19 @@ h2 {
 
 /* Reading aid: the entry under the pointer stays, the others step back. */
 @media (hover: hover) {
-  .list:hover > :not(:hover) {
+  .list > * :is(.row-title, .row-sub, .feat-title, .feat-by, .me, a) {
+    transition: color 0.25s;
+  }
+
+  .list > * :is(.pxg, .feat-tile) {
+    transition: opacity 0.25s;
+  }
+
+  .list:hover > :not(:hover):not(:focus-within) :is(.row-title, .row-sub, .feat-title, .feat-by, .me, a) {
+    color: var(--ink-3);
+  }
+
+  .list:hover > :not(:hover):not(:focus-within) :is(.pxg, .feat-tile) {
     opacity: 0.35;
   }
 
@@ -624,8 +676,11 @@ h2 {
   font-size: 0.875rem;
 }
 
+/* A long type name moves under the date on the narrowest phones. */
 .chips {
   display: flex;
+  flex-wrap: wrap;
+  row-gap: 4px;
   font-size: 0.75rem;
 }
 
@@ -656,7 +711,7 @@ h2 {
 
 .feat-by {
   color: var(--ink-2);
-  font-size: 16px;
+  font-size: 0.889rem;
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -670,9 +725,14 @@ h2 {
 .row-when {
   grid-column: 1;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   padding-right: 24px;
   white-space: nowrap;
+}
+
+/* "Sep 2021" over "– Jun 2026", so a range fits the date column. */
+.row-date .to {
+  display: block;
 }
 
 .row-when .pxg {
@@ -700,33 +760,44 @@ h2 {
 
 .row-meta {
   grid-column: 3;
+  max-width: 12rem;
   text-align: right;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 .row-title {
-  font-size: 18px;
+  font-size: 1rem;
   line-height: 1.5;
   text-wrap: balance;
 }
 
+/* overflow-wrap: a name glued with no-break spaces still wraps, as a last
+   resort, when very large text leaves no room for it on the line. */
 .row-sub {
   margin-top: 2px;
   color: var(--ink-2);
-  font-size: 16px;
+  font-size: 0.889rem;
   line-height: 1.5;
   text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 
 .row-sub + .row-sub {
   margin-top: 0;
 }
 
-/* Centre the first line of text against the icon. */
-@supports (margin-top: 1lh) {
-  .row-title,
+/* Centre the first line of text against the icon (line-height is 1.5). */
+.row-title,
+.row-meta,
+.row-date {
+  margin-top: calc((var(--pxg) - 1.5em) / 2);
+}
+
+/* Without subgrid each row sizes its own columns: let dates and places wrap. */
+@supports not (grid-template-columns: subgrid) {
+  .row-when,
   .row-meta {
-    margin-top: calc((var(--pxg) - 1lh) / 2);
+    white-space: normal;
   }
 }
 
@@ -805,6 +876,21 @@ h2 {
   line-height: 16px;
 }
 
+.keys-toggle {
+  width: fit-content;
+  padding: 0;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: color 0.12s, text-decoration-color 0.12s;
+}
+
+.keys-toggle:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
 .fcol-5 {
   grid-column: 5 / 7;
 }
@@ -838,12 +924,11 @@ h2 {
   display: block;
   width: fit-content;
   line-height: 1.6;
-  white-space: nowrap;
-  transition: opacity 0.25s;
+  transition: color 0.25s;
 }
 
 .footer-bar:has(.footer-col a:hover) .footer-col a:not(:hover) {
-  opacity: 0.35;
+  color: var(--ink-3);
 }
 
 .fn-row {
@@ -885,15 +970,11 @@ h2 {
   line-height: 1.5;
 }
 
-/* 10. Small parts ------------------------------------------------------------ */
-
-/* Chinese names set beside their English form. */
-.zh {
-  margin-left: 0.2em;
-  color: var(--ink-3);
-  font-weight: 400;
-  letter-spacing: 0.02em;
+.fn-note a {
+  white-space: nowrap;
 }
+
+/* 10. Small parts ------------------------------------------------------------ */
 
 .addr {
   font-family: var(--mono);
@@ -903,6 +984,58 @@ h2 {
 
 .dim {
   color: var(--ink-3);
+}
+
+.sep {
+  margin: 0 0.5em;
+  color: var(--ink-4);
+}
+
+/* Your own name in a list of authors. */
+.me {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* A title that is itself the link: underlined only on hover. */
+a.plain {
+  text-decoration: none;
+}
+
+a.plain:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* A quiet link under a list, as on claude.dev ("Watch more on YouTube"). */
+.more {
+  padding-top: 18px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* No capitals for the Chinese label (it would only shout "GOOGLE"). */
+.more:lang(zh) {
+  text-transform: none;
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-2);
+  transition: color 0.15s;
+}
+
+.more a:hover {
+  color: var(--ink);
+}
+
+.more .ext {
+  --pxg: 7px;
+  margin-left: 7px;
 }
 
 /* 11. Motion ----------------------------------------------------------------- */
@@ -920,26 +1053,45 @@ h2 {
   }
 }
 
-/* Rows that come back after a filter change. */
-.pop {
-  animation: stag-in 0.45s var(--ease-out) calc(var(--p, 0) * 60ms) backwards;
-}
-
 /* First page of a visit: the name is typed out and the mark is stacked. */
 .intro {
   --type: calc(var(--n, 11) * 55ms);
   --stag-at: 820ms;
 }
 
-.intro .wm-en {
-  overflow: hidden;
-  width: calc(var(--n, 11) * 1ch);
+/* The name is clipped only while it is being typed; afterwards it takes its
+   natural width, so larger text spacing never cuts it off. */
+.intro .wm-name {
   animation: wm-type calc(var(--n, 11) * 55ms) steps(var(--n, 11), end) 140ms backwards;
+}
+
+/* A Chinese character is about 1em wide, not 1ch. */
+.intro .wm-name:lang(zh) {
+  animation-name: wm-type-zh;
+  animation-duration: calc(var(--n, 3) * 110ms);
+}
+
+@keyframes wm-type-zh {
+  from {
+    width: 0;
+    overflow: hidden;
+  }
+
+  to {
+    width: calc(var(--n, 3) * 1.08em);
+    overflow: hidden;
+  }
 }
 
 @keyframes wm-type {
   from {
     width: 0;
+    overflow: hidden;
+  }
+
+  to {
+    width: calc(var(--n, 11) * 1ch);
+    overflow: hidden;
   }
 }
 
@@ -973,13 +1125,22 @@ h2 {
   }
 }
 
-.intro .wm-zh {
-  animation: stag-in 0.5s var(--ease-out) 760ms backwards;
-}
-
 .intro .mark rect,
 .nav-brand:hover .mark rect {
   animation: mark-drop 0.42s var(--ease-out) calc(var(--d, 0) * 32ms) backwards;
+}
+
+/* On the first page of a visit the mark already uses mark-drop, so hovering
+   needs an animation of another name to play it again. */
+.nav-brand:hover .mark rect {
+  animation-name: mark-drop-again;
+}
+
+@keyframes mark-drop-again {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
 }
 
 @keyframes mark-drop {
@@ -1005,10 +1166,6 @@ h2 {
   *::after {
     animation: none !important;
     transition-duration: 1ms !important;
-  }
-
-  .intro .wm-en {
-    width: auto;
   }
 
   .intro .wm-caret {
@@ -1158,13 +1315,18 @@ h2 {
     order: 1;
   }
 
+  .row-date .to {
+    display: inline;
+  }
+
   .row-meta {
     order: 2;
     text-align: left;
   }
 
   .row-title,
-  .row-meta {
+  .row-meta,
+  .row-date {
     margin-top: 0;
   }
 
@@ -1194,15 +1356,15 @@ h2 {
   }
 
   .fcol-5 {
-    grid-column: 1 / 5;
+    grid-column: 1 / 4;
   }
 
   .fcol-7 {
-    grid-column: 5 / 9;
+    grid-column: 4 / 7;
   }
 
   .fnews {
-    grid-column: 9 / 13;
+    grid-column: 7 / 13;
   }
 }
 
@@ -1216,7 +1378,7 @@ h2 {
   }
 
   .btn {
-    font-size: 15px;
+    font-size: 0.833rem;
   }
 
   .site-footer {
@@ -1224,7 +1386,7 @@ h2 {
   }
 
   .footer-bar {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 34px 1.5rem;
     padding: 36px var(--gutter) 44px;
   }
@@ -1239,6 +1401,40 @@ h2 {
   }
 }
 
+/* The smallest phones: tighter buttons, so the top bar fits even with
+   enlarged text spacing. */
+@media (max-width: 400px) {
+  .nav-in {
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 7px 11px;
+  }
+}
+
+/* The top bar is laid out for four links; with more, they share one row.
+   The row stops a column short of the buttons, which are wider than their
+   own two columns on narrow desktops. */
+@media (min-width: 1081px) {
+  .nav-links:has(> a:nth-child(5)) {
+    display: flex;
+    grid-column: 3 / 10;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+/* Windows contrast themes: colours are replaced, so mark state another way. */
+@media (forced-colors: active) {
+  .filters .on,
+  .nav-links a.on,
+  .nav-panel a.on {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
 /* 13. Print ------------------------------------------------------------------ */
 
 @media print {
@@ -1246,13 +1442,19 @@ h2 {
   .site-footer,
   .skip,
   .keys-hint,
-  .filters {
+  .filters,
+  .more {
     display: none !important;
   }
 
   .stag,
   .intro * {
     animation: none !important;
+  }
+
+  /* The height the filter tabs hold on screen (see site.js). */
+  .col {
+    min-height: 0 !important;
   }
 
   .below {
@@ -1268,5 +1470,11 @@ h2 {
   .feat,
   .shot {
     break-inside: avoid;
+  }
+
+  .feat-tile,
+  .chip.solid {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

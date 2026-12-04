@@ -1,42 +1,75 @@
-# Content of the About page.
+# Content of the home page.
 #
 # Keep the double quotes around every value: they make punctuation such as
-# ":" safe. Text may contain Markdown links, written [text](https://...).
+# ":" safe. The intro text and the experience title and text may contain
+# Markdown links, written [text](https://...); other values are shown exactly
+# as typed. Inside a value, write \" for a double quote and \\ for a backslash.
+# A field ending in _zh is shown on the Chinese page instead of the field
+# before it; without one, the Chinese page shows the English text.
 # "icon" is the name of a pixel icon from _dev/icons.txt.
 
 intro:
   chips:
     - "Postdoc"
     - "KU Leuven"
-  title: "Hi! My name is Jingkun Qiu (仇竞昆)."
+  chips_zh:
+    - "博士后"
+    - "鲁汶大学"
+  title: "Hi! My name is Jingkun Qiu."
+  title_zh: "你好！我是丘竞昆。"
   text: "I am a Postdoc at [KU Leuven](https://www.kuleuven.be/wieiswie/en/person/00187394) under the supervision of Professor [Ingrid Van Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)."
+  text_zh: "目前在[鲁汶大学](https://www.kuleuven.be/wieiswie/en/person/00187394)从事博士后研究，合作导师为 [Ingrid&nbsp;Van&nbsp;Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)&nbsp;教授。"
 
-education:
-  - date: "Jun 2026"
+# Newest first. Leave out "end" for a position you still hold.
+experience:
+  - start: "Aug 2026"
+    start_zh: "2026.08"
+    icon: "building"
+    title: "Postdoc at [KU Leuven](https://www.kuleuven.be/wieiswie/en/person/00187394)"
+    title_zh: "[鲁汶大学](https://www.kuleuven.be/wieiswie/en/person/00187394)博士后"
+    text: "Under the supervision of Professor [Ingrid Van Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)"
+    text_zh: "合作导师：[Ingrid&nbsp;Van&nbsp;Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)&nbsp;教授"
+
+  - start: "Sep 2021"
+    start_zh: "2021.09"
+    end: "Jun 2026"
+    end_zh: "2026.06"
     icon: "cap"
     title: "Ph.D. in Statistics at [Peking University](https://www.gsm.pku.edu.cn/statistic/)"
-    text: "Under the supervision of Professor [Song Xi Chen (陈松蹊)](https://www.songxichen.com)"
+    title_zh: "[北京大学](https://www.gsm.pku.edu.cn/statistic/)统计学博士"
+    text: "Under the supervision of Professor [Song Xi Chen](https://www.songxichen.com)"
+    text_zh: "导师：[陈松蹊](https://www.songxichen.com)教授"
 
-  - date: "Jun 2021"
+  - start: "Sep 2017"
+    start_zh: "2017.09"
+    end: "Jun 2021"
+    end_zh: "2021.06"
     icon: "book"
     title: "B.Sc. in Statistics at [Xiamen University](https://stats.xmu.edu.cn/)"
+    title_zh: "[厦门大学](https://stats.xmu.edu.cn/)统计学学士"
 
 interests:
   - title: "Limit theorems"
+    title_zh: "极限理论"
     icon: "infinity"
 
   - title: "High dimensional statistical inference"
+    title_zh: "高维统计推断"
     icon: "tesseract"
 
   - title: "Statistical theory for climate change studies"
+    title_zh: "气候变化研究中的统计理论"
     icon: "thermo"
 
 emails:
   - address: "jingkun.qiu@kuleuven.be"
     note: "Primary"
+    note_zh: "主要"
 
   - address: "jkqiu@stu.pku.edu.cn"
-    note: "Valid until Dec 2026"
+    note: "Valid until Mar 2027"
+    note_zh: "有效期至2027年3月"
 
   - address: "jkqiu@stu.xmu.edu.cn"
     note: "Permanent"
+    note_zh: "长期有效"

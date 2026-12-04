@@ -1,49 +1,13 @@
 ---
 layout: default
+lang: en
+ref: awards
 title: Awards
-description: "Awards received by Jingkun Qiu (仇竞昆)."
+description: "Awards received by Jingkun Qiu."
 photo:
   src: /29-a.jpg
   width: 1280
   height: 960
-  alt: "Group photo on a stage, in front of a slide that reads “Institute of Mathematical Statistics: Presidential Address and Awards 2025”."
+  alt: "Group photo in front of a projection screen that reads “Institute of Mathematical Statistics: Presidential Address and Awards 2025”."
 ---
-{%- comment %} Content comes from _data/awards.yml. {% endcomment -%}
-{%- assign awards = site.data.awards -%}
-{%- assign lead = awards | where: "featured", true | first -%}
-{%- assign i = 1 -%}
-
-<div class="list-top stag" style="--i:{{ i }}">
-  <h1 class="tabs"><span class="on">Awards</span></h1>
-  <p class="list-aside">{{ awards | size }} awards</p>
-</div>
-
-<ul class="list" role="list">
-  {%- if lead %}
-  {%- assign i = i | plus: 1 %}
-  {%- assign icon_name = lead.icon | default: "trophy" %}
-  <li class="feat stag" style="--i:{{ i }}">
-    <div class="feat-tile">{% include icon.html name=icon_name %}</div>
-    <div class="feat-body">
-      <div class="feat-meta">
-        <span class="chips"><span class="chip solid">{{ lead.year | escape }}</span></span>
-      </div>
-      <p class="feat-title">{{ lead.title | escape }}{% if lead.title_zh %} <span class="zh" lang="zh-Hans">{{ lead.title_zh | escape }}</span>{% endif %}</p>
-      <p class="feat-by">{% if lead.url %}<a href="{{ lead.url | escape }}">{{ lead.org | escape }}</a>{% else %}{{ lead.org | escape }}{% endif %}</p>
-    </div>
-  </li>
-  {%- endif %}
-  {%- for item in awards %}
-  {%- unless item.featured %}
-  {%- assign i = i | plus: 1 %}
-  {%- assign icon_name = item.icon | default: "medal" %}
-  <li class="row stag" style="--i:{{ i }}">
-    <div class="row-when">{% include icon.html name=icon_name %}<span class="row-date">{{ item.year | escape }}</span></div>
-    <div class="row-body">
-      <p class="row-title">{{ item.title | escape }}{% if item.title_zh %} <span class="zh" lang="zh-Hans">{{ item.title_zh | escape }}</span>{% endif %}</p>
-      <p class="row-sub">{% if item.url %}<a href="{{ item.url | escape }}">{{ item.org | escape }}</a>{% else %}{{ item.org | escape }}{% endif %}</p>
-    </div>
-  </li>
-  {%- endunless %}
-  {%- endfor %}
-</ul>
+{% include pages/awards.html %}

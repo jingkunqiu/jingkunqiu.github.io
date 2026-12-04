@@ -1,0 +1,33 @@
+{%- comment -%}
+  Works out which entry is shown large under each filter tab, as claude.dev
+  does: under "All" and under its own type, the featured entry; under every
+  other type, the first entry of that type. Without a featured entry, no
+  entry is shown large under any tab.
+    types       every entry's type, in entry order, joined with commas
+    lead_index  the position of the featured entry, or -1 (see lead-index.html)
+  Sets two lists of the same length, the featured entry first:
+    lead_at   the position of each entry shown large under some tab
+    lead_for  for each of them, the tabs it is shown large under, joined
+              with commas (for example "all,journal", then "preprint")
+  Usage: {% include filter-leads.html types=type_list lead_index=lead_index %}
+{%- endcomment -%}
+{%- assign fl_types = include.types | split: "," -%}
+{%- assign fl_lead = include.lead_index | plus: 0 -%}
+{%- assign lead_at = "" | split: "" -%}
+{%- assign lead_for = "" | split: "" -%}
+{%- if fl_lead >= 0 -%}
+  {%- assign fl_lead_type = fl_types[fl_lead] -%}
+  {%- assign fl_done = fl_lead_type | split: "," -%}
+  {%- assign fl_at = fl_lead | append: "" -%}
+  {%- assign lead_at = lead_at | push: fl_at -%}
+  {%- assign fl_tabs = "all," | append: fl_lead_type -%}
+  {%- assign lead_for = lead_for | push: fl_tabs -%}
+  {%- for fl_type in fl_types -%}
+    {%- unless fl_done contains fl_type -%}
+      {%- assign fl_at = forloop.index0 | append: "" -%}
+      {%- assign lead_at = lead_at | push: fl_at -%}
+      {%- assign lead_for = lead_for | push: fl_type -%}
+      {%- assign fl_done = fl_done | push: fl_type -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endif -%}

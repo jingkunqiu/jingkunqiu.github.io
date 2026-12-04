@@ -1,18 +1,33 @@
 # Site-wide settings. Page content lives in _data/ (see README.md).
+# A field ending in _zh is the Chinese version of the field before it.
 
 title: "Jingkun Qiu"
-title_zh: "仇竞昆"
+title_zh: "丘竞昆"
 tagline: "Postdoc at KU Leuven."
+tagline_zh: "鲁汶大学博士后。"
 description: >-
-  Jingkun Qiu (仇竞昆) is a Postdoc at KU Leuven. Research interests: limit
-  theorems, high dimensional statistical inference, and statistical theory for
-  climate change studies.
+  Jingkun Qiu is a Postdoc at KU Leuven. Research interests: limit theorems,
+  high dimensional statistical inference, and statistical theory for climate
+  change studies.
+description_zh: >-
+  丘竞昆，鲁汶大学博士后。研究方向：极限理论、高维统计推断、气候变化研究中的统计理论。
 email: "jingkun.qiu@kuleuven.be"
 url: "https://jingkunqiu.github.io"
 baseurl: ""
 
 # The design is in _layouts/, _includes/ and assets/, not in a GitHub Pages theme.
 theme: null
+
+# Pages are English unless they sit in zh/ (a page can still set its own lang).
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: "en"
+  - scope:
+      path: "zh"
+    values:
+      lang: "zh"
 
 exclude:
   - README.md

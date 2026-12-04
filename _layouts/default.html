@@ -1,25 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en %}
+{%- if page.lang == "zh" %}
+  {%- assign site_name = site.title_zh %}
+  {%- assign site_tagline = site.tagline_zh %}
+  {%- assign site_description = site.description_zh %}
+{%- else %}
+  {%- assign site_name = site.title %}
+  {%- assign site_tagline = site.tagline %}
+  {%- assign site_description = site.description %}
+{%- endif %}
+{%- if page.ref == "about" %}
+  {%- assign full_title = site_name %}
+{%- else %}
+  {%- capture full_title %}{{ page.title }} / {{ site_name }}{% endcapture %}
+{%- endif %}
+{%- assign twins = "" | split: "" %}
+{%- if page.ref %}{% assign twins = site.pages | where: "ref", page.ref %}{% endif %}
+<html lang="{{ L.html_lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- if page.url == "/" %}
-    {%- capture full_title %}{{ site.title }} ({{ site.title_zh }}){% endcapture %}
-  {%- else %}
-    {%- capture full_title %}{{ page.title }} / {{ site.title }}{% endcapture %}
+  {%- if page.ref == "notfound" and page.lang != "zh" %}
+  <script>
+    /* GitHub Pages serves this page for every missing address: send the
+       Chinese part of the site to the Chinese version, before anything shows. */
+    (function (zh) {
+      var path = location.pathname;
+      if (path.indexOf(zh) === 0 && path !== zh + "404.html") {
+        document.documentElement.setAttribute("hidden", "");
+        location.replace(zh + "404.html");
+      }
+    })({{ "/zh/" | relative_url | jsonify }});
+  </script>
   {%- endif %}
-  <title>{{ full_title }}</title>
-  <meta name="description" content="{{ page.description | default: site.description | strip | escape }}">
-  <meta name="author" content="{{ site.title }}">
+  <title>{{ full_title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site_description | strip | escape }}">
+  <meta name="author" content="{{ site_name | escape }}">
+  {%- if page.ref == "notfound" %}
+  <meta name="robots" content="noindex">
+  {%- else %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- for twin in twins %}
+  <link rel="alternate" hreflang="{{ site.data.i18n[twin.lang].html_lang }}" href="{{ twin.url | absolute_url }}">
+  {%- if twin.lang == "en" %}
+  <link rel="alternate" hreflang="x-default" href="{{ twin.url | absolute_url }}">
+  {%- endif %}
+  {%- endfor %}
+  {%- endif %}
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:site_name" content="{{ site_name | escape }}">
+  <meta property="og:locale" content="{{ L.og_locale }}">
   <meta property="og:title" content="{{ full_title | escape }}">
-  <meta property="og:description" content="{{ page.description | default: site.description | strip | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site_description | strip | escape }}">
+  {%- unless page.ref == "notfound" %}
   <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {%- endunless %}
+  {%- if page.photo %}
+  <meta property="og:image" content="{{ page.photo.src | absolute_url }}">
+  <meta property="og:image:alt" content="{{ page.photo.alt | escape }}">
+  {%- endif %}
+  <meta name="twitter:card" content="{% if page.photo %}summary_large_image{% else %}summary{% endif %}">
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preload" href="{{ '/assets/fonts/figtree-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/jetbrains-mono-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
@@ -28,39 +71,46 @@
     (function (d) {
       d.classList.add("js");
       try {
+        if (localStorage.getItem("keys") === "off") d.classList.add("keys-off");
+      } catch (e) {}
+      try {
         if (!sessionStorage.getItem("seen")) {
-          d.classList.add("intro");
           sessionStorage.setItem("seen", "1");
+          d.classList.add("intro");
         }
       } catch (e) {}
+      /* If site.js never ran, fall back to the layout without JavaScript. */
+      addEventListener("load", function () {
+        if (!d.hasAttribute("data-site-js")) d.classList.remove("js");
+      });
     })(document.documentElement);
   </script>
-  {%- if page.url == "/" %}
+  {%- if page.ref == "about" %}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": {{ site.title | jsonify }},
       "alternateName": {{ site.title_zh | jsonify }},
-      "url": {{ "/" | absolute_url | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "email": {{ site.email | prepend: "mailto:" | jsonify }},
       "sameAs": {{ site.data.links | map: "url" | jsonify }}
     }
   </script>
   {%- endif %}
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{{ L.skip }}</a>
   {% include nav.html %}
   <div class="wrap">
     <div class="below">
       <header class="rail">
-        {%- assign name_size = site.title | size %}
-        {%- if page.url == "/" %}
-        <h1 class="wm" style="--n:{{ name_size }}"><span class="wm-en">{{ site.title }}</span><span class="wm-caret" aria-hidden="true"></span><span class="wm-zh" lang="zh-Hans">{{ site.title_zh }}</span></h1>
+        {%- if page.ref == "about" %}
+        <h1 class="wm" style="--n:{{ site_name.size }}"><span class="wm-name">{{ site_name | escape }}</span><span class="wm-caret" aria-hidden="true"></span></h1>
         {%- else %}
-        <p class="wm" style="--n:{{ name_size }}"><a href="{{ '/' | relative_url }}"><span class="wm-en">{{ site.title }}</span><span class="wm-caret" aria-hidden="true"></span><span class="wm-zh" lang="zh-Hans">{{ site.title_zh }}</span></a></p>
+        <p class="wm" style="--n:{{ site_name.size }}"><a href="{% include page-url.html ref='about' lang=page.lang %}"><span class="wm-name">{{ site_name | escape }}</span><span class="wm-caret" aria-hidden="true"></span></a></p>
         {%- endif %}
-        <p class="rail-sub stag" style="--i:0">{{ site.tagline | escape }}</p>
+        <p class="rail-sub stag" style="--i:0">{{ site_tagline | escape }}</p>
       </header>
       <main class="col" id="main">
         {{ content }}

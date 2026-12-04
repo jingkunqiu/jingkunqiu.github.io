@@ -1,19 +1,28 @@
-# The four links in the top bar, in order. "key" is the keyboard shortcut.
-# Layout note: the top bar is designed for exactly four links.
+# The four links in the top bar, in order; the footer lists the same pages.
+# "key" is the letter that opens the link from the keyboard. It is shown in
+# brackets before the label, so give every link a different letter (a link
+# without "key" has no shortcut).
+# "ref" names the page to link to; the link goes to the English or Chinese
+# version of that page to match the page it is on.
+# Layout note: the top bar is laid out for four links and has room for one
+# more with a short label.
 
-- key: "1"
-  label: "About"
-  url: "/"
-
-- key: "2"
+- key: "P"
+  ref: "publications"
   label: "Publications"
-  url: "https://scholar.google.com/citations?user=5B0mXiQAAAAJ"
-  external: true
+  label_zh: "论文"
 
-- key: "3"
+- key: "A"
+  ref: "awards"
   label: "Awards"
-  url: "/awards.html"
+  label_zh: "奖励"
 
-- key: "4"
-  label: "Presentations"
-  url: "/presentations.html"
+- key: "T"
+  ref: "presentations"
+  label: "Talks"
+  label_zh: "报告"
+
+- key: "H"
+  ref: "about"
+  label: "Home"
+  label_zh: "主页"

@@ -1,10 +1,13 @@
 {%- comment -%}
   Prints the type of a talk: its "type" field if it has one, otherwise
-  worked out from the session name.
+  worked out from the session name. The type is printed in lower case,
+  without commas or surrounding spaces, so "Invited" and "invited " mean the
+  same and every talk keeps exactly one type.
   Usage: {% capture type %}{% include talk-type.html talk=item %}{% endcapture %}
 {%- endcomment -%}
-{%- if include.talk.type -%}
-  {{- include.talk.type | downcase | strip -}}
+{%- assign tt_type = include.talk.type | downcase | remove: "," | strip -%}
+{%- if tt_type != "" -%}
+  {{- tt_type -}}
 {%- elsif include.talk.session contains "Invited" -%}
   invited
 {%- elsif include.talk.session contains "Contributed" -%}

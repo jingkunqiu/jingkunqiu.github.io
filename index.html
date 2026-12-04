@@ -1,6 +1,8 @@
 ---
 layout: default
-title: About
+lang: en
+ref: about
+title: Home
 permalink: /
 photo:
   src: /29-2.jpg
@@ -8,74 +10,4 @@ photo:
   height: 1080
   alt: "Trail runner with trekking poles, wearing bib number 2566, at the 2025 Jingxi Ancient Trail Run 100."
 ---
-{%- comment %} Content comes from _data/about.yml. {% endcomment -%}
-{%- assign about = site.data.about -%}
-{%- assign i = 1 -%}
-
-<div class="list-top stag" style="--i:{{ i }}">
-  <h2 class="tabs"><span class="on">About</span></h2>
-  <p class="list-aside keys-hint">Press 1&ndash;4 to navigate</p>
-</div>
-
-<ul class="list" role="list">
-  {%- assign i = i | plus: 1 %}
-  <li class="feat stag" style="--i:{{ i }}">
-    <div class="feat-tile">{% include icon.html name="hi" %}</div>
-    <div class="feat-body">
-      <div class="feat-meta">
-        <span class="chips">
-          {%- for chip in about.intro.chips -%}
-          <span class="chip{% if forloop.first %} solid{% endif %}">{{ chip | escape }}</span>
-          {%- endfor -%}
-        </span>
-      </div>
-      <p class="feat-title">{{ about.intro.title | escape }}</p>
-      <p class="feat-by">{{ about.intro.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
-    </div>
-  </li>
-  {%- for item in about.education %}
-  {%- assign i = i | plus: 1 %}
-  <li class="row stag" style="--i:{{ i }}">
-    <div class="row-when">{% include icon.html name=item.icon %}<span class="row-date">{{ item.date | escape }}</span></div>
-    <div class="row-body">
-      <p class="row-title">{{ item.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
-      {%- if item.text %}
-      <p class="row-sub">{{ item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
-      {%- endif %}
-    </div>
-  </li>
-  {%- endfor %}
-</ul>
-
-{%- assign i = i | plus: 1 %}
-<section class="sec" aria-labelledby="interests">
-  <h2 class="sec-lbl stag" id="interests" style="--i:{{ i }}">Research interests</h2>
-  <ul class="list" role="list">
-    {%- for item in about.interests %}
-    {%- assign i = i | plus: 1 %}
-    <li class="row stag" style="--i:{{ i }}">
-      <div class="row-when">{% include icon.html name=item.icon %}<span class="row-date">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span></div>
-      <div class="row-body">
-        <p class="row-title">{{ item.title | escape }}</p>
-      </div>
-    </li>
-    {%- endfor %}
-  </ul>
-</section>
-
-{%- assign i = i | plus: 1 %}
-<section class="sec" aria-labelledby="email">
-  <h2 class="sec-lbl stag" id="email" style="--i:{{ i }}">Email</h2>
-  <ul class="list" role="list">
-    {%- for item in about.emails %}
-    {%- assign i = i | plus: 1 %}
-    <li class="row has-meta stag" style="--i:{{ i }}">
-      <div class="row-when">{% include icon.html name="mail" %}<span class="row-date">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span></div>
-      <div class="row-body">
-        <p class="row-title"><a class="addr" href="mailto:{{ item.address | escape }}">{{ item.address | escape }}</a></p>
-      </div>
-      <div class="row-meta">{{ item.note | escape }}</div>
-    </li>
-    {%- endfor %}
-  </ul>
-</section>
+{% include pages/about.html %}

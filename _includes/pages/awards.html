@@ -1,0 +1,41 @@
+{%- comment %} The Awards page, in either language. Content comes from _data/awards.yml. {% endcomment -%}
+{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign awards = site.data.awards -%}
+{%- include lead-index.html items=awards -%}
+{%- assign lead = nil -%}{%- if lead_index >= 0 -%}{%- assign lead = awards[lead_index] -%}{%- endif -%}
+{%- assign i = 1 -%}
+
+<div class="list-top stag" style="--i:{{ i }}">
+  <h1 class="tabs"><span class="on">{{ page.title }}</span></h1>
+  <p class="list-aside">{{ awards | size }} {{ L.count.awards }}</p>
+</div>
+
+<ul class="list" role="list">
+  {%- if lead %}
+  {%- assign i = i | plus: 1 %}
+  {%- assign icon_name = lead.icon | default: "trophy" %}
+  <li class="feat stag" style="--i:{{ i }}">
+    <div class="feat-tile">{% include icon.html name=icon_name %}</div>
+    <div class="feat-body">
+      <div class="feat-meta">
+        <span class="chips"><span class="chip solid">{% include tr.html item=lead key="year" en=false %}</span></span>
+      </div>
+      <p class="feat-title">{% include tr.html item=lead key="title" en=true %}</p>
+      <p class="feat-by">{% if lead.url %}<a href="{{ lead.url | escape }}">{% include tr.html item=lead key="org" en=true %}</a>{% else %}{% include tr.html item=lead key="org" en=true %}{% endif %}</p>
+    </div>
+  </li>
+  {%- endif %}
+  {%- for item in awards %}
+  {%- unless forloop.index0 == lead_index %}
+  {%- assign i = i | plus: 1 %}
+  {%- assign icon_name = item.icon | default: "medal" %}
+  <li class="row stag" style="--i:{{ i }}">
+    <div class="row-when">{% include icon.html name=icon_name %}<span class="row-date">{% include tr.html item=item key="year" en=false %}</span></div>
+    <div class="row-body">
+      <p class="row-title">{% include tr.html item=item key="title" en=true %}</p>
+      <p class="row-sub">{% if item.url %}<a href="{{ item.url | escape }}">{% include tr.html item=item key="org" en=true %}</a>{% else %}{% include tr.html item=item key="org" en=true %}{% endif %}</p>
+    </div>
+  </li>
+  {%- endunless %}
+  {%- endfor %}
+</ul>

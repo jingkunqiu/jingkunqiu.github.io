@@ -1,49 +1,96 @@
-# Presentations, newest first.
+# Talks, newest first, shown on the Talks page (presentations.html).
 #
 # Keep the double quotes around every value: they make punctuation such as
-# ":" safe.
+# ":" safe; inside a value, write \" for a double quote and \\ for a
+# backslash. A field ending in _zh is shown on the Chinese page instead of the
+# field before it; without one, the Chinese page shows the English text
+# (talk titles and session names usually stay in English).
 #
 #   date      shown in the date column
 #   event     name of the conference
-#   url       (optional) link for the conference
+#   url       (optional) link for the conference; url_zh for its Chinese page
 #   location  city and country
-#   session   session name. A session with "Invited" in its name is filed
-#             under the Invited tab, one with "Contributed" under Contributed.
+#   session   session name
 #   title     title of the talk
+#   type      (optional) the filter tab it goes under: invited, contributed
+#             or workshop, one per talk. A new type also needs its tab name
+#             in _data/i18n.yml, under types: and type:, in both en: and zh:.
+#             Without a type, a session with "Invited" in its name counts as
+#             invited and one with "Contributed" as contributed. The type
+#             also sets the icon: a microphone for invited talks, a book for
+#             workshops and a screen for the rest.
 #   featured  (optional) true for the one talk shown large at the top
 
-- date: "Aug 2–7, 2025"
+- date: "Aug 1–6, 2026"
+  date_zh: "2026年8月1–6日"
   event: "Joint Statistical Meetings"
-  url: "https://ww2.amstat.org/meetings/jsm/2025/index.cfm"
-  location: "Nashville, USA"
-  session: "Contributed Session: Advances in Statistical Inference"
-  title: "Optimally Adaptive Test for High Dimensional Hypotheses via Minimax Deficiency."
+  event_zh: "联合统计会议（JSM）"
+  url: "https://ww2.amstat.org/meetings/jsm/2026/index.cfm"
+  location: "Boston, USA"
+  location_zh: "美国波士顿"
+  session: "Contributed Session: Advances in High-Dimensional Hypothesis Testing and Debiased Inference"
+  title: "Optimally Adaptive Test for High Dimensional Hypotheses via Minimax Deficiency"
   featured: true
 
-- date: "Jul 11–13, 2025"
+- date: "Jul 8–10, 2026"
+  date_zh: "2026年7月8–10日"
   event: "Joint Conference on Statistics and Data Science in China"
+  event_zh: "全国统计与数据科学联合会议"
+  url: "https://jcsds2026.scimeeting.cn/en/web/index/31392"
+  location: "Guiyang, China"
+  location_zh: "中国贵阳"
+  session: "Young Researchers Workshop, Flash Talk"
+  session_zh: "青年学者工作坊，快速演讲"
+  title: "Asymptotics of Higher Criticism via Gaussian Approximation"
+  type: "workshop"
+
+- date: "Aug 2–7, 2025"
+  date_zh: "2025年8月2–7日"
+  event: "Joint Statistical Meetings"
+  event_zh: "联合统计会议（JSM）"
+  url: "https://ww2.amstat.org/meetings/jsm/2025/index.cfm"
+  location: "Nashville, USA"
+  location_zh: "美国纳什维尔"
+  session: "Contributed Session: Advances in Statistical Inference"
+  title: "Optimally Adaptive Test for High Dimensional Hypotheses via Minimax Deficiency"
+
+- date: "Jul 11–13, 2025"
+  date_zh: "2025年7月11–13日"
+  event: "Joint Conference on Statistics and Data Science in China"
+  event_zh: "全国统计与数据科学联合会议"
   url: "https://www.jconf-sds.com/en/web/index/25705"
+  url_zh: "https://www.jconf-sds.com/cn/web/index/25705"
   location: "Hangzhou, China"
+  location_zh: "中国杭州"
   session: "Invited Session IS095: Advanced Statistical Methods in Geophysics"
-  title: "Effects of Spatial Dependence and Non-Gaussianity on Errors-in-Variables Regression Models."
+  title: "Effects of Spatial Dependence and Non-Gaussianity on Errors-in-Variables Regression Models"
 
 - date: "Jul 12–14, 2024"
+  date_zh: "2024年7月12–14日"
   event: "Joint Conference on Statistics and Data Science in China"
+  event_zh: "全国统计与数据科学联合会议"
   url: "https://jcsds2024.scimeeting.cn"
   location: "Kunming, China"
+  location_zh: "中国昆明"
   session: "Contributed Session CS03: High-Dimensional Statistical Inference"
-  title: "Beyond Detection Boundary: Minimax Deficiency for Two-Sample Mean Tests in High Dimensions."
+  title: "Beyond Detection Boundary: Minimax Deficiency for Two-Sample Mean Tests in High Dimensions"
 
 - date: "Jul 6–8, 2024"
+  date_zh: "2024年7月6–8日"
   event: "IMS China Meeting"
+  event_zh: "国际数理统计学会中国分会（IMS China）统计与概率国际会议"
   url: "https://conferences.koushare.com/2024IMS"
   location: "Yinchuan, China"
+  location_zh: "中国银川"
   session: "Contributed Session CS015: High Dimensional Statistical Inference"
-  title: "Beyond Detection Boundary: Minimax Deficiency for Two-Sample Mean Tests in High Dimensions."
+  title: "Beyond Detection Boundary: Minimax Deficiency for Two-Sample Mean Tests in High Dimensions"
 
 - date: "Jun 28–30, 2024"
+  date_zh: "2024年6月28–30日"
   event: "ICSA China Conference"
+  event_zh: "泛华统计协会（ICSA）中国会议"
   url: "https://icsa.zuel.edu.cn"
   location: "Wuhan, China"
+  location_zh: "中国武汉"
   session: "Invited Session 24CHI37: High-Dimensional Data Analysis and Variable Selection"
-  title: "Self-Normalized Cramér Type Moderate Deviation Theorem for Gaussian Approximation."
+  title: "Self-Normalized Cramér Type Moderate Deviation Theorem for Gaussian Approximation"
