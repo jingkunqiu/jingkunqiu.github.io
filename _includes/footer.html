@@ -28,7 +28,9 @@
     </div>
     <div class="fnews">
       <h2 class="fh">{{ L.email }}</h2>
-      <a class="fn-row" href="mailto:{{ site.email | escape }}"><span>{{ site.email | escape | replace: "@", "<wbr>@" }}</span>{% include icon.html name="arrow-e" class="fn-arr" %}</a>
+      {%- comment %} "Show e-mail" turns into a link to the address when clicked (assets/js/site.js); the address is not in the page source. {% endcomment %}
+      <button type="button" class="fn-row" data-email-show {% include email-data.html address=site.email %} hidden><span>{{ L.show_email }}</span>{% include icon.html name="arrow-e" class="fn-arr" %}</button>
+      <p class="fn-row" data-email-nojs><span>{{ L.email_nojs }}</span></p>
       <p class="fn-note">{{ L.primary_before }}<a href="{% include page-url.html ref='about' lang=page.lang %}#email">{{ L.primary_link }}</a>{{ L.primary_after }}</p>
     </div>
   </div>

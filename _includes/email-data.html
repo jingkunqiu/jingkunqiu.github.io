@@ -1,0 +1,9 @@
+{%- comment -%}
+  Prints two data attributes that hold an e-mail address in a form address
+  harvesters do not recognise: the parts before and after "@", each written
+  backwards. assets/js/site.js puts the address together only when a
+  visitor asks for it, so the address is never in the page source.
+  Usage: <a class="x" {% include email-data.html address=site.email %}>
+{%- endcomment -%}
+{%- assign ed_parts = include.address | strip | split: "@" -%}
+data-u="{{ ed_parts[0] | split: "" | reverse | join: "" | escape }}" data-d="{{ ed_parts[1] | split: "" | reverse | join: "" | escape }}"

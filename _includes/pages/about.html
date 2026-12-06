@@ -58,13 +58,27 @@
 {%- assign i = i | plus: 1 %}
 <section class="sec" aria-labelledby="email">
   <h2 class="sec-lbl stag" id="email" style="--i:{{ i }}">{{ L.email }}</h2>
-  <ul class="list" role="list">
-    {%- for item in about.emails %}
+  {%- comment %}
+    As on KU Leuven's pages, the addresses appear only after a click on
+    "Show e-mail", and none of them is in the page source: each row holds
+    its address in the form of _includes/email-data.html, and
+    assets/js/site.js turns it into a link. Without JavaScript, the first
+    row says that it is needed.
+  {% endcomment %}
+  <ul class="list" id="email-list" role="list">
     {%- assign i = i | plus: 1 %}
-    <li class="row has-meta stag" style="--i:{{ i }}">
+    <li class="row stag" style="--i:{{ i }}" data-email-gate>
+      <div class="row-when">{% include icon.html name="mail" %}</div>
+      <div class="row-body">
+        <button type="button" class="btn solid email-show" data-email-show aria-controls="email-list" hidden>{{ L.show_email }}</button>
+        <p class="row-title dim" data-email-nojs>{{ L.email_nojs }}</p>
+      </div>
+    </li>
+    {%- for item in about.emails %}
+    <li class="row has-meta" data-email-row hidden>
       <div class="row-when">{% include icon.html name="mail" %}<span class="row-date">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span></div>
       <div class="row-body">
-        <p class="row-title"><a class="addr" href="mailto:{{ item.address | escape }}">{{ item.address | escape | replace: "@", "<wbr>@" }}</a></p>
+        <p class="row-title"><span class="addr" {% include email-data.html address=item.address %}></span></p>
       </div>
       <div class="row-meta">{% include tr.html item=item key="note" %}</div>
     </li>

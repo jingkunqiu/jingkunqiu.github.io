@@ -1,6 +1,7 @@
-/* Small enhancements. The site reads and navigates fine without this file:
-   if it does not run, the inline script in the layout drops the "js" class
-   and the page falls back to its no-JavaScript layout. */
+/* Small enhancements. The site reads and navigates fine without this file,
+   except that e-mail addresses stay hidden: if it does not run, the inline
+   script in the layout drops the "js" class and the page falls back to its
+   no-JavaScript layout. */
 (function () {
   "use strict";
 
@@ -51,6 +52,82 @@
 
   /* Tell the layout that this script runs. */
   root.setAttribute("data-site-js", "");
+
+  /* E-mail addresses, as on KU Leuven's pages: none of them is in the page
+     source. Each is written as data-u and data-d, its parts before and after
+     "@" spelt backwards (see _includes/email-data.html), and put together
+     only when a visitor asks: "Show e-mail" on the home page shows all the
+     addresses, the one in the footer turns into a link to the address, and
+     "Email me" in the top bar opens the mail program. */
+  var mailAddress = function (el) {
+    var backwards = function (s) {
+      return (s || "").split("").reverse().join("");
+    };
+    return backwards(el.getAttribute("data-u")) + "@" + backwards(el.getAttribute("data-d"));
+  };
+
+  /* A new link to el's address, its text free to break before "@" on a
+     narrow screen. In the footer it is a row like "Show e-mail" was, with
+     its text in a span and the same arrow.
+     The link appears where the visitor has just clicked, so for a moment it
+     ignores clicks: the second click of a double click, or a quick second
+     click, is not a request to write an e-mail. */
+  var addressLink = function (el) {
+    var address = mailAddress(el);
+    var at = address.indexOf("@");
+    var link = document.createElement("a");
+    var text = el.querySelector("span") ? document.createElement("span") : link;
+    link.className = el.className;
+    link.href = "mailto:" + address;
+    text.appendChild(document.createTextNode(address.slice(0, at)));
+    text.appendChild(document.createElement("wbr"));
+    text.appendChild(document.createTextNode(address.slice(at)));
+    if (text !== link) link.appendChild(text);
+    var arrow = el.querySelector("svg");
+    if (arrow) link.appendChild(arrow.cloneNode(true));
+    var shownAt = Date.now();
+    link.addEventListener("click", function (event) {
+      if (event.detail > 1 || Date.now() - shownAt < 800) event.preventDefault();
+    });
+    return link;
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-email-nojs]"), function (note) {
+    note.hidden = true;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-email-show]"), function (button) {
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      /* Change the page only once this click is over, so that no browser
+         can hand the click on to the new link. */
+      setTimeout(function () {
+        var list = document.getElementById(button.getAttribute("aria-controls") || "");
+        var first = null;
+        if (list) {
+          Array.prototype.forEach.call(list.querySelectorAll("[data-u]"), function (slot) {
+            var link = addressLink(slot);
+            slot.parentNode.replaceChild(link, slot);
+            if (!first) first = link;
+          });
+          Array.prototype.forEach.call(list.querySelectorAll("[data-email-row]"), function (row) {
+            row.hidden = false;
+          });
+          var gate = button.closest("[data-email-gate]");
+          if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
+        } else if (button.parentNode) {
+          first = addressLink(button);
+          button.parentNode.replaceChild(first, button);
+        }
+        /* The button is gone: keep the keyboard on the address. */
+        if (first) first.focus();
+      }, 0);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-email-send]"), function (link) {
+    link.addEventListener("click", function () {
+      link.href = "mailto:" + mailAddress(link);
+    });
+  });
 
   /* Letter keys follow the links in the top bar: [P] Publications, [A] ...
      A button in the footer turns them off (WCAG 2.1.4); the choice is kept.

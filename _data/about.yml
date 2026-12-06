@@ -61,6 +61,8 @@ interests:
     title_zh: "气候变化研究中的统计理论"
     icon: "thermo"
 
+# Shown only after a visitor clicks "Show e-mail"; the pages never contain
+# the addresses themselves.
 emails:
   - address: "jingkun.qiu@kuleuven.be"
     note: "Primary"

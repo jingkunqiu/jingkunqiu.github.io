@@ -962,6 +962,17 @@ html:not(.js) .nav-panel .k,
   color: var(--ink);
 }
 
+/* "Show e-mail" is a row like the address link it turns into. */
+button.fn-row {
+  width: 100%;
+  text-align: left;
+}
+
+/* Without JavaScript the row says that it is needed: plain text, no hover. */
+p.fn-row:hover {
+  border-color: var(--line-soft);
+}
+
 .fn-note {
   max-width: 506px;
   margin-top: 10px;
@@ -980,6 +991,11 @@ html:not(.js) .nav-panel .k,
   font-family: var(--mono);
   font-size: 0.875rem;
   overflow-wrap: anywhere;
+}
+
+/* "Show e-mail" on the home page, centred against the row's icon. */
+.email-show {
+  margin-top: calc((var(--pxg) - 36px) / 2);
 }
 
 .dim {

@@ -93,7 +93,6 @@
       "name": {{ site.title | jsonify }},
       "alternateName": {{ site.title_zh | jsonify }},
       "url": {{ page.url | absolute_url | jsonify }},
-      "email": {{ site.email | prepend: "mailto:" | jsonify }},
       "sameAs": {{ site.data.links | map: "url" | jsonify }}
     }
   </script>

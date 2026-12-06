@@ -10,6 +10,8 @@ en:
   skip: "Skip to content"
   menu: "Menu"
   email_me: "Email me"
+  show_email: "Show e-mail"
+  email_nojs: "Turn on JavaScript to see e-mail addresses."
   switch: "中文"
   switch_lang: "zh-Hans"
   # "Press P, A, T or H to navigate", with the letters from _data/nav.yml.
@@ -66,6 +68,8 @@ zh:
   skip: "跳到正文"
   menu: "菜单"
   email_me: "发邮件"
+  show_email: "显示邮箱"
+  email_nojs: "开启 JavaScript 后才能看到邮箱地址。"
   switch: "English"
   switch_lang: "en"
   keys_before: "按 "

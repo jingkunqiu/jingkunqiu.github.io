@@ -21,6 +21,8 @@ The text of the site lives in a few small files. Edit them on GitHub, commit, an
 
 Each file starts with a comment that explains its fields. To add a paper, an award or a talk, copy an existing block, paste it where it should appear, and change the values.
 
+E-mail addresses are written as usual in `_config.yml` and `_data/about.yml`, but the pages never contain them: as on KU Leuven's pages, visitors see them after clicking **Show e-mail**, which keeps them away from programs that collect addresses from web pages.
+
 ### English and Chinese
 
 Both languages come from the same files. A field whose name ends in `_zh` is the Chinese version of the field before it:
@@ -67,7 +69,7 @@ The site is plain Jekyll, built by GitHub Pages with its default plugins and no 
 | `_layouts/default.html` | The frame shared by every page. |
 | `_includes/` | Top bar, footer, site mark, icon helper and the language helper `tr.html`. |
 | `assets/css/site.css` | All of the styles. |
-| `assets/js/site.js` | Optional extras: the menu on small screens, the letter-key shortcuts and the filter tabs on the Publications and Talks pages. The site works without it. |
+| `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the filter tabs on the Publications and Talks pages, and showing the e-mail addresses. The site works without it, except that the e-mail addresses stay hidden. |
 | `assets/fonts/` | The two typefaces, with their licences. |
 
 To preview changes on your own computer, install Ruby, then run `gem install jekyll webrick` once and `jekyll serve` in this folder.
