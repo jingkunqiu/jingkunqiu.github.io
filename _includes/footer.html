@@ -5,7 +5,8 @@
     <div class="fb-brand">
       <div class="wm">{{ foot_name | escape }}</div>
       <div class="by">
-        <span class="cc">&copy; {{ site.time | date: "%Y" }} {{ foot_name | escape }}</span>
+        {%- comment %} The day GitHub Pages last built the site, that is, of the latest change to main. {% endcomment %}
+        <span class="cc">{{ L.updated }}{% include date.html date=site.time %}</span>
         <span class="cc">{{ L.credit }} <a href="https://claude.dev">claude.dev</a></span>
         <button type="button" class="cc keys-toggle" data-keys-toggle data-label-off="{{ L.keys_turn_off }}" data-label-on="{{ L.keys_turn_on }}" hidden>{{ L.keys_turn_off }}</button>
       </div>

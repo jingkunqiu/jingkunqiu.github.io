@@ -23,6 +23,8 @@ Each file starts with a comment that explains its fields. To add a paper, an awa
 
 E-mail addresses are written as usual in `_config.yml` and `_data/about.yml`, but the pages never contain them: as on KU Leuven's pages, visitors see them after clicking **Show e-mail**, which keeps them away from programs that collect addresses from web pages.
 
+The footer's "Last updated" date fills itself in: it is the day of the latest commit to `main`, in Brussels time (set by `timezone` in `_config.yml`).
+
 ### English and Chinese
 
 Both languages come from the same files. A field whose name ends in `_zh` is the Chinese version of the field before it:

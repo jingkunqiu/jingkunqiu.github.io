@@ -15,6 +15,10 @@ email: "jingkun.qiu@kuleuven.be"
 url: "https://jingkunqiu.github.io"
 baseurl: ""
 
+# Dates are worked out in this time zone, among them the "Last updated" date
+# in the footer: the day of the latest change to main.
+timezone: "Europe/Brussels"
+
 # The design is in _layouts/, _includes/ and assets/, not in a GitHub Pages theme.
 theme: null
 

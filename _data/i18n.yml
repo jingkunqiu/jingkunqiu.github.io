@@ -53,6 +53,8 @@ en:
   primary_link: "home page"
   primary_after: "."
   credit: "Design inspired by"
+  # Footer: "Last updated Dec 6, 2026", the date of the latest change.
+  updated: "Last updated "
   not_found_chip: "Not found"
   not_found_title: "This page does not exist."
   not_found_before: "Go back to the "
@@ -109,6 +111,7 @@ zh:
   primary_link: "主页"
   primary_after: "。"
   credit: "设计灵感来自"
+  updated: "最近更新于"
   not_found_chip: "未找到"
   not_found_title: "您访问的页面不存在。"
   not_found_before: "返回"

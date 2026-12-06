@@ -1,0 +1,8 @@
+{%- comment -%}
+  Prints a date in the language of the page, inside <time>: "Jun 23, 2026"
+  on English pages and "2026年6月23日" on Chinese pages. The date can be
+  written YYYY-MM-DD or be a time such as site.time.
+  Usage: {% include date.html date=site.time %}
+{%- endcomment -%}
+<time datetime="{{ include.date | date: "%Y-%m-%d" }}">{% if page.lang == "zh" %}{{ include.date | date: "%Y年%-m月%-d日" }}{% else %}{{ include.date | date: "%b %-d, %Y" }}{% endif %}</time>
+{%- comment -%} (This comment sits last so that the include leaves no stray whitespace.) {%- endcomment -%}

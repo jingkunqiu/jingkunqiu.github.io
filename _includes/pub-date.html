@@ -6,7 +6,7 @@
 {%- endcomment -%}
 {%- assign pd_date = include.pub.date | default: "" | strip -%}
 {%- if pd_date != "" -%}
-  <time datetime="{{ pd_date | date: "%Y-%m-%d" }}">{% if page.lang == "zh" %}{{ pd_date | date: "%Y年%-m月%-d日" }}{% else %}{{ pd_date | date: "%b %-d, %Y" }}{% endif %}</time>
+  {%- include date.html date=pd_date -%}
 {%- else -%}
   {{- include.pub.year | escape -}}
 {%- endif -%}
