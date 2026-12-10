@@ -8,18 +8,35 @@
 #
 #   date      shown in the date column
 #   event     name of the conference
-#   url       (optional) link for the conference; url_zh for its Chinese page
+#   url       (optional) link for the conference, or for the talk's own page
+#             in the conference programme; url_zh for its Chinese page
 #   location  city and country
 #   session   session name
 #   title     title of the talk
-#   type      (optional) the filter tab it goes under: invited, contributed
-#             or workshop, one per talk. A new type also needs its tab name
-#             in _data/i18n.yml, under types: and type:, in both en: and zh:.
-#             Without a type, a session with "Invited" in its name counts as
-#             invited and one with "Contributed" as contributed. The type
+#   type      (optional) the filter tab it goes under: invited, contributed,
+#             workshop or poster, one per talk. A new type also needs its tab
+#             name in _data/i18n.yml, under types: and type:, in both en: and
+#             zh:. Without a type, a session with "Invited" in its name counts
+#             as invited and one with "Contributed" as contributed. The type
 #             also sets the icon: a microphone for invited talks, a book for
-#             workshops and a screen for the rest.
+#             workshops, a poster board for posters and a screen for the rest.
+#   poster    (optional) the poster as a PDF: put the file in assets/files/
+#             and give its path, such as "/assets/files/poster.pdf". A link
+#             to it follows the name of the conference.
 #   featured  (optional) true for the one talk shown large at the top
+
+- date: "Dec 7–11, 2026"
+  date_zh: "2026年12月7–11日"
+  event: "AGU Annual Meeting"
+  event_zh: "美国地球物理联合会（AGU）年会"
+  url: "https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2079984"
+  location: "San Francisco, USA"
+  location_zh: "美国旧金山"
+  session: "Poster Session GC31K: Advancing Climate Attribution Science: Extreme Events, Associated Impacts, and Applications for Climate Justice I"
+  title: "Valid Confidence Intervals for Detection and Attribution in Climate Change Studies"
+  type: "poster"
+  poster: "/assets/files/agu26-gc31k-0554-poster.pdf"
+  featured: true
 
 - date: "Aug 1–6, 2026"
   date_zh: "2026年8月1–6日"
@@ -30,7 +47,6 @@
   location_zh: "美国波士顿"
   session: "Contributed Session: Advances in High-Dimensional Hypothesis Testing and Debiased Inference"
   title: "Optimally Adaptive Test for High Dimensional Hypotheses via Minimax Deficiency"
-  featured: true
 
 - date: "Jul 8–10, 2026"
   date_zh: "2026年7月8–10日"

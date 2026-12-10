@@ -73,6 +73,7 @@ The site is plain Jekyll, built by GitHub Pages with its default plugins and no 
 | `assets/css/site.css` | All of the styles. |
 | `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the filter tabs on the Publications and Talks pages, and showing the e-mail addresses. The site works without it, except that the e-mail addresses stay hidden. |
 | `assets/fonts/` | The two typefaces, with their licences. |
+| `assets/files/` | Files the pages link to, such as the PDF of a poster (see the `poster` field in `_data/presentations.yml`). |
 
 To preview changes on your own computer, install Ruby, then run `gem install jekyll webrick` once and `jekyll serve` in this folder.
 

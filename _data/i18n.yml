@@ -38,6 +38,7 @@ en:
     invited: "Invited"
     contributed: "Contributed"
     workshop: "Workshop"
+    poster: "Posters"
     other: "Other"
   type:
     journal: "Journal article"
@@ -45,7 +46,10 @@ en:
     invited: "Invited"
     contributed: "Contributed"
     workshop: "Workshop"
+    poster: "Poster"
     other: "Talk"
+  # Talks page: the link to a poster's PDF, after the name of the conference.
+  poster_pdf: "Poster PDF"
   scholar_more: "All papers on Google Scholar"
   pages: "Pages"
   elsewhere: "Elsewhere"
@@ -96,6 +100,7 @@ zh:
     invited: "邀请报告"
     contributed: "贡献报告"
     workshop: "工作坊"
+    poster: "海报"
     other: "其他"
   type:
     journal: "期刊论文"
@@ -103,7 +108,9 @@ zh:
     invited: "邀请报告"
     contributed: "贡献报告"
     workshop: "工作坊"
+    poster: "海报"
     other: "报告"
+  poster_pdf: "海报 PDF"
   scholar_more: "在 Google Scholar 查看全部论文"
   pages: "页面"
   elsewhere: "其他链接"
