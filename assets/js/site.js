@@ -60,7 +60,7 @@
      addresses, the one in the footer turns into a link to the address, and
      "Email me" in the top bar opens the mail program. */
   var backwards = function (s) {
-    return (s || "").split("").reverse().join("");
+    return Array.from(s || "").reverse().join("");
   };
   var mailAddress = function (el) {
     return backwards(el.getAttribute("data-u")) + "@" + backwards(el.getAttribute("data-d"));
@@ -133,16 +133,22 @@
      to them. Each link holds data-f1 and data-f2, the two halves of the
      file's address spelt backwards (see _includes/file-data.html). It shows,
      with the "/" before it, only when this script runs, and gets the address
-     only when a visitor reaches for it (pointer down or click, so the middle
-     button and "Copy link" work too); a click then downloads the file. */
+     only when a visitor reaches for it: pointer down, keyboard focus or click,
+     so the middle button and "Copy link" work too, also from the keyboard.
+     A click then downloads the file, once for a double click. */
   Array.prototype.forEach.call(document.querySelectorAll("a[data-file-get]"), function (link) {
     var arm = function () {
-      var address = backwards(link.getAttribute("data-f1")) + backwards(link.getAttribute("data-f2"));
-      link.href = address;
-      link.setAttribute("download", address.split("/").pop());
+      link.href = backwards(link.getAttribute("data-f1")) + backwards(link.getAttribute("data-f2"));
+      /* Empty: the browser names the file after its address, decoded, so a
+         name with spaces or Chinese characters stays readable. */
+      link.setAttribute("download", "");
     };
     link.addEventListener("pointerdown", arm);
-    link.addEventListener("click", arm);
+    link.addEventListener("focus", arm);
+    link.addEventListener("click", function (event) {
+      arm();
+      if (event.detail > 1) event.preventDefault();
+    });
     var gate = link.closest("[data-file-gate]");
     (gate || link).hidden = false;
   });

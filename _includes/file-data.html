@@ -4,7 +4,9 @@
   two halves, each written backwards, as _includes/email-data.html does for
   e-mail addresses. assets/js/site.js puts the address together only when a
   visitor reaches for the link, so the page source never links to the file.
-  Usage: <a href="#" data-file-get {% include file-data.html path=talk.poster %}>
+  Usage: <a href="#" data-file-get hidden {% include file-data.html path=talk.poster %}>
+  (site.js shows it. On the Talks page the link, without hidden, sits in a
+  <span data-file-gate hidden> with the "/" before it, which shows with it.)
 {%- endcomment -%}
 {%- assign fd_path = include.path | strip | relative_url -%}
 {%- assign fd_half = fd_path | size | divided_by: 2 -%}
