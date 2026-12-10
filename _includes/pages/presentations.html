@@ -44,7 +44,7 @@
       <p class="feat-title">{% include tr.html item=lead key="title" en=true %}</p>
       <div class="feat-by">
         {%- assign talk_url = lead.url %}{% if page.lang == "zh" and lead.url_zh %}{% assign talk_url = lead.url_zh %}{% endif %}
-        <p>{% if talk_url %}<a href="{{ talk_url | escape }}">{% include tr.html item=lead key="event" en=true %}</a>{% else %}{% include tr.html item=lead key="event" en=true %}{% endif %}{% if lead.poster %}<span class="sep" aria-hidden="true">/</span><a href="{{ lead.poster | relative_url | escape }}">{{ L.poster_pdf }}</a>{% endif %}</p>
+        <p>{% if talk_url %}<a href="{{ talk_url | escape }}">{% include tr.html item=lead key="event" en=true %}</a>{% else %}{% include tr.html item=lead key="event" en=true %}{% endif %}{% if lead.poster %}<span data-file-gate hidden><span class="sep" aria-hidden="true">/</span><a href="#" data-file-get {% include file-data.html path=lead.poster %}>{{ L.poster_pdf }}</a></span>{% endif %}</p>
         <p class="dim">{% include tr.html item=lead key="session" en=true %}</p>
       </div>
     </div>
@@ -63,7 +63,7 @@
     <div class="row-body">
       <p class="row-title">{% include tr.html item=item key="title" en=true %}</p>
       {%- assign talk_url = item.url %}{% if page.lang == "zh" and item.url_zh %}{% assign talk_url = item.url_zh %}{% endif %}
-      <p class="row-sub">{% if talk_url %}<a href="{{ talk_url | escape }}">{% include tr.html item=item key="event" en=true %}</a>{% else %}{% include tr.html item=item key="event" en=true %}{% endif %}{% if item.poster %}<span class="sep" aria-hidden="true">/</span><a href="{{ item.poster | relative_url | escape }}">{{ L.poster_pdf }}</a>{% endif %}</p>
+      <p class="row-sub">{% if talk_url %}<a href="{{ talk_url | escape }}">{% include tr.html item=item key="event" en=true %}</a>{% else %}{% include tr.html item=item key="event" en=true %}{% endif %}{% if item.poster %}<span data-file-gate hidden><span class="sep" aria-hidden="true">/</span><a href="#" data-file-get {% include file-data.html path=item.poster %}>{{ L.poster_pdf }}</a></span>{% endif %}</p>
       <p class="row-sub dim">{% include tr.html item=item key="session" en=true %}</p>
     </div>
     <div class="row-meta">{% include tr.html item=item key="location" %}</div>

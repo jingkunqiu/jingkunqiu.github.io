@@ -1007,6 +1007,13 @@ p.fn-row:hover {
   color: var(--ink-4);
 }
 
+/* The link after a separator ("海报 PDF") never breaks inside a Chinese
+   word. Not nowrap: with text-wrap: pretty that pulls the break back into
+   the conference name instead. */
+.sep + a {
+  word-break: keep-all;
+}
+
 /* Your own name in a list of authors. */
 .me {
   color: var(--ink);

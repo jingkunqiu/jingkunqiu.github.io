@@ -23,6 +23,8 @@ Each file starts with a comment that explains its fields. To add a paper, an awa
 
 E-mail addresses are written as usual in `_config.yml` and `_data/about.yml`, but the pages never contain them: as on KU Leuven's pages, visitors see them after clicking **Show e-mail**, which keeps them away from programs that collect addresses from web pages.
 
+Poster PDFs are kept away from such programs in the same way. A poster may show e-mail addresses, so the pages never link to its file in their source: the **Poster PDF** link on the Talks page gets the file's address only when a visitor reaches for it, and then downloads the file (`_includes/file-data.html`). Without JavaScript the link is not shown. Like the addresses in `_config.yml`, the file itself can still be found in this repository on GitHub.
+
 The footer's "Last updated" date fills itself in: it is the day of the latest commit to `main`, in Brussels time (set by `timezone` in `_config.yml`).
 
 ### English and Chinese
@@ -71,9 +73,9 @@ The site is plain Jekyll, built by GitHub Pages with its default plugins and no 
 | `_layouts/default.html` | The frame shared by every page. |
 | `_includes/` | Top bar, footer, site mark, icon helper and the language helper `tr.html`. |
 | `assets/css/site.css` | All of the styles. |
-| `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the filter tabs on the Publications and Talks pages, and showing the e-mail addresses. The site works without it, except that the e-mail addresses stay hidden. |
+| `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the filter tabs on the Publications and Talks pages, showing the e-mail addresses, and the links to poster PDFs. The site works without it, except that the e-mail addresses and those links stay hidden. |
 | `assets/fonts/` | The two typefaces, with their licences. |
-| `assets/files/` | Files the pages link to, such as the PDF of a poster (see the `poster` field in `_data/presentations.yml`). |
+| `assets/files/` | Files the pages offer, such as the PDF of a poster (see the `poster` field in `_data/presentations.yml`). |
 
 To preview changes on your own computer, install Ruby, then run `gem install jekyll webrick` once and `jekyll serve` in this folder.
 

@@ -21,8 +21,10 @@
 #             also sets the icon: a microphone for invited talks, a book for
 #             workshops, a poster board for posters and a screen for the rest.
 #   poster    (optional) the poster as a PDF: put the file in assets/files/
-#             and give its path, such as "/assets/files/poster.pdf". A link
-#             to it follows the name of the conference.
+#             and give its path, such as "/assets/files/poster.pdf". A
+#             "Poster PDF" link follows the name of the conference; like
+#             the e-mail addresses, the file is never linked in the page
+#             source (see README.md), and the link downloads it.
 #   featured  (optional) true for the one talk shown large at the top
 
 - date: "Dec 7–11, 2026"

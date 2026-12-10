@@ -1,0 +1,11 @@
+{%- comment -%}
+  Prints two data attributes that hold the address of a file, such as a
+  poster's PDF, in a form that programs collecting links do not follow: its
+  two halves, each written backwards, as _includes/email-data.html does for
+  e-mail addresses. assets/js/site.js puts the address together only when a
+  visitor reaches for the link, so the page source never links to the file.
+  Usage: <a href="#" data-file-get {% include file-data.html path=talk.poster %}>
+{%- endcomment -%}
+{%- assign fd_path = include.path | strip | relative_url -%}
+{%- assign fd_half = fd_path | size | divided_by: 2 -%}
+data-f1="{{ fd_path | slice: 0, fd_half | split: "" | reverse | join: "" | escape }}" data-f2="{{ fd_path | slice: fd_half, fd_path.size | split: "" | reverse | join: "" | escape }}"

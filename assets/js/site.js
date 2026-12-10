@@ -1,7 +1,7 @@
 /* Small enhancements. The site reads and navigates fine without this file,
-   except that e-mail addresses stay hidden: if it does not run, the inline
-   script in the layout drops the "js" class and the page falls back to its
-   no-JavaScript layout. */
+   except that e-mail addresses and the links to poster PDFs stay hidden:
+   if it does not run, the inline script in the layout drops the "js" class
+   and the page falls back to its no-JavaScript layout. */
 (function () {
   "use strict";
 
@@ -59,10 +59,10 @@
      only when a visitor asks: "Show e-mail" on the home page shows all the
      addresses, the one in the footer turns into a link to the address, and
      "Email me" in the top bar opens the mail program. */
+  var backwards = function (s) {
+    return (s || "").split("").reverse().join("");
+  };
   var mailAddress = function (el) {
-    var backwards = function (s) {
-      return (s || "").split("").reverse().join("");
-    };
     return backwards(el.getAttribute("data-u")) + "@" + backwards(el.getAttribute("data-d"));
   };
 
@@ -127,6 +127,24 @@
     link.addEventListener("click", function () {
       link.href = "mailto:" + mailAddress(link);
     });
+  });
+
+  /* Files such as a poster's PDF, the same way: the page source never links
+     to them. Each link holds data-f1 and data-f2, the two halves of the
+     file's address spelt backwards (see _includes/file-data.html). It shows,
+     with the "/" before it, only when this script runs, and gets the address
+     only when a visitor reaches for it (pointer down or click, so the middle
+     button and "Copy link" work too); a click then downloads the file. */
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-file-get]"), function (link) {
+    var arm = function () {
+      var address = backwards(link.getAttribute("data-f1")) + backwards(link.getAttribute("data-f2"));
+      link.href = address;
+      link.setAttribute("download", address.split("/").pop());
+    };
+    link.addEventListener("pointerdown", arm);
+    link.addEventListener("click", arm);
+    var gate = link.closest("[data-file-gate]");
+    (gate || link).hidden = false;
   });
 
   /* Letter keys follow the links in the top bar: [P] Publications, [A] ...
