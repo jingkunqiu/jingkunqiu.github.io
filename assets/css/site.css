@@ -366,6 +366,17 @@ h2 {
   box-shadow: inset 0 0 0 1px var(--ink-3);
 }
 
+/* Its 文A icon, at twice its pixel size; the smaller padding keeps the
+   button as tall as "Email me" beside it. */
+.btn.lang {
+  padding: 5px 11px;
+}
+
+.btn.lang .pxg {
+  width: 26px;
+  height: 24px;
+}
+
 .nav-burger {
   display: none;
   position: relative;

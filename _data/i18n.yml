@@ -12,6 +12,8 @@ en:
   email_me: "Email me"
   show_email: "Show e-mail"
   email_nojs: "Turn on JavaScript to see e-mail addresses."
+  # The language switch is a 文A icon. This label, in the other language, is
+  # shown on hover and read out by screen readers.
   switch: "中文"
   switch_lang: "zh-Hans"
   # "Press P, A, T or H to navigate", with the letters from _data/nav.yml.

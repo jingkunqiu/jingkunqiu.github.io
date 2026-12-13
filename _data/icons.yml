@@ -72,6 +72,10 @@ dot:
   w: 16
   h: 16
   d: "M6 6h4v1h-4zM6 7h4v1h-4zM6 8h4v1h-4zM6 9h4v1h-4z"
+translate:
+  w: 13
+  h: 12
+  d: "M3 0h1v1h-1zM0 1h7v1h-7zM1 2h1v1h-1zM5 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM3 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM9 5h1v1h-1zM0 6h2v1h-2zM5 6h2v1h-2zM8 6h1v1h-1zM10 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM7 8h1v1h-1zM11 8h1v1h-1zM7 9h5v1h-5zM6 10h1v1h-1zM12 10h1v1h-1zM6 11h1v1h-1zM12 11h1v1h-1z"
 arrow-ne:
   w: 7
   h: 7
