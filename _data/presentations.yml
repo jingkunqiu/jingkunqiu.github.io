@@ -19,7 +19,7 @@
 #             zh:. Without a type, a session with "Invited" in its name counts
 #             as invited and one with "Contributed" as contributed. The type
 #             also sets the icon: a microphone for invited talks, a book for
-#             workshops, a poster board for posters and a screen for the rest.
+#             workshops, a poster sheet for posters and a screen for the rest.
 #   poster    (optional) the poster as a PDF: put the file in assets/files/
 #             and give its path, such as "/assets/files/poster.pdf". A
 #             "Poster PDF" link follows the name of the conference; like

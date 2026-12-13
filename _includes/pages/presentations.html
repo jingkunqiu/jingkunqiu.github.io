@@ -28,7 +28,7 @@
   {%- assign n = at | plus: 0 %}
   {%- assign lead = talks[n] %}
   {%- assign type = types[n] %}
-  {%- assign icon_name = "screen" %}{% if type == "invited" %}{% assign icon_name = "mic" %}{% elsif type == "workshop" %}{% assign icon_name = "book" %}{% elsif type == "poster" %}{% assign icon_name = "board" %}{% endif %}
+  {%- assign icon_name = "screen" %}{% if type == "invited" %}{% assign icon_name = "mic" %}{% elsif type == "workshop" %}{% assign icon_name = "book" %}{% elsif type == "poster" %}{% assign icon_name = "poster" %}{% endif %}
   {%- if forloop.first %}
   {%- assign i = i | plus: 1 %}
   <li class="feat stag" style="--i:{{ i }}" data-type="{{ type | escape }}" data-entry="{{ n }}" data-lead="{{ lead_for[forloop.index0] | escape }}">
@@ -52,7 +52,7 @@
   {%- endfor %}
   {%- for item in talks %}
   {%- assign type = types[forloop.index0] %}
-  {%- assign icon_name = "screen" %}{% if type == "invited" %}{% assign icon_name = "mic" %}{% elsif type == "workshop" %}{% assign icon_name = "book" %}{% elsif type == "poster" %}{% assign icon_name = "board" %}{% endif %}
+  {%- assign icon_name = "screen" %}{% if type == "invited" %}{% assign icon_name = "mic" %}{% elsif type == "workshop" %}{% assign icon_name = "book" %}{% elsif type == "poster" %}{% assign icon_name = "poster" %}{% endif %}
   {%- if forloop.index0 == lead_index %}
   <li class="row has-meta" data-type="{{ type | escape }}" data-entry="{{ forloop.index0 }}" hidden>
   {%- else %}

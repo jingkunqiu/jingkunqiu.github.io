@@ -57,7 +57,7 @@ The Home, Awards and Talks pages each show one photo, set in the `photo:` block 
 
 The `icon` fields take one of these names:
 
-`hi` `chat` `cap` `book` `building` `journal` `paper` `infinity` `tesseract` `thermo` `mail` `trophy` `plane` `star` `medal` `board` `screen` `mic` `question` `dot`
+`hi` `chat` `cap` `book` `building` `journal` `paper` `infinity` `tesseract` `thermo` `mail` `trophy` `plane` `star` `medal` `board` `poster` `screen` `mic` `question` `dot`
 
 The icons are drawn as ASCII art in `_dev/icons.txt`. To change one or add a new one, edit that file and run `python3 _dev/build_icons.py`, which rewrites `_data/icons.yml`.
 
