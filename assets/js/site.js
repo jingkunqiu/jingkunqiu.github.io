@@ -1,8 +1,10 @@
 /* Small enhancements. The site reads and navigates fine without this file,
    except that e-mail addresses, the links to poster PDFs and the theme
    button stay hidden (the page then follows the system's dark or light
-   setting): if it does not run, the inline script in the layout drops the
-   "js" class and the page falls back to its no-JavaScript layout. */
+   setting, or a choice made earlier with the button, which the layout's
+   inline script still applies): if it does not run, the inline script in
+   the layout drops the "js" class and the page falls back to its
+   no-JavaScript layout. */
 (function () {
   "use strict";
 
@@ -155,15 +157,18 @@
   });
 
   /* Dark or light mode. The page follows the system's setting until the
-     visitor clicks the theme button in the top bar. The choice is kept
-     (localStorage "theme", which the layout's inline script applies before
-     anything is drawn) only while it differs from the system's setting, so
-     clicking back to the system's mode follows the system again. The button
-     shows the mode a click turns on, and its title names it. */
+     visitor clicks the theme button in the top bar. A click that makes the
+     page differ from the system's setting stores the choice (localStorage
+     "theme", which the layout's inline script applies before anything is
+     drawn), and the choice stays if the system's setting changes later; a
+     click back to the system's mode clears it, so the page follows the
+     system again. The button shows the mode a click turns on, and its title
+     names it. The theme-color metas give the browser's own bar the page's
+     colour while a choice applies; data-own keeps what the page says. */
   var themeButtons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
   var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
   var themeMetas = Array.prototype.map.call(document.querySelectorAll('meta[name="theme-color"]'), function (meta) {
-    return { meta: meta, own: meta.getAttribute("content") };
+    return { meta: meta, own: meta.getAttribute("data-own") || meta.getAttribute("content") };
   });
 
   var isDark = function () {
@@ -184,9 +189,14 @@
     });
   };
 
+  /* Every colour switches at once: transitions are off while the new
+     colours are worked out (see .theme-switching in site.css). */
   var useTheme = function (theme) {
+    root.classList.add("theme-switching");
     if (theme === "dark" || theme === "light") root.setAttribute("data-theme", theme);
     else root.removeAttribute("data-theme");
+    void getComputedStyle(root).color;
+    root.classList.remove("theme-switching");
     showTheme();
   };
 

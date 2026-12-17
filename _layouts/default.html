@@ -74,10 +74,19 @@
         if (localStorage.getItem("keys") === "off") d.classList.add("keys-off");
       } catch (e) {}
       /* Dark or light mode as the visitor chose it with the theme button
-         (assets/js/site.js), set before anything is drawn. */
+         (assets/js/site.js), set before anything is drawn; the browser's
+         own bar takes the page's colour too (data-own keeps its own). */
       try {
         var theme = localStorage.getItem("theme");
-        if (theme === "dark" || theme === "light") d.setAttribute("data-theme", theme);
+        if (theme === "dark" || theme === "light") {
+          d.setAttribute("data-theme", theme);
+          var bg = getComputedStyle(d).getPropertyValue("--bg").trim();
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          for (var i = 0; bg && i < metas.length; i++) {
+            metas[i].setAttribute("data-own", metas[i].getAttribute("content"));
+            metas[i].setAttribute("content", bg);
+          }
+        }
       } catch (e) {}
       try {
         if (!sessionStorage.getItem("seen")) {

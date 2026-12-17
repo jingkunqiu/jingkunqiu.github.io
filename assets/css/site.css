@@ -90,11 +90,11 @@
   --tile: 96px; /* size of the icon in a featured block */
 }
 
-/* Dark mode: as the system asks, unless the visitor chose light with the
-   theme button in the top bar, or whenever they chose dark (data-theme,
-   set by the layout's inline script and assets/js/site.js). The two lists
-   of dark colours must stay the same. */
-@media (prefers-color-scheme: dark) {
+/* Dark mode, on screen only (printing stays light): as the system asks,
+   unless the visitor chose light with the theme button in the top bar, or
+   whenever they chose dark (data-theme, set by the layout's inline script
+   and assets/js/site.js). The two lists of dark colours must stay the same. */
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #141413;
     --panel: #121110;
@@ -109,19 +109,21 @@
   }
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
 
-  --bg: #141413;
-  --panel: #121110;
-  --ink: #faf9f5;
-  --ink-2: #b0aea5;
-  --ink-3: #87867f;
-  --ink-4: #5e5d59;
-  --accent: #d97757;
-  --paper: #faf9f5;
-  --line: rgb(250 249 245 / 0.16);
-  --line-soft: rgb(250 249 245 / 0.09);
+    --bg: #141413;
+    --panel: #121110;
+    --ink: #faf9f5;
+    --ink-2: #b0aea5;
+    --ink-3: #87867f;
+    --ink-4: #5e5d59;
+    --accent: #d97757;
+    --paper: #faf9f5;
+    --line: rgb(250 249 245 / 0.16);
+    --line-soft: rgb(250 249 245 / 0.09);
+  }
 }
 
 :root[data-theme="light"] {
@@ -206,6 +208,14 @@ h2 {
 
 [hidden] {
   display: none !important;
+}
+
+/* While the theme button switches modes, every colour changes at once
+   (assets/js/site.js), rather than some fading from the old mode. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }
 
 /* Links inside running text. */
@@ -380,7 +390,8 @@ h2 {
   box-shadow: 0 0 0 2px var(--paper);
 }
 
-/* The language switch: a quiet outlined button beside "Email me". */
+/* The icon buttons (文A, and the sun or moon): quiet outlined buttons
+   beside "Email me". */
 .btn.ghost {
   box-shadow: inset 0 0 0 1px var(--line);
 }
@@ -629,10 +640,15 @@ html:not(.js) .nav-panel .k,
   display: none;
 }
 
-/* Show the filter tabs from the first paint, so the list does not jump
-   when the script runs; the layout script undoes this if it never runs. */
+/* Show the filter tabs and the theme button from the first paint, so the
+   list and the top bar do not jump when the script runs; the layout script
+   undoes this if it never runs. */
 .js .filters[data-tabs][hidden] {
   display: flex !important;
+}
+
+.js .theme[data-theme-toggle][hidden] {
+  display: inline-flex !important;
 }
 
 .js .list-aside[data-count] {
@@ -1482,17 +1498,18 @@ a.plain:hover {
 /* The smallest phones: tighter buttons, so the top bar fits even with
    enlarged text spacing. */
 @media (max-width: 400px) {
-  .nav-in {
-    gap: 8px;
+  .nav-in,
+  .nav-cta {
+    gap: 6px;
   }
 
   .btn {
-    padding: 7px 11px;
+    padding: 7px 9px;
   }
 
   .btn.ico {
     min-width: 0;
-    padding: 5px;
+    padding: 5px 2px;
   }
 }
 
@@ -1510,6 +1527,12 @@ a.plain:hover {
 
 /* Windows contrast themes: colours are replaced, so mark state another way. */
 @media (forced-colors: active) {
+  /* Colours are forced, so the theme button would change nothing. */
+  .js .theme[data-theme-toggle][hidden],
+  .theme {
+    display: none !important;
+  }
+
   .filters .on,
   .nav-links a.on,
   .nav-panel a.on {

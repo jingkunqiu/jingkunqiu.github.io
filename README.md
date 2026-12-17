@@ -73,7 +73,7 @@ The site is plain Jekyll, built by GitHub Pages with its default plugins and no 
 | `_layouts/default.html` | The frame shared by every page. |
 | `_includes/` | Top bar, footer, site mark, icon helper and the language helper `tr.html`. |
 | `assets/css/site.css` | All of the styles. |
-| `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the dark/light button in the top bar, the filter tabs on the Publications and Talks pages, showing the e-mail addresses, and the links to poster PDFs. The site works without it, except that the e-mail addresses and those links stay hidden and the button is not shown. Without a choice made with the button, the site is dark or light as the visitor's system is set; a choice is kept in their browser. |
+| `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the dark/light button in the top bar, the filter tabs on the Publications and Talks pages, showing the e-mail addresses, and the links to poster PDFs. The site works without it, except that the e-mail addresses and those links stay hidden and the button is not shown. Without a choice made with the button, the site is dark or light as the visitor's system is set; a choice is kept in their browser. Printing is always light. |
 | `assets/fonts/` | The two typefaces, with their licences. |
 | `assets/files/` | Files the pages offer, such as the PDF of a poster (see the `poster` field in `_data/presentations.yml`). |
 
