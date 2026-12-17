@@ -25,7 +25,7 @@ E-mail addresses are written as usual in `_config.yml` and `_data/about.yml`, bu
 
 Poster PDFs are kept away from such programs in the same way. A poster may show e-mail addresses, so the pages never link to its file in their source: the **Poster PDF** link on the Talks page gets the file's address only when a visitor reaches for it, and then downloads the file (`_includes/file-data.html`). Without JavaScript the link is not shown. Like the addresses in `_config.yml`, the file itself can still be found in this repository on GitHub.
 
-The footer's "Last updated" date fills itself in: it is the day of the latest commit to `main`, in Brussels time (set by `timezone` in `_config.yml`).
+The footer's "Last updated" date fills itself in: it is the day of the latest commit to `main`, in UTC (set by `timezone` in `_config.yml`).
 
 ### English and Chinese
 
