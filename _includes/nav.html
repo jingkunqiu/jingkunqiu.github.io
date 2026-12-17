@@ -19,8 +19,11 @@
     <div class="nav-cta">
       {%- if nav_twin %}
       {%- comment %} The 文A icon. Its title names the other language in that language: shown on hover, and the link's name for screen readers (an aria-label as well would be read twice). {% endcomment %}
-      <a class="btn ghost lang" href="{{ nav_twin.url | relative_url }}" hreflang="{{ L.switch_lang }}" lang="{{ L.switch_lang }}" title="{{ L.switch }}">{% include icon.html name="translate" %}</a>
+      <a class="btn ghost ico lang" href="{{ nav_twin.url | relative_url }}" hreflang="{{ L.switch_lang }}" lang="{{ L.switch_lang }}" title="{{ L.switch }}">{% include icon.html name="translate" %}</a>
       {%- endif %}
+      {%- comment %} Dark or light mode (assets/js/site.js), shown only when the script runs. It shows the moon in light mode and the sun in dark
+      mode, and its title names the mode a click turns on. {% endcomment %}
+      <button type="button" class="btn ghost ico theme" data-theme-toggle data-label-dark="{{ L.theme_dark }}" data-label-light="{{ L.theme_light }}" title="{{ L.theme_dark }}" hidden>{% include icon.html name="moon" class="moon" %}{% include icon.html name="sun" class="sun" %}</button>
       {%- comment %} Opens the mail program (assets/js/site.js); without JavaScript it leads to the e-mail section of the home page. {% endcomment %}
       <a class="btn solid" href="{% include page-url.html ref='about' lang=page.lang %}#email" data-email-send {% include email-data.html address=site.email %}>{{ L.email_me }}</a>
     </div>

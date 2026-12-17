@@ -57,7 +57,7 @@ The Home, Awards and Talks pages each show one photo, set in the `photo:` block 
 
 The `icon` fields take one of these names:
 
-`hi` `chat` `cap` `book` `building` `journal` `paper` `infinity` `tesseract` `thermo` `mail` `trophy` `plane` `star` `medal` `board` `poster` `screen` `mic` `question` `dot` `translate`
+`hi` `chat` `cap` `book` `building` `journal` `paper` `infinity` `tesseract` `thermo` `mail` `trophy` `plane` `star` `medal` `board` `poster` `screen` `mic` `question` `dot` `translate` `sun` `moon`
 
 The icons are drawn as ASCII art in `_dev/icons.txt`. To change one or add a new one, edit that file and run `python3 _dev/build_icons.py`, which rewrites `_data/icons.yml`.
 
@@ -73,7 +73,7 @@ The site is plain Jekyll, built by GitHub Pages with its default plugins and no 
 | `_layouts/default.html` | The frame shared by every page. |
 | `_includes/` | Top bar, footer, site mark, icon helper and the language helper `tr.html`. |
 | `assets/css/site.css` | All of the styles. |
-| `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the filter tabs on the Publications and Talks pages, showing the e-mail addresses, and the links to poster PDFs. The site works without it, except that the e-mail addresses and those links stay hidden. |
+| `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the dark/light button in the top bar, the filter tabs on the Publications and Talks pages, showing the e-mail addresses, and the links to poster PDFs. The site works without it, except that the e-mail addresses and those links stay hidden and the button is not shown. Without a choice made with the button, the site is dark or light as the visitor's system is set; a choice is kept in their browser. |
 | `assets/fonts/` | The two typefaces, with their licences. |
 | `assets/files/` | Files the pages offer, such as the PDF of a poster (see the `poster` field in `_data/presentations.yml`). |
 

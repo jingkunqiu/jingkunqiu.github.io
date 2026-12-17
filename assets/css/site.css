@@ -90,8 +90,12 @@
   --tile: 96px; /* size of the icon in a featured block */
 }
 
+/* Dark mode: as the system asks, unless the visitor chose light with the
+   theme button in the top bar, or whenever they chose dark (data-theme,
+   set by the layout's inline script and assets/js/site.js). The two lists
+   of dark colours must stay the same. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #141413;
     --panel: #121110;
     --ink: #faf9f5;
@@ -103,6 +107,25 @@
     --line: rgb(250 249 245 / 0.16);
     --line-soft: rgb(250 249 245 / 0.09);
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #141413;
+  --panel: #121110;
+  --ink: #faf9f5;
+  --ink-2: #b0aea5;
+  --ink-3: #87867f;
+  --ink-4: #5e5d59;
+  --accent: #d97757;
+  --paper: #faf9f5;
+  --line: rgb(250 249 245 / 0.16);
+  --line-soft: rgb(250 249 245 / 0.09);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 /* 3. Base ------------------------------------------------------------------- */
@@ -366,15 +389,36 @@ h2 {
   box-shadow: inset 0 0 0 1px var(--ink-3);
 }
 
-/* Its 文A icon, at twice its pixel size; the smaller padding keeps the
-   button as tall as "Email me" beside it. */
-.btn.lang {
+/* The icon buttons (文A, and the sun or moon): the icon at twice its pixel
+   size; the smaller padding keeps them as tall as "Email me" beside them. */
+.btn.ico {
   padding: 5px 11px;
 }
 
-.btn.lang .pxg {
+.btn.ico .pxg {
   width: 26px;
   height: 24px;
+}
+
+/* The theme button shows the mode a click turns on: the moon in light mode,
+   the sun in dark mode. */
+.theme .sun,
+:root[data-theme="dark"] .theme .moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme .sun {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme .moon {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .theme .sun {
+    display: block;
+  }
 }
 
 .nav-burger {
@@ -1444,6 +1488,11 @@ a.plain:hover {
 
   .btn {
     padding: 7px 11px;
+  }
+
+  .btn.ico {
+    min-width: 0;
+    padding: 5px;
   }
 }
 

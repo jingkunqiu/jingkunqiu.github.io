@@ -1,7 +1,8 @@
 /* Small enhancements. The site reads and navigates fine without this file,
-   except that e-mail addresses and the links to poster PDFs stay hidden:
-   if it does not run, the inline script in the layout drops the "js" class
-   and the page falls back to its no-JavaScript layout. */
+   except that e-mail addresses, the links to poster PDFs and the theme
+   button stay hidden (the page then follows the system's dark or light
+   setting): if it does not run, the inline script in the layout drops the
+   "js" class and the page falls back to its no-JavaScript layout. */
 (function () {
   "use strict";
 
@@ -152,6 +153,75 @@
     var gate = link.closest("[data-file-gate]");
     (gate || link).hidden = false;
   });
+
+  /* Dark or light mode. The page follows the system's setting until the
+     visitor clicks the theme button in the top bar. The choice is kept
+     (localStorage "theme", which the layout's inline script applies before
+     anything is drawn) only while it differs from the system's setting, so
+     clicking back to the system's mode follows the system again. The button
+     shows the mode a click turns on, and its title names it. */
+  var themeButtons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
+  var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  var themeMetas = Array.prototype.map.call(document.querySelectorAll('meta[name="theme-color"]'), function (meta) {
+    return { meta: meta, own: meta.getAttribute("content") };
+  });
+
+  var isDark = function () {
+    var chosen = root.getAttribute("data-theme");
+    return chosen ? chosen === "dark" : systemDark.matches;
+  };
+
+  var showTheme = function () {
+    var dark = isDark();
+    var chosen = root.getAttribute("data-theme");
+    var bg = getComputedStyle(root).getPropertyValue("--bg").trim();
+    themeButtons.forEach(function (button) {
+      button.title = button.getAttribute(dark ? "data-label-light" : "data-label-dark");
+    });
+    /* The browser's own bar takes the page's colour. */
+    themeMetas.forEach(function (item) {
+      item.meta.setAttribute("content", chosen && bg ? bg : item.own);
+    });
+  };
+
+  var useTheme = function (theme) {
+    if (theme === "dark" || theme === "light") root.setAttribute("data-theme", theme);
+    else root.removeAttribute("data-theme");
+    showTheme();
+  };
+
+  var readTheme = function () {
+    var theme = null;
+    try {
+      theme = localStorage.getItem("theme");
+    } catch (e) {}
+    useTheme(theme);
+  };
+
+  if (themeButtons.length) {
+    themeButtons.forEach(function (button) {
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        var dark = !isDark();
+        var theme = dark === systemDark.matches ? null : dark ? "dark" : "light";
+        try {
+          if (theme) localStorage.setItem("theme", theme);
+          else localStorage.removeItem("theme");
+        } catch (e) {}
+        useTheme(theme);
+      });
+    });
+    systemDark.addEventListener("change", showTheme);
+    /* Follow the latest choice on a page restored by Back or Forward, and in
+       other open tabs. */
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) readTheme();
+    });
+    window.addEventListener("storage", function (event) {
+      if (event.key === "theme") readTheme();
+    });
+    showTheme();
+  }
 
   /* Letter keys follow the links in the top bar: [P] Publications, [A] ...
      A button in the footer turns them off (WCAG 2.1.4); the choice is kept.
