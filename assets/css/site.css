@@ -126,8 +126,10 @@
   }
 }
 
+/* "only": a browser set to darken websites by itself (such as Chrome's
+   "Darken websites") then leaves the page light, as the visitor chose. */
 :root[data-theme="light"] {
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 /* 3. Base ------------------------------------------------------------------- */
@@ -1510,6 +1512,15 @@ a.plain:hover {
   .btn.ico {
     min-width: 0;
     padding: 5px 2px;
+  }
+}
+
+/* Screens of 300 px and less, such as a folded phone at 280 px: smaller
+   gaps, so that the top bar still fits. */
+@media (max-width: 300px) {
+  .nav-in,
+  .nav-cta {
+    gap: 4px;
   }
 }
 
