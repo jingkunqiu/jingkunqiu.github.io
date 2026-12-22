@@ -434,10 +434,11 @@ h2 {
 /* Its menu hangs from the button with the two other modes, so a choice
    moves its icon up to the button and the one it replaces down here. The
    three make one column: a button's outline sits 2px inside its edge, so
-   an overlap of 3px puts two neighbours' outlines on the same line, and an
-   opaque background keeps that line from being drawn twice. (Not with
-   .btn + .btn: the mode in use is hidden here, but still counts.) The one
-   under the pointer or in focus is drawn in front of the others. */
+   an overlap of 3px puts two neighbours' outlines on the same line. The
+   background inside the outline keeps that line from being drawn twice,
+   and leaves the sides of the column unbroken. (Not with .btn + .btn: the
+   mode in use is hidden here, but still counts.) The one under the pointer
+   or in focus is drawn in front of the others. */
 .theme-menu {
   position: absolute;
   top: 100%;
@@ -447,7 +448,7 @@ h2 {
 }
 
 .theme-pick .btn {
-  background: var(--bg);
+  background: var(--bg) padding-box;
 }
 
 .theme-menu .btn {
