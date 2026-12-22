@@ -12,8 +12,13 @@ en:
   email_me: "Email me"
   show_email: "Show e-mail"
   email_nojs: "Turn on JavaScript to see e-mail addresses."
-  # The language switch is a 文A icon. This label, in the other language, is
-  # shown on hover and read out by screen readers.
+  # The language button in the top bar (文A) and its menu: "lang_auto" while
+  # the site follows the visitor's browser, "lang_here" after a choice, and
+  # "switch", the other language named in itself, for its icon in the menu
+  # (and for the plain 文A link shown when JavaScript is off). All are shown
+  # on hover and read out by screen readers.
+  lang_auto: "Language: system"
+  lang_here: "Language: English"
   switch: "中文"
   switch_lang: "zh-Hans"
   # The theme button in the top bar and its menu: each names a mode, the one
@@ -85,6 +90,8 @@ zh:
   email_me: "发邮件"
   show_email: "显示邮箱"
   email_nojs: "开启 JavaScript 后才能看到邮箱地址。"
+  lang_auto: "语言：跟随系统"
+  lang_here: "语言：中文"
   switch: "English"
   switch_lang: "en"
   theme_system: "外观：跟随系统"

@@ -392,8 +392,8 @@ h2 {
   box-shadow: 0 0 0 2px var(--paper);
 }
 
-/* The icon buttons (文A, and the theme button with its menu): quiet outlined
-   buttons beside "Email me". */
+/* The icon buttons (language and theme) and the icons in their menus: quiet
+   outlined buttons beside "Email me". */
 .btn.ghost {
   box-shadow: inset 0 0 0 1px var(--line);
 }
@@ -413,33 +413,38 @@ h2 {
   height: 24px;
 }
 
-/* The theme button shows the mode in use: a monitor while the page follows
-   the visitor's device, the sun or the moon after a choice (data-theme). */
-.theme-pick {
+/* The language and theme buttons. Each shows the setting in use: 文A or a
+   monitor while the site follows the visitor's browser or device, and after
+   a choice the icon chosen (data-lang-chosen, data-theme). */
+.pick {
   position: relative;
   display: flex;
   isolation: isolate;
 }
 
+.lang .pxg,
 .theme .pxg {
   display: none;
 }
 
+:root:not([data-lang-chosen]) .lang .auto,
+:root[data-lang-chosen]:lang(zh) .lang .zh,
+:root[data-lang-chosen]:lang(en) .lang .en,
 :root:not([data-theme]) .theme .monitor,
 :root[data-theme="light"] .theme .sun,
 :root[data-theme="dark"] .theme .moon {
   display: block;
 }
 
-/* Its menu hangs from the button with the two other modes, so a choice
+/* The menu hangs from its button with the two other settings, so a choice
    moves its icon up to the button and the one it replaces down here. The
    three make one column: a button's outline sits 2px inside its edge, so
    an overlap of 3px puts two neighbours' outlines on the same line. The
    background inside the outline keeps that line from being drawn twice,
    and leaves the sides of the column unbroken. (Not with .btn + .btn: the
-   mode in use is hidden here, but still counts.) The one under the pointer
-   or in focus is drawn in front of the others. */
-.theme-menu {
+   setting in use is hidden here, but still counts.) The one under the
+   pointer or in focus is drawn in front of the others. */
+.pick-menu {
   position: absolute;
   top: 100%;
   right: 0;
@@ -447,26 +452,29 @@ h2 {
   display: grid;
 }
 
-.theme-pick .btn {
+.pick .btn {
   background: var(--bg) padding-box;
 }
 
-.theme-menu .btn {
+.pick-menu .btn {
   margin-top: -3px;
 }
 
-.theme-pick .theme {
+.pick > .btn {
   z-index: 1;
 }
 
-.theme-menu .btn:hover,
-.theme-menu .btn:focus-visible {
+.pick-menu .btn:hover,
+.pick-menu .btn:focus-visible {
   z-index: 2;
 }
 
-:root:not([data-theme]) .theme-menu [data-theme-set="system"],
-:root[data-theme="light"] .theme-menu [data-theme-set="light"],
-:root[data-theme="dark"] .theme-menu [data-theme-set="dark"] {
+:root:not([data-lang-chosen]) [data-lang-set="auto"],
+:root[data-lang-chosen]:lang(zh) [data-lang-set="zh"],
+:root[data-lang-chosen]:lang(en) [data-lang-set="en"],
+:root:not([data-theme]) [data-theme-set="system"],
+:root[data-theme="light"] [data-theme-set="light"],
+:root[data-theme="dark"] [data-theme-set="dark"] {
   display: none;
 }
 
@@ -474,16 +482,21 @@ h2 {
    Chromium does not click through until the animation ends, so a quick
    click on an icon would be lost. */
 @media (prefers-reduced-motion: no-preference) {
-  .theme-menu {
-    animation: theme-drop 0.16s var(--ease-out);
+  .pick-menu {
+    animation: pick-drop 0.16s var(--ease-out);
   }
 }
 
-@keyframes theme-drop {
+@keyframes pick-drop {
   from {
     opacity: 0;
     transform: translateY(-8px);
   }
+}
+
+/* With JavaScript on, the language menu takes the place of the 文A link. */
+.js .lang-link {
+  display: none;
 }
 
 .nav-burger {
@@ -694,11 +707,11 @@ html:not(.js) .nav-panel .k,
   display: none;
 }
 
-/* Show the filter tabs and the theme button from the first paint, so the
-   list and the top bar do not jump when the script runs; the layout script
-   undoes this if it never runs. */
+/* Show the filter tabs and the language and theme buttons from the first
+   paint, so the list and the top bar do not jump when the script runs; the
+   layout script undoes this if it never runs. */
 .js .filters[data-tabs][hidden],
-.js .theme-pick[data-theme-pick][hidden] {
+.js .pick[hidden] {
   display: flex !important;
 }
 
@@ -1588,8 +1601,8 @@ a.plain:hover {
 /* Windows contrast themes: colours are replaced, so mark state another way. */
 @media (forced-colors: active) {
   /* Colours are forced, so the theme button would change nothing. */
-  .js .theme-pick[data-theme-pick][hidden],
-  .theme-pick {
+  .js .pick[data-theme-pick][hidden],
+  .pick[data-theme-pick] {
     display: none !important;
   }
 

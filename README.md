@@ -39,6 +39,8 @@ Both languages come from the same files. A field whose name ends in `_zh` is the
 
 The English pages show `title`, the Chinese pages show `title_zh`. When an entry has no `_zh` field, the Chinese page shows the English text, which is what you want for paper and talk titles.
 
+The 文A button in the top bar follows the visitor's browser: someone who comes to an English page from outside the site, with a browser set to Chinese before English, sees its Chinese version instead. Its menu offers Chinese (中文) and English (Eng); a choice is kept in the visitor's browser, and choosing Chinese has the same effect as a Chinese browser. Chinese pages never turn into English ones by themselves, so links to them always open in Chinese. The script in `_layouts/default.html` does this; without JavaScript, 文A is a plain link to the page in the other language.
+
 Three rules keep the build working:
 
 - keep the double quotes around every value;
@@ -57,7 +59,7 @@ The Home, Awards and Talks pages each show one photo, set in the `photo:` block 
 
 The `icon` fields take one of these names:
 
-`hi` `chat` `cap` `book` `building` `journal` `paper` `infinity` `tesseract` `thermo` `mail` `trophy` `plane` `star` `medal` `board` `poster` `screen` `mic` `question` `dot` `translate` `sun` `moon` `monitor`
+`hi` `chat` `cap` `book` `building` `journal` `paper` `infinity` `tesseract` `thermo` `mail` `trophy` `plane` `star` `medal` `board` `poster` `screen` `mic` `question` `dot` `translate` `sun` `moon` `monitor` `lang-zh` `lang-en`
 
 The icons are drawn as ASCII art in `_dev/icons.txt`. To change one or add a new one, edit that file and run `python3 _dev/build_icons.py`, which rewrites `_data/icons.yml`.
 
@@ -73,7 +75,7 @@ The site is plain Jekyll, built by GitHub Pages with its default plugins and no 
 | `_layouts/default.html` | The frame shared by every page. |
 | `_includes/` | Top bar, footer, site mark, icon helper and the language helper `tr.html`. |
 | `assets/css/site.css` | All of the styles. |
-| `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the theme button in the top bar, the filter tabs on the Publications and Talks pages, showing the e-mail addresses, and the links to the PDFs of posters and long versions of papers. The site works without it, except that the e-mail addresses and those links stay hidden and the button is not shown. The theme button shows a monitor while the site is dark or light as the visitor's device is set; its menu offers the sun and the moon, and a choice is kept in their browser. Printing is always light. |
+| `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the language and theme menus in the top bar, the filter tabs on the Publications and Talks pages, showing the e-mail addresses, and the links to the PDFs of posters and long versions of papers. The site works without it, except that the e-mail addresses, those links and the theme button stay hidden, and 文A is a plain link. The theme button shows a monitor while the site is dark or light as the visitor's device is set; its menu offers the sun and the moon, and a choice is kept in their browser. Printing is always light. |
 | `assets/fonts/` | The two typefaces, with their licences. |
 | `assets/files/` | Files the pages offer: the PDFs of posters (the `poster` field in `_data/presentations.yml`) and of long versions of papers (the `long_version` field in `_data/publications.yml`). |
 

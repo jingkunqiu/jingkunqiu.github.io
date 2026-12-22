@@ -16,7 +16,10 @@
 {%- endif %}
 {%- assign twins = "" | split: "" %}
 {%- if page.ref %}{% assign twins = site.pages | where: "ref", page.ref %}{% endif %}
-<html lang="{{ L.html_lang }}">
+{%- comment %} data-twin: the Chinese version of an English page, for the script below. Not on the 404 page, which any missing address shows. {% endcomment %}
+{%- assign twin_path = "" %}
+{%- if page.lang == "en" and page.ref != "notfound" %}{% for twin in twins %}{% if twin.lang == "zh" %}{% assign twin_path = twin.url | relative_url %}{% endif %}{% endfor %}{% endif %}
+<html lang="{{ L.html_lang }}"{% if twin_path != "" %} data-twin="{{ twin_path | escape }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -70,6 +73,41 @@
   <script>
     (function (d) {
       d.classList.add("js");
+      /* Language. The first of the browser's languages that the site has,
+         and the visitor's own choice in the language menu, if any
+         (assets/js/site.js). When someone arrives at an English page from
+         outside the site and either of them says Chinese, the Chinese
+         version opens instead, before anything is drawn. Never the other
+         way round, so links to Chinese pages always open in Chinese, and not
+         on Back or a reload, which return to the page the visitor had. */
+      var browserLang = "en", chosenLang = null;
+      var asks = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      for (var n = 0; n < asks.length; n++) {
+        var asked = String(asks[n]).slice(0, 2).toLowerCase();
+        if (asked === "zh" || asked === "en") {
+          browserLang = asked;
+          break;
+        }
+      }
+      try {
+        chosenLang = localStorage.getItem("lang");
+      } catch (e) {}
+      if (chosenLang !== "en" && chosenLang !== "zh") chosenLang = null;
+      d.setAttribute("data-browser-lang", browserLang);
+      if (chosenLang) d.setAttribute("data-lang-chosen", "");
+      var twin = d.getAttribute("data-twin");
+      if (twin && (chosenLang || browserLang) === "zh") {
+        var entry = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var arrived = !entry || (entry.type !== "back_forward" && entry.type !== "reload");
+        if (arrived && document.referrer.indexOf(location.origin + "/") !== 0) {
+          d.style.visibility = "hidden";
+          setTimeout(function () {
+            d.style.visibility = "";
+          }, 3000);
+          location.replace(twin + location.search + location.hash);
+          return;
+        }
+      }
       try {
         if (localStorage.getItem("keys") === "off") d.classList.add("keys-off");
       } catch (e) {}

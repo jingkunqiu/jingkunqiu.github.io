@@ -1,10 +1,10 @@
 /* Small enhancements. The site reads and navigates fine without this file,
    except that e-mail addresses, the links to the PDFs of posters and long
-   versions of papers, and the theme button stay hidden (the page then
-   follows the device's dark or light setting, or a choice made earlier with
-   the button, which the layout's inline script still applies): if it does
-   not run, the inline script in the layout drops the "js" class and the page
-   falls back to its no-JavaScript layout. */
+   versions of papers, and the theme button stay hidden, and the language
+   menu is a plain link to the page in the other language (choices made
+   earlier in either menu still apply through the layout's inline script):
+   if it does not run, the inline script in the layout drops the "js" class
+   and the page falls back to its no-JavaScript layout. */
 (function () {
   "use strict";
 
@@ -161,100 +161,158 @@
     (gate || link).hidden = false;
   });
 
-  /* Dark or light mode. Until a visitor chooses, the page follows their
-     device's setting and the theme button in the top bar shows a monitor.
-     The button opens a menu with the two other modes; a choice there puts
-     its icon on the button and the one before it in the menu (the
-     stylesheet shows the icons by data-theme), stores it (localStorage
-     "theme", which the layout's inline script applies before anything is
-     drawn; the monitor removes it), and closes the menu. The choice stays
-     if the device's setting changes later. The button's title names the
-     mode in use. The theme-color metas give the browser's own bar the
-     page's colour while a choice applies; data-own keeps what the page
-     says. */
-  var themePick = document.querySelector("[data-theme-pick]");
-  var themeToggle = themePick && themePick.querySelector("[data-theme-toggle]");
-  var themeMenu = themePick && themePick.querySelector(".theme-menu");
-  var themeMetas = Array.prototype.map.call(document.querySelectorAll('meta[name="theme-color"]'), function (meta) {
-    return { meta: meta, own: meta.getAttribute("data-own") || meta.getAttribute("content") };
-  });
-
-  var showTheme = function () {
-    var chosen = root.getAttribute("data-theme");
-    var bg = getComputedStyle(root).getPropertyValue("--bg").trim();
-    themeToggle.title = themeToggle.getAttribute("data-label-" + (chosen || "system"));
-    /* The browser's own bar takes the page's colour. */
-    themeMetas.forEach(function (item) {
-      item.meta.setAttribute("content", chosen && bg ? bg : item.own);
-    });
-  };
-
-  /* Every colour switches at once: transitions are off while the new
-     colours are worked out (see .theme-switching in site.css). */
-  var useTheme = function (theme) {
-    root.classList.add("theme-switching");
-    if (theme === "dark" || theme === "light") root.setAttribute("data-theme", theme);
-    else root.removeAttribute("data-theme");
-    void getComputedStyle(root).color;
-    root.classList.remove("theme-switching");
-    showTheme();
-  };
-
-  var readTheme = function () {
-    var theme = null;
-    try {
-      theme = localStorage.getItem("theme");
-    } catch (e) {}
-    useTheme(theme);
-  };
-
-  if (themeToggle && themeMenu) {
-    var openThemes = function (open) {
-      themeMenu.hidden = !open;
-      themeToggle.setAttribute("aria-expanded", String(open));
+  /* The language and theme buttons in the top bar each open a menu under
+     them. A click on the button opens and closes it; a click elsewhere,
+     Escape and tabbing away close it, and so does opening the other one or
+     the site menu. Escape from inside it brings focus back to the button. */
+  var pickMenu = function (pick) {
+    var toggle = pick.querySelector("[aria-expanded]");
+    var menu = document.getElementById(toggle.getAttribute("aria-controls"));
+    var setOpen = function (open) {
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    /* After a choice: the chosen icon is about to leave the menu, so focus
+       inside it moves to the button. Only then, as Safari does not focus a
+       clicked button and would draw a focus ring around this one after a
+       mouse click. */
+    var close = function () {
+      if (menu.contains(document.activeElement)) toggle.focus();
+      setOpen(false);
     };
 
-    themePick.hidden = false;
-    themeToggle.addEventListener("click", function () {
-      var open = themeMenu.hidden;
+    pick.hidden = false;
+    toggle.addEventListener("click", function () {
+      var open = menu.hidden;
       if (open) closeMenu();
-      openThemes(open);
+      setOpen(open);
     });
-    themeMenu.addEventListener("click", function (event) {
-      var option = event.target.closest("[data-theme-set]");
-      if (!option) return;
-      var theme = option.getAttribute("data-theme-set");
-      try {
-        if (theme === "system") localStorage.removeItem("theme");
-        else localStorage.setItem("theme", theme);
-      } catch (e) {}
-      /* The chosen icon is about to leave the menu: focus inside it moves to
-         the button. Only then, as Safari does not focus a clicked button and
-         would draw a focus ring around this one after a mouse click. */
-      if (themeMenu.contains(document.activeElement)) themeToggle.focus();
-      openThemes(false);
-      useTheme(theme);
-    });
-    /* A click elsewhere, Escape and tabbing away close the menu; Escape
-       from inside it brings focus back to the button. */
     document.addEventListener("click", function (event) {
-      if (!themePick.contains(event.target)) openThemes(false);
+      if (!pick.contains(event.target)) setOpen(false);
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key !== "Escape" || themeMenu.hidden) return;
-      var inMenu = themeMenu.contains(document.activeElement);
-      openThemes(false);
-      if (inMenu) themeToggle.focus();
+      if (event.key === "Escape" && !menu.hidden) close();
     });
-    themePick.addEventListener("focusout", function (event) {
-      if (event.relatedTarget && !themePick.contains(event.relatedTarget)) openThemes(false);
+    pick.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !pick.contains(event.relatedTarget)) setOpen(false);
+    });
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) setOpen(false);
+    });
+    return { toggle: toggle, menu: menu, close: close };
+  };
+  var chosenIn = function (event, attribute) {
+    var option = event.target.closest("[" + attribute + "]");
+    return option && { option: option, value: option.getAttribute(attribute) };
+  };
+
+  /* Language. The site speaks English and Chinese; every page has a twin in
+     the other language. Until a visitor chooses, the button shows 文A and
+     the site follows their browser: arriving at an English page with a
+     browser set to Chinese opens its Chinese twin (the layout's inline
+     script does this before anything is drawn, and says there when not).
+     The menu offers 文A, Chinese and English. A choice is stored
+     (localStorage "lang"; 文A removes it) and opens the page in that
+     language, where the button then shows its icon; on a page someone
+     opened in the other language, the button shows the page's own. */
+  var langPick = document.querySelector("[data-lang-pick]");
+  if (langPick) {
+    var langMenu = pickMenu(langPick);
+    var pageLang = root.lang.slice(0, 2) === "zh" ? "zh" : "en";
+    var readLang = function () {
+      var lang = null;
+      try {
+        lang = localStorage.getItem("lang");
+      } catch (e) {}
+      root.toggleAttribute("data-lang-chosen", lang === "en" || lang === "zh");
+      langMenu.toggle.title = langMenu.toggle.getAttribute(root.hasAttribute("data-lang-chosen") ? "data-label-here" : "data-label-auto");
+    };
+    langMenu.menu.addEventListener("click", function (event) {
+      var picked = chosenIn(event, "data-lang-set");
+      if (!picked) return;
+      try {
+        if (picked.value === "auto") localStorage.removeItem("lang");
+        else localStorage.setItem("lang", picked.value);
+      } catch (e) {}
+      langMenu.close();
+      var target = picked.value === "auto" ? root.getAttribute("data-browser-lang") : picked.value;
+      /* Another language: its icon is a link, which does the rest; for 文A
+         the menu's link to the other language is followed. */
+      if (target && target !== pageLang) {
+        if (picked.value === "auto") location.href = langMenu.menu.querySelector("a[data-lang-set]").href;
+        return;
+      }
+      readLang();
+    });
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) readLang();
+    });
+    window.addEventListener("storage", function (event) {
+      if (event.key === "lang" || event.key === null) readLang();
+    });
+    readLang();
+  }
+
+  /* Dark or light mode. Until a visitor chooses, the page follows their
+     device's setting and the theme button shows a monitor. Its menu offers
+     the two other modes; a choice there puts its icon on the button and the
+     one before it in the menu (the stylesheet shows the icons by
+     data-theme), stores it (localStorage "theme", which the layout's inline
+     script applies before anything is drawn; the monitor removes it), and
+     closes the menu. The choice stays if the device's setting changes
+     later. The button's title names the mode in use. The theme-color metas
+     give the browser's own bar the page's colour while a choice applies;
+     data-own keeps what the page says. */
+  var themePick = document.querySelector("[data-theme-pick]");
+  if (themePick) {
+    var themeMenu = pickMenu(themePick);
+    var themeMetas = Array.prototype.map.call(document.querySelectorAll('meta[name="theme-color"]'), function (meta) {
+      return { meta: meta, own: meta.getAttribute("data-own") || meta.getAttribute("content") };
+    });
+
+    var showTheme = function () {
+      var chosen = root.getAttribute("data-theme");
+      var bg = getComputedStyle(root).getPropertyValue("--bg").trim();
+      themeMenu.toggle.title = themeMenu.toggle.getAttribute("data-label-" + (chosen || "system"));
+      /* The browser's own bar takes the page's colour. */
+      themeMetas.forEach(function (item) {
+        item.meta.setAttribute("content", chosen && bg ? bg : item.own);
+      });
+    };
+
+    /* Every colour switches at once: transitions are off while the new
+       colours are worked out (see .theme-switching in site.css). */
+    var useTheme = function (theme) {
+      root.classList.add("theme-switching");
+      if (theme === "dark" || theme === "light") root.setAttribute("data-theme", theme);
+      else root.removeAttribute("data-theme");
+      void getComputedStyle(root).color;
+      root.classList.remove("theme-switching");
+      showTheme();
+    };
+
+    var readTheme = function () {
+      var theme = null;
+      try {
+        theme = localStorage.getItem("theme");
+      } catch (e) {}
+      useTheme(theme);
+    };
+
+    themeMenu.menu.addEventListener("click", function (event) {
+      var picked = chosenIn(event, "data-theme-set");
+      if (!picked) return;
+      try {
+        if (picked.value === "system") localStorage.removeItem("theme");
+        else localStorage.setItem("theme", picked.value);
+      } catch (e) {}
+      themeMenu.close();
+      useTheme(picked.value);
     });
     /* Follow the latest choice on a page restored by Back or Forward, and in
        other open tabs. */
     window.addEventListener("pageshow", function (event) {
-      if (!event.persisted) return;
-      openThemes(false);
-      readTheme();
+      if (event.persisted) readTheme();
     });
     window.addEventListener("storage", function (event) {
       if (event.key === "theme" || event.key === null) readTheme();
