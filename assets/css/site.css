@@ -415,21 +415,23 @@ h2 {
 
 /* The language and theme buttons. Each shows the setting in use: 文A or a
    monitor while the site follows the visitor's browser or device, and after
-   a choice the icon chosen (data-lang-chosen, data-theme). */
+   a choice the icon of the page's language or of the mode (data-lang-chosen,
+   data-theme). The page's language comes from data-lang-pick, as a browser
+   that translates the page changes the lang attribute. */
 .pick {
   position: relative;
   display: flex;
   isolation: isolate;
 }
 
-.lang .pxg,
-.theme .pxg {
+.pick .lang .pxg,
+.pick .theme .pxg {
   display: none;
 }
 
 :root:not([data-lang-chosen]) .lang .auto,
-:root[data-lang-chosen]:lang(zh) .lang .zh,
-:root[data-lang-chosen]:lang(en) .lang .en,
+:root[data-lang-chosen] [data-lang-pick="zh"] .lang .zh,
+:root[data-lang-chosen] [data-lang-pick="en"] .lang .en,
 :root:not([data-theme]) .theme .monitor,
 :root[data-theme="light"] .theme .sun,
 :root[data-theme="dark"] .theme .moon {
@@ -470,8 +472,8 @@ h2 {
 }
 
 :root:not([data-lang-chosen]) [data-lang-set="auto"],
-:root[data-lang-chosen]:lang(zh) [data-lang-set="zh"],
-:root[data-lang-chosen]:lang(en) [data-lang-set="en"],
+:root[data-lang-chosen] [data-lang-pick="zh"] [data-lang-set="zh"],
+:root[data-lang-chosen] [data-lang-pick="en"] [data-lang-set="en"],
 :root:not([data-theme]) [data-theme-set="system"],
 :root[data-theme="light"] [data-theme-set="light"],
 :root[data-theme="dark"] [data-theme-set="dark"] {

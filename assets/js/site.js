@@ -193,6 +193,14 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !menu.hidden) close();
     });
+    /* The other language is a link, but looks like the buttons beside it:
+       let the space bar choose it too, not scroll the page. */
+    menu.addEventListener("keydown", function (event) {
+      var link = event.key === " " && event.target.closest("a");
+      if (!link) return;
+      event.preventDefault();
+      if (!event.repeat) link.click();
+    });
     pick.addEventListener("focusout", function (event) {
       if (event.relatedTarget && !pick.contains(event.relatedTarget)) setOpen(false);
     });
@@ -218,14 +226,16 @@
   var langPick = document.querySelector("[data-lang-pick]");
   if (langPick) {
     var langMenu = pickMenu(langPick);
-    var pageLang = root.lang.slice(0, 2) === "zh" ? "zh" : "en";
+    var pageLang = langPick.getAttribute("data-lang-pick");
     var readLang = function () {
       var lang = null;
       try {
         lang = localStorage.getItem("lang");
       } catch (e) {}
-      root.toggleAttribute("data-lang-chosen", lang === "en" || lang === "zh");
-      langMenu.toggle.title = langMenu.toggle.getAttribute(root.hasAttribute("data-lang-chosen") ? "data-label-here" : "data-label-auto");
+      var chosen = lang === "en" || lang === "zh";
+      if (chosen) root.setAttribute("data-lang-chosen", "");
+      else root.removeAttribute("data-lang-chosen");
+      langMenu.toggle.title = langMenu.toggle.getAttribute(chosen ? "data-label-here" : "data-label-auto");
     };
     langMenu.menu.addEventListener("click", function (event) {
       var choice = choiceIn(event, "data-lang-set");
