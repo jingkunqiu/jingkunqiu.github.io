@@ -15,8 +15,9 @@ en:
   # The language button in the top bar (文A) and its menu: "lang_auto" while
   # the site follows the visitor's browser, "lang_here" after a choice, and
   # "switch", the other language named in itself, for its icon in the menu
-  # (and for the plain 文A link shown when JavaScript is off). All are shown
-  # on hover and read out by screen readers.
+  # (and for the link that stands in for the button without JavaScript and
+  # until site.js has run). All are shown on hover and read out by screen
+  # readers.
   lang_auto: "Language: system"
   lang_here: "Language: English"
   switch: "中文"

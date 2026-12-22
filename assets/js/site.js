@@ -193,15 +193,20 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !menu.hidden) close();
     });
-    /* The other language is a link, but looks like the buttons beside it:
-       the space bar chooses it too, once let go as on a button, and does not
-       scroll the page. */
+    /* The other language is a link, but looks like the buttons beside it, so
+       the space bar works on it as on them: it does not scroll the page, and
+       chooses the link once let go, if it was also pressed there. */
+    var pressed = null;
     menu.addEventListener("keydown", function (event) {
-      if (event.key === " " && event.target.closest("a")) event.preventDefault();
+      if (event.key !== " ") return;
+      pressed = event.target.closest("a");
+      if (pressed) event.preventDefault();
     });
     menu.addEventListener("keyup", function (event) {
-      var link = event.key === " " && event.target.closest("a");
-      if (link) link.click();
+      if (event.key === " " && pressed) pressed.click();
+    });
+    menu.addEventListener("focusout", function () {
+      pressed = null;
     });
     pick.addEventListener("focusout", function (event) {
       if (event.relatedTarget && !pick.contains(event.relatedTarget)) setOpen(false);
@@ -229,8 +234,11 @@
   if (langPick) {
     var langMenu = pickMenu(langPick);
     var pageLang = langPick.getAttribute("data-lang-pick");
-    /* The plain 文A link that stood in for the button until now. */
-    document.querySelector(".lang-link").hidden = true;
+    /* The button takes over from the link that stood in for it. */
+    var plainLink = langPick.querySelector(".lang-link");
+    langMenu.toggle.hidden = false;
+    if (plainLink === document.activeElement) langMenu.toggle.focus();
+    plainLink.hidden = true;
     var readLang = function () {
       var lang = null;
       try {

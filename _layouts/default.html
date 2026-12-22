@@ -208,7 +208,9 @@
       } catch (e) {}
       /* If site.js never ran, fall back to the layout without JavaScript. */
       addEventListener("load", function () {
-        if (!d.hasAttribute("data-site-js")) d.classList.remove("js");
+        if (d.hasAttribute("data-site-js")) return;
+        d.classList.remove("js");
+        d.removeAttribute("data-lang-chosen");
       });
     })(document.documentElement);
   </script>

@@ -20,12 +20,13 @@
       {%- if nav_twin %}
       {%- comment %} The language (assets/js/site.js). The button shows 文A while the site follows the visitor's browser, and after a
       choice the icon of this page's language. Its menu offers the two others; the stylesheet hides the one in use. The icon of the other
-      language is a link to this page in it. A plain 文A link to that page, which looks the same as the button, stands here without
-      JavaScript and until the script has run. {% endcomment %}
+      language is a link to this page in it. Until the script has run, and without JavaScript, a plain link to that page stands in for
+      the button and looks the same. {% endcomment %}
       {%- assign own = site.data.i18n[nav_other] %}
-      <a class="btn ghost ico lang-link" href="{{ nav_twin.url | relative_url }}" hreflang="{{ L.switch_lang }}" lang="{{ L.switch_lang }}" title="{{ L.switch }}">{% include icon.html name="translate" %}</a>
-      <div class="pick" data-lang-pick="{{ page.lang }}" hidden>
-        <button type="button" class="btn ghost ico lang" data-label-auto="{{ L.lang_auto }}" data-label-here="{{ L.lang_here }}" title="{{ L.lang_auto }}" aria-expanded="false" aria-controls="lang-menu">{% include icon.html name="translate" class="auto" %}{% include icon.html name="lang-zh" class="zh" %}{% include icon.html name="lang-en" class="en" %}</button>
+      {%- assign own_icon = "lang-" | append: page.lang %}
+      <div class="pick" data-lang-pick="{{ page.lang }}">
+        <button type="button" class="btn ghost ico lang" data-label-auto="{{ L.lang_auto }}" data-label-here="{{ L.lang_here }}" title="{{ L.lang_auto }}" aria-expanded="false" aria-controls="lang-menu" hidden>{% include icon.html name="translate" class="auto" %}{% include icon.html name="lang-zh" class="zh" %}{% include icon.html name="lang-en" class="en" %}</button>
+        <a class="btn ghost ico lang lang-link" href="{{ nav_twin.url | relative_url }}" hreflang="{{ L.switch_lang }}" lang="{{ L.switch_lang }}" title="{{ L.switch }}">{% include icon.html name="translate" class="auto" %}{% include icon.html name=own_icon class=page.lang %}</a>
         <div class="pick-menu" id="lang-menu" hidden>
           <button type="button" class="btn ghost ico" data-lang-set="auto" title="{{ L.lang_auto }}">{% include icon.html name="translate" %}</button>
           {%- if page.lang == "zh" %}
@@ -48,8 +49,8 @@
           <button type="button" class="btn ghost ico" data-theme-set="dark" title="{{ L.theme_dark }}">{% include icon.html name="moon" %}</button>
         </div>
       </div>
-      {%- comment %} With JavaScript on, the theme button shows from the first paint, and so does the language button after a choice; the
-      layout hides them again if the script never runs. {% endcomment %}
+      {%- comment %} With JavaScript on, the theme button shows from the first paint; the layout hides it again if the script never
+      runs. {% endcomment %}
       {%- comment %} Opens the mail program (assets/js/site.js); without JavaScript it leads to the e-mail section of the home page. {% endcomment %}
       <a class="btn solid" href="{% include page-url.html ref='about' lang=page.lang %}#email" data-email-send {% include email-data.html address=site.email %}>{{ L.email_me }}</a>
     </div>
