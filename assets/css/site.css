@@ -496,8 +496,10 @@ h2 {
   }
 }
 
-/* With JavaScript on, the language menu takes the place of the 文A link. */
-.js .lang-link {
+/* The 文A link works before the script does, and looks like the button that
+   then takes its place. Not after a choice, when the button shows 中文 or
+   Eng instead: then the button is there from the first paint (see below). */
+.js[data-lang-chosen] .lang-link {
   display: none;
 }
 
@@ -709,11 +711,12 @@ html:not(.js) .nav-panel .k,
   display: none;
 }
 
-/* Show the filter tabs and the language and theme buttons from the first
-   paint, so the list and the top bar do not jump when the script runs; the
-   layout script undoes this if it never runs. */
+/* Show the filter tabs, the theme button and, after a choice, the language
+   button from the first paint, so the list and the top bar do not jump when
+   the script runs; the layout script undoes this if it never runs. */
 .js .filters[data-tabs][hidden],
-.js .pick[hidden] {
+.js .pick[data-theme-pick][hidden],
+.js[data-lang-chosen] .pick[data-lang-pick][hidden] {
   display: flex !important;
 }
 

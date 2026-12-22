@@ -20,7 +20,8 @@
       {%- if nav_twin %}
       {%- comment %} The language (assets/js/site.js). The button shows 文A while the site follows the visitor's browser, and after a
       choice the icon of this page's language. Its menu offers the two others; the stylesheet hides the one in use. The icon of the other
-      language is a link to this page in it. Without JavaScript a plain 文A link to that page stands here instead. {% endcomment %}
+      language is a link to this page in it. A plain 文A link to that page, which looks the same as the button, stands here without
+      JavaScript and until the script has run. {% endcomment %}
       {%- assign own = site.data.i18n[nav_other] %}
       <a class="btn ghost ico lang-link" href="{{ nav_twin.url | relative_url }}" hreflang="{{ L.switch_lang }}" lang="{{ L.switch_lang }}" title="{{ L.switch }}">{% include icon.html name="translate" %}</a>
       <div class="pick" data-lang-pick="{{ page.lang }}" hidden>
@@ -47,7 +48,8 @@
           <button type="button" class="btn ghost ico" data-theme-set="dark" title="{{ L.theme_dark }}">{% include icon.html name="moon" %}</button>
         </div>
       </div>
-      {%- comment %} Both buttons show from the first paint with JavaScript on; the layout hides them again if the script never runs. {% endcomment %}
+      {%- comment %} With JavaScript on, the theme button shows from the first paint, and so does the language button after a choice; the
+      layout hides them again if the script never runs. {% endcomment %}
       {%- comment %} Opens the mail program (assets/js/site.js); without JavaScript it leads to the e-mail section of the home page. {% endcomment %}
       <a class="btn solid" href="{% include page-url.html ref='about' lang=page.lang %}#email" data-email-send {% include email-data.html address=site.email %}>{{ L.email_me }}</a>
     </div>

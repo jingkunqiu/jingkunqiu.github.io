@@ -194,12 +194,14 @@
       if (event.key === "Escape" && !menu.hidden) close();
     });
     /* The other language is a link, but looks like the buttons beside it:
-       let the space bar choose it too, not scroll the page. */
+       the space bar chooses it too, once let go as on a button, and does not
+       scroll the page. */
     menu.addEventListener("keydown", function (event) {
+      if (event.key === " " && event.target.closest("a")) event.preventDefault();
+    });
+    menu.addEventListener("keyup", function (event) {
       var link = event.key === " " && event.target.closest("a");
-      if (!link) return;
-      event.preventDefault();
-      if (!event.repeat) link.click();
+      if (link) link.click();
     });
     pick.addEventListener("focusout", function (event) {
       if (event.relatedTarget && !pick.contains(event.relatedTarget)) setOpen(false);
@@ -227,6 +229,8 @@
   if (langPick) {
     var langMenu = pickMenu(langPick);
     var pageLang = langPick.getAttribute("data-lang-pick");
+    /* The plain 文A link that stood in for the button until now. */
+    document.querySelector(".lang-link").hidden = true;
     var readLang = function () {
       var lang = null;
       try {
