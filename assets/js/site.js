@@ -1,10 +1,10 @@
 /* Small enhancements. The site reads and navigates fine without this file,
-   except that e-mail addresses, the links to poster PDFs and the theme
-   button stay hidden (the page then follows the system's dark or light
-   setting, or a choice made earlier with the button, which the layout's
-   inline script still applies): if it does not run, the inline script in
-   the layout drops the "js" class and the page falls back to its
-   no-JavaScript layout. */
+   except that e-mail addresses, the links to the PDFs of posters and long
+   versions of papers, and the theme button stay hidden (the page then
+   follows the system's dark or light setting, or a choice made earlier with
+   the button, which the layout's inline script still applies): if it does
+   not run, the inline script in the layout drops the "js" class and the page
+   falls back to its no-JavaScript layout. */
 (function () {
   "use strict";
 
@@ -132,13 +132,14 @@
     });
   });
 
-  /* Files such as a poster's PDF, the same way: the page source never links
-     to them. Each link holds data-f1 and data-f2, the two halves of the
-     file's address spelt backwards (see _includes/file-data.html). It shows,
-     with the "/" before it, only when this script runs, and gets the address
-     only when a visitor reaches for it: pointer down, keyboard focus or click,
-     so the middle button and "Copy link" work too, also from the keyboard.
-     A click then downloads the file, once for a double click. */
+  /* Files such as a poster's PDF or a paper's long version, the same way:
+     the page source never links to them. Each link holds data-f1 and
+     data-f2, the two halves of the file's address spelt backwards (see
+     _includes/file-data.html). It shows, with the "/" before it, only when
+     this script runs, and gets the address only when a visitor reaches for
+     it: pointer down, keyboard focus or click, so the middle button and
+     "Copy link" work too, also from the keyboard. A click then downloads
+     the file, once for a double click. */
   Array.prototype.forEach.call(document.querySelectorAll("a[data-file-get]"), function (link) {
     var arm = function () {
       link.href = backwards(link.getAttribute("data-f1")) + backwards(link.getAttribute("data-f2"));

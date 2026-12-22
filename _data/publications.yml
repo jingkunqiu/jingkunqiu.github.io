@@ -8,17 +8,37 @@
 #   date      shown in the date column, written YYYY-MM-DD: "2026-06-23"
 #             appears as Jun 23, 2026 on the English page and as
 #             2026年6月23日 on the Chinese page. For a journal article, the
-#             day it first appeared online; for a preprint, the day of its
-#             latest arXiv version.
+#             day it first appeared online or, until then, the day it was
+#             accepted; for a preprint, the day of its latest arXiv version.
 #   type      journal or preprint (the filter tab it goes under)
 #   title     title of the paper; it links to "url"
 #   authors   in order; your own name is set in bold
 #   venue     journal name, or the arXiv number of a preprint
 #   details   (optional) volume, issue and pages, or a note such as
-#             "published online"
-#   url       the DOI link of a journal article, or the arXiv page
+#             "accepted" or "published online"
+#   url       the DOI link of a journal article, or the arXiv page of a
+#             preprint; for an accepted paper without a DOI yet, a public
+#             copy on the journal's site: change it to the DOI link once
+#             there is one
 #   arxiv     (optional) arXiv page of a journal article
+#   long_version
+#             (optional) PDF of a longer version of the paper, such as one
+#             with the supplement's proofs in the text: put the file in
+#             assets/files/ and write its path. "Long version PDF" then
+#             follows the journal's name and downloads the file, whose
+#             address, as with posters, is not in the page source
 #   featured  (optional) true for the one paper shown large at the top
+
+- date: "2026-12-08"
+  type: "journal"
+  title: "Multivariate self-normalized Cramér type moderate deviation theorem with an application to high dimensional thresholding tests"
+  authors: "Jingkun Qiu, Song Xi Chen, Qi-Man Shao"
+  venue: "Bernoulli"
+  details: "accepted"
+  details_zh: "已接收"
+  url: "https://www.e-publications.org/ims/submission/BEJ/user/submissionFile/72933?confirm=64346242"
+  long_version: "/assets/files/qiu-chen-shao-multivariate-mdt-long-version.pdf"
+  featured: true
 
 - date: "2026-06-23"
   type: "journal"
@@ -28,7 +48,6 @@
   details: "published online"
   details_zh: "在线发表"
   url: "https://doi.org/10.1080/01621459.2026.2692074"
-  featured: true
 
 - date: "2026-05-07"
   type: "preprint"

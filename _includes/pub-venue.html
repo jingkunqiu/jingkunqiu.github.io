@@ -1,5 +1,7 @@
 {%- comment -%}
-  Prints where a paper appeared: venue, details and an arXiv link if any.
+  Prints where a paper appeared: venue, details, an arXiv link if any, and
+  the link to the PDF of a longer version if any (long_version), which
+  assets/js/site.js shows and which downloads the file.
   Usage: {% include pub-venue.html pub=item %}
 {%- endcomment -%}
 <span lang="en">{{ include.pub.venue | escape }}</span>
@@ -9,4 +11,9 @@
 {%- endif -%}
 {%- if include.pub.arxiv -%}
   <span class="sep" aria-hidden="true">/</span><a href="{{ include.pub.arxiv | escape }}">arXiv</a>
+{%- endif -%}
+{%- assign pv_long = include.pub.long_version | strip -%}
+{%- if pv_long != "" -%}
+  {%- assign pv_L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+  <span data-file-gate hidden><span class="sep" aria-hidden="true">/</span><a href="#" data-file-get {% include file-data.html path=pv_long %}>{{ pv_L.long_version_pdf }}</a></span>
 {%- endif -%}
