@@ -36,6 +36,107 @@
     })({{ "/zh/" | relative_url | jsonify }});
   </script>
   {%- endif %}
+  <script>
+    /* Ahead of the stylesheet and the fonts, so that a visitor who is sent on
+       to the Chinese version does not wait for them on a slow connection. */
+    (function (d) {
+      d.classList.add("js");
+
+      /* The first page that a visit shows plays the opening animation. */
+      var startVisit = function () {
+        try {
+          if (!sessionStorage.getItem("seen")) {
+            sessionStorage.setItem("seen", "1");
+            d.classList.add("intro");
+          }
+        } catch (e) {}
+      };
+
+      /* Language. The first of the browser's languages that the site has,
+         and the visitor's own choice in the language menu, if any
+         (assets/js/site.js), which counts before the browser. If that is
+         Chinese and someone arrives at an English page from outside the
+         site, the Chinese version opens instead, before anything is drawn.
+         Never the other way round, so links to Chinese pages always open in
+         Chinese, and not on Back or a reload, which return to the page the
+         visitor had, nor in a copy of the page saved as a file. */
+      var browserLang = "en", chosenLang = null;
+      var asks = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      for (var n = 0; n < asks.length; n++) {
+        var asked = String(asks[n]).slice(0, 2).toLowerCase();
+        if (asked === "zh" || asked === "en") {
+          browserLang = asked;
+          break;
+        }
+      }
+      try {
+        chosenLang = localStorage.getItem("lang");
+      } catch (e) {}
+      if (chosenLang !== "en" && chosenLang !== "zh") chosenLang = null;
+      d.setAttribute("data-browser-lang", browserLang);
+      if (chosenLang) d.setAttribute("data-lang-chosen", "");
+      var twin = d.getAttribute("data-twin");
+      var leaving = false;
+      if (twin && location.protocol.indexOf("http") === 0 && (chosenLang || browserLang) === "zh") {
+        var entry = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var arrived = !entry || (entry.type !== "back_forward" && entry.type !== "reload");
+        leaving = arrived && document.referrer.indexOf(location.origin + "/") !== 0;
+      }
+      if (!leaving) {
+        startVisit();
+        return;
+      }
+
+      /* Fetch the Chinese page first, then go to it: the browser has it by
+         then. This page, hidden meanwhile, shows after all if that fails or
+         keeps it waiting for more than three seconds. (Going there at once
+         would leave nothing to show, as a browser stops loading a page once
+         it starts to leave it. So the stylesheet, which the Chinese page
+         needs as well, gets to arrive first, too.) */
+      var chinese = twin + location.search;
+      var request = new XMLHttpRequest();
+      var going = true, fetched = false, styled = false, timer;
+      var giveUp = function () {
+        going = false;
+        request.abort();
+        if (fetched) clearTimeout(timer); /* no reload either, see go() */
+      };
+      var stay = function () {
+        giveUp();
+        removeEventListener("beforeunload", giveUp);
+        d.style.visibility = "";
+        startVisit();
+      };
+      var go = function () {
+        if (!going || !fetched || !styled) return;
+        clearTimeout(timer);
+        location.replace(chinese + location.hash);
+        /* Should the browser have to ask for it again, and in vain: this page
+           is cut off by now, so load it anew. */
+        timer = setTimeout(function () {
+          location.reload();
+        }, 3000);
+      };
+      request.onloadend = function () {
+        if (!going) return;
+        fetched = request.status === 200;
+        if (fetched) go();
+        else stay();
+      };
+      /* Sent by the script after the stylesheet: from here on this page could
+         show, so the three seconds begin. */
+      document.addEventListener("styled", function () {
+        styled = true;
+        timer = setTimeout(stay, 3000);
+        go();
+      });
+      /* A visitor who goes elsewhere meanwhile is not called back. */
+      addEventListener("beforeunload", giveUp);
+      d.style.visibility = "hidden";
+      request.open("GET", chinese);
+      request.send();
+    })(document.documentElement);
+  </script>
   <title>{{ full_title | escape }}</title>
   <meta name="description" content="{{ page.description | default: site_description | strip | escape }}">
   <meta name="author" content="{{ site_name | escape }}">
@@ -71,61 +172,10 @@
   <link rel="preload" href="{{ '/assets/fonts/jetbrains-mono-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script>
+    /* Runs once the stylesheet above is here, which the first script waits
+       for and the colours below come from. */
     (function (d) {
-      d.classList.add("js");
-      /* Language. The first of the browser's languages that the site has,
-         and the visitor's own choice in the language menu, if any
-         (assets/js/site.js), which counts before the browser. If that is
-         Chinese and someone arrives at an English page from outside the
-         site, the Chinese version opens instead, before anything is drawn.
-         Never the other way round, so links to Chinese pages always open in
-         Chinese, and not on Back or a reload, which return to the page the
-         visitor had, nor in a copy of the page saved as a file. */
-      var browserLang = "en", chosenLang = null;
-      var asks = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
-      for (var n = 0; n < asks.length; n++) {
-        var asked = String(asks[n]).slice(0, 2).toLowerCase();
-        if (asked === "zh" || asked === "en") {
-          browserLang = asked;
-          break;
-        }
-      }
-      try {
-        chosenLang = localStorage.getItem("lang");
-      } catch (e) {}
-      if (chosenLang !== "en" && chosenLang !== "zh") chosenLang = null;
-      d.setAttribute("data-browser-lang", browserLang);
-      if (chosenLang) d.setAttribute("data-lang-chosen", "");
-      var twin = d.getAttribute("data-twin");
-      var leaving = false;
-      if (twin && location.protocol.indexOf("http") === 0 && (chosenLang || browserLang) === "zh") {
-        var entry = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-        var arrived = !entry || (entry.type !== "back_forward" && entry.type !== "reload");
-        leaving = arrived && document.referrer.indexOf(location.origin + "/") !== 0;
-      }
-      if (leaving) {
-        /* Fetch the Chinese page first, then go to it: the browser has it
-           by then. This page, hidden meanwhile, shows after all if that
-           fails or takes more than three seconds. (Going there at once
-           would leave nothing to show, as a browser stops loading a page
-           once it starts to leave it.) */
-        var chinese = twin + location.search;
-        var request = new XMLHttpRequest();
-        var stay = function () {
-          d.style.visibility = "";
-        };
-        request.onloadend = function () {
-          if (request.status === 200) location.replace(chinese + location.hash);
-          else stay();
-        };
-        setTimeout(function () {
-          request.abort();
-          stay();
-        }, 3000);
-        d.style.visibility = "hidden";
-        request.open("GET", chinese);
-        request.send();
-      }
+      document.dispatchEvent(new Event("styled"));
       try {
         if (localStorage.getItem("keys") === "off") d.classList.add("keys-off");
       } catch (e) {}
@@ -142,13 +192,6 @@
             metas[i].setAttribute("data-own", metas[i].getAttribute("content"));
             metas[i].setAttribute("content", bg);
           }
-        }
-      } catch (e) {}
-      /* The opening animation, on the first page that a visit shows. */
-      try {
-        if (!leaving && !sessionStorage.getItem("seen")) {
-          sessionStorage.setItem("seen", "1");
-          d.classList.add("intro");
         }
       } catch (e) {}
       /* If site.js never ran, fall back to the layout without JavaScript. */

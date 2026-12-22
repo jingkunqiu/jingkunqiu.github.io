@@ -39,7 +39,7 @@ Both languages come from the same files. A field whose name ends in `_zh` is the
 
 The English pages show `title`, the Chinese pages show `title_zh`. When an entry has no `_zh` field, the Chinese page shows the English text, which is what you want for paper and talk titles.
 
-The 文A button in the top bar follows the visitor's browser: someone who comes to an English page from outside the site, with a browser set to Chinese before English, sees its Chinese version instead. Its menu offers Chinese (中文) and English (Eng); a choice is kept in the visitor's browser, and choosing Chinese has the same effect as a Chinese browser. Chinese pages never turn into English ones by themselves, so links to them always open in Chinese. The script in `_layouts/default.html` does this; without JavaScript, 文A is a plain link to the page in the other language.
+The 文A button in the top bar follows the visitor's browser: someone who comes to an English page from outside the site, with a browser set to Chinese before English, sees its Chinese version instead (or the English page after all, if the Chinese one does not arrive within three seconds). Its menu offers Chinese (中文) and English (Eng); a choice is kept in the visitor's browser, and choosing Chinese has the same effect as a Chinese browser. Chinese pages never turn into English ones by themselves, so links to them always open in Chinese. The script in `_layouts/default.html` does this; without JavaScript, 文A is a plain link to the page in the other language.
 
 Three rules keep the build working:
 
