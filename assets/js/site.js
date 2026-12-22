@@ -1,7 +1,7 @@
 /* Small enhancements. The site reads and navigates fine without this file,
    except that e-mail addresses, the links to the PDFs of posters and long
    versions of papers, and the theme button stay hidden (the page then
-   follows the system's dark or light setting, or a choice made earlier with
+   follows the device's dark or light setting, or a choice made earlier with
    the button, which the layout's inline script still applies): if it does
    not run, the inline script in the layout drops the "js" class and the page
    falls back to its no-JavaScript layout. */
@@ -14,6 +14,7 @@
   /* Menu button on narrow screens. */
   var burger = nav && nav.querySelector(".nav-burger");
   var panel = document.getElementById("nav-panel");
+  var closeMenu = function () {};
   if (burger && panel) {
     var isOpen = function () {
       return nav.classList.contains("menu-open");
@@ -21,6 +22,9 @@
     var setOpen = function (open) {
       nav.classList.toggle("menu-open", open);
       burger.setAttribute("aria-expanded", String(open));
+    };
+    closeMenu = function () {
+      setOpen(false);
     };
     burger.addEventListener("click", function () {
       setOpen(!isOpen());
@@ -157,33 +161,28 @@
     (gate || link).hidden = false;
   });
 
-  /* Dark or light mode. The page follows the system's setting until the
-     visitor clicks the theme button in the top bar. A click that makes the
-     page differ from the system's setting stores the choice (localStorage
+  /* Dark or light mode. Until a visitor chooses, the page follows their
+     device's setting and the theme button in the top bar shows a monitor.
+     The button opens a menu with the two other modes; a choice there puts
+     its icon on the button and the one before it in the menu (the
+     stylesheet shows the icons by data-theme), stores it (localStorage
      "theme", which the layout's inline script applies before anything is
-     drawn), and the choice stays if the system's setting changes later; a
-     click back to the system's mode clears it, so the page follows the
-     system again. The button shows the mode a click turns on, and its title
-     names it. The theme-color metas give the browser's own bar the page's
-     colour while a choice applies; data-own keeps what the page says. */
-  var themeButtons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
-  var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+     drawn; the monitor removes it), and closes the menu. The choice stays
+     if the device's setting changes later. The button's title names the
+     mode in use. The theme-color metas give the browser's own bar the
+     page's colour while a choice applies; data-own keeps what the page
+     says. */
+  var themePick = document.querySelector("[data-theme-pick]");
+  var themeToggle = themePick && themePick.querySelector("[data-theme-toggle]");
+  var themeMenu = themePick && themePick.querySelector(".theme-menu");
   var themeMetas = Array.prototype.map.call(document.querySelectorAll('meta[name="theme-color"]'), function (meta) {
     return { meta: meta, own: meta.getAttribute("data-own") || meta.getAttribute("content") };
   });
 
-  var isDark = function () {
-    var chosen = root.getAttribute("data-theme");
-    return chosen ? chosen === "dark" : systemDark.matches;
-  };
-
   var showTheme = function () {
-    var dark = isDark();
     var chosen = root.getAttribute("data-theme");
     var bg = getComputedStyle(root).getPropertyValue("--bg").trim();
-    themeButtons.forEach(function (button) {
-      button.title = button.getAttribute(dark ? "data-label-light" : "data-label-dark");
-    });
+    themeToggle.title = themeToggle.getAttribute("data-label-" + (chosen || "system"));
     /* The browser's own bar takes the page's colour. */
     themeMetas.forEach(function (item) {
       item.meta.setAttribute("content", chosen && bg ? bg : item.own);
@@ -209,27 +208,54 @@
     useTheme(theme);
   };
 
-  if (themeButtons.length) {
-    themeButtons.forEach(function (button) {
-      button.hidden = false;
-      button.addEventListener("click", function () {
-        var dark = !isDark();
-        var theme = dark === systemDark.matches ? null : dark ? "dark" : "light";
-        try {
-          if (theme) localStorage.setItem("theme", theme);
-          else localStorage.removeItem("theme");
-        } catch (e) {}
-        useTheme(theme);
-      });
+  if (themeToggle && themeMenu) {
+    var openThemes = function (open) {
+      themeMenu.hidden = !open;
+      themeToggle.setAttribute("aria-expanded", String(open));
+    };
+
+    themePick.hidden = false;
+    themeToggle.addEventListener("click", function () {
+      var open = themeMenu.hidden;
+      if (open) closeMenu();
+      openThemes(open);
     });
-    systemDark.addEventListener("change", showTheme);
+    themeMenu.addEventListener("click", function (event) {
+      var option = event.target.closest("[data-theme-set]");
+      if (!option) return;
+      var theme = option.getAttribute("data-theme-set");
+      try {
+        if (theme === "system") localStorage.removeItem("theme");
+        else localStorage.setItem("theme", theme);
+      } catch (e) {}
+      /* First, as the chosen option is about to disappear from the menu. */
+      themeToggle.focus();
+      openThemes(false);
+      useTheme(theme);
+    });
+    /* A click elsewhere, Escape and tabbing away close the menu; Escape
+       from inside it brings focus back to the button. */
+    document.addEventListener("click", function (event) {
+      if (!themePick.contains(event.target)) openThemes(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || themeMenu.hidden) return;
+      var inMenu = themeMenu.contains(document.activeElement);
+      openThemes(false);
+      if (inMenu) themeToggle.focus();
+    });
+    themePick.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !themePick.contains(event.relatedTarget)) openThemes(false);
+    });
     /* Follow the latest choice on a page restored by Back or Forward, and in
        other open tabs. */
     window.addEventListener("pageshow", function (event) {
-      if (event.persisted) readTheme();
+      if (!event.persisted) return;
+      openThemes(false);
+      readTheme();
     });
     window.addEventListener("storage", function (event) {
-      if (event.key === "theme") readTheme();
+      if (event.key === "theme" || event.key === null) readTheme();
     });
     showTheme();
   }

@@ -21,9 +21,17 @@
       {%- comment %} The 文A icon. Its title names the other language in that language: shown on hover, and the link's name for screen readers (an aria-label as well would be read twice). {% endcomment %}
       <a class="btn ghost ico lang" href="{{ nav_twin.url | relative_url }}" hreflang="{{ L.switch_lang }}" lang="{{ L.switch_lang }}" title="{{ L.switch }}">{% include icon.html name="translate" %}</a>
       {%- endif %}
-      {%- comment %} Dark or light mode (assets/js/site.js). With JavaScript on it shows from the first paint, and the layout hides it again if
-      the script never runs. It shows the moon in light mode and the sun in dark mode, and its title names the mode a click turns on. {% endcomment %}
-      <button type="button" class="btn ghost ico theme" data-theme-toggle data-label-dark="{{ L.theme_dark }}" data-label-light="{{ L.theme_light }}" title="{{ L.theme_dark }}" hidden>{% include icon.html name="moon" class="moon" %}{% include icon.html name="sun" class="sun" %}</button>
+      {%- comment %} Dark or light mode (assets/js/site.js). The button shows the mode in use: a monitor while the page follows the
+      visitor's device, the sun or the moon after a choice. It opens a menu with the two other modes; the stylesheet hides the one in use.
+      With JavaScript on the button shows from the first paint, and the layout hides it again if the script never runs. {% endcomment %}
+      <div class="theme-pick" data-theme-pick hidden>
+        <button type="button" class="btn ghost ico theme" data-theme-toggle data-label-system="{{ L.theme_system }}" data-label-light="{{ L.theme_light }}" data-label-dark="{{ L.theme_dark }}" title="{{ L.theme_system }}" aria-expanded="false" aria-controls="theme-menu">{% include icon.html name="monitor" class="monitor" %}{% include icon.html name="sun" class="sun" %}{% include icon.html name="moon" class="moon" %}</button>
+        <div class="theme-menu" id="theme-menu" hidden>
+          <button type="button" class="btn ghost ico" data-theme-set="system" title="{{ L.theme_system }}">{% include icon.html name="monitor" %}</button>
+          <button type="button" class="btn ghost ico" data-theme-set="light" title="{{ L.theme_light }}">{% include icon.html name="sun" %}</button>
+          <button type="button" class="btn ghost ico" data-theme-set="dark" title="{{ L.theme_dark }}">{% include icon.html name="moon" %}</button>
+        </div>
+      </div>
       {%- comment %} Opens the mail program (assets/js/site.js); without JavaScript it leads to the e-mail section of the home page. {% endcomment %}
       <a class="btn solid" href="{% include page-url.html ref='about' lang=page.lang %}#email" data-email-send {% include email-data.html address=site.email %}>{{ L.email_me }}</a>
     </div>

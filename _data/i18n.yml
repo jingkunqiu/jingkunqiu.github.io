@@ -16,9 +16,11 @@ en:
   # shown on hover and read out by screen readers.
   switch: "中文"
   switch_lang: "zh-Hans"
-  # The theme button in the top bar: its label names the mode a click turns on.
-  theme_dark: "Switch to dark mode"
-  theme_light: "Switch to light mode"
+  # The theme button in the top bar and its menu: each names a mode, the one
+  # in use on the button and the two others in the menu.
+  theme_system: "Theme: system"
+  theme_light: "Theme: light"
+  theme_dark: "Theme: dark"
   # "Press P, A, T or H to navigate", with the letters from _data/nav.yml.
   keys_before: "Press "
   keys_sep: ", "
@@ -85,8 +87,9 @@ zh:
   email_nojs: "开启 JavaScript 后才能看到邮箱地址。"
   switch: "English"
   switch_lang: "en"
-  theme_dark: "切换到深色模式"
-  theme_light: "切换到浅色模式"
+  theme_system: "外观：跟随系统"
+  theme_light: "外观：浅色"
+  theme_dark: "外观：深色"
   keys_before: "按 "
   keys_sep: "、"
   keys_or: " 或 "
