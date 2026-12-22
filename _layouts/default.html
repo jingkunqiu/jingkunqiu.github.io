@@ -37,8 +37,9 @@
   </script>
   {%- endif %}
   <script>
-    /* Ahead of the stylesheet and the fonts, so that a visitor who is sent on
-       to the Chinese version does not wait for them on a slow connection. */
+    /* Ahead of the stylesheet and the fonts, so that the Chinese version is
+       asked for at once, and a visitor who is sent on to it does not wait for
+       the fonts on a slow connection. */
     (function (d) {
       d.classList.add("js");
 
@@ -87,38 +88,45 @@
         return;
       }
 
-      /* Fetch the Chinese page first, then go to it: the browser has it by
-         then. This page, hidden meanwhile, shows after all if that fails or
-         keeps it waiting for more than three seconds. (Going there at once
-         would leave nothing to show, as a browser stops loading a page once
-         it starts to leave it. So the stylesheet, which the Chinese page
-         needs as well, gets to arrive first, too.) */
+      /* Fetch the Chinese page first, then go to it. This page, hidden
+         meanwhile, shows after all if that fails or keeps it waiting for more
+         than three seconds. (Going there at once would leave nothing to show,
+         as a browser stops loading a page once it starts to leave it. So the
+         stylesheet, which the Chinese page needs as well, gets to arrive
+         first, too.) */
       var chinese = twin + location.search;
       var request = new XMLHttpRequest();
-      var going = true, fetched = false, styled = false, timer;
+      var fetched = false, styled = false, timer;
       var giveUp = function () {
-        going = false;
+        request.onloadend = null;
         request.abort();
-        if (fetched) clearTimeout(timer); /* no reload either, see go() */
+        fetched = false;
       };
       var stay = function () {
         giveUp();
+        clearTimeout(timer);
         removeEventListener("beforeunload", giveUp);
         d.style.visibility = "";
         startVisit();
       };
       var go = function () {
-        if (!going || !fetched || !styled) return;
+        if (!fetched || !styled) return;
         clearTimeout(timer);
+        removeEventListener("beforeunload", giveUp);
         location.replace(chinese + location.hash);
-        /* Should the browser have to ask for it again, and in vain: this page
-           is cut off by now, so load it anew. */
+        /* Most browsers have the Chinese page by now, but Safari asks for it
+           again. If that takes more than three seconds, show this page, or
+           load it anew if it was cut off before its script ran. */
         timer = setTimeout(function () {
-          location.reload();
+          if (!d.hasAttribute("data-site-js")) {
+            location.reload();
+            return;
+          }
+          window.stop();
+          stay();
         }, 3000);
       };
       request.onloadend = function () {
-        if (!going) return;
         fetched = request.status === 200;
         if (fetched) go();
         else stay();
@@ -130,8 +138,12 @@
         timer = setTimeout(stay, 3000);
         go();
       });
-      /* A visitor who goes elsewhere meanwhile is not called back. */
+      /* A visitor who goes elsewhere meanwhile is not called back, and one
+         who comes back to this page sees it. */
       addEventListener("beforeunload", giveUp);
+      addEventListener("pageshow", function (event) {
+        if (event.persisted) stay();
+      });
       d.style.visibility = "hidden";
       request.open("GET", chinese);
       request.send();
