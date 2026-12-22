@@ -201,9 +201,9 @@
     });
     return { toggle: toggle, menu: menu, close: close };
   };
-  var chosenIn = function (event, attribute) {
+  var choiceIn = function (event, attribute) {
     var option = event.target.closest("[" + attribute + "]");
-    return option && { option: option, value: option.getAttribute(attribute) };
+    return option && option.getAttribute(attribute);
   };
 
   /* Language. The site speaks English and Chinese; every page has a twin in
@@ -228,19 +228,23 @@
       langMenu.toggle.title = langMenu.toggle.getAttribute(root.hasAttribute("data-lang-chosen") ? "data-label-here" : "data-label-auto");
     };
     langMenu.menu.addEventListener("click", function (event) {
-      var picked = chosenIn(event, "data-lang-set");
-      if (!picked) return;
+      var choice = choiceIn(event, "data-lang-set");
+      if (!choice) return;
       try {
-        if (picked.value === "auto") localStorage.removeItem("lang");
-        else localStorage.setItem("lang", picked.value);
+        if (choice === "auto") localStorage.removeItem("lang");
+        else localStorage.setItem("lang", choice);
       } catch (e) {}
       langMenu.close();
-      var target = picked.value === "auto" ? root.getAttribute("data-browser-lang") : picked.value;
-      /* Another language: its icon is a link, which does the rest; for 文A
-         the menu's link to the other language is followed. */
+      var target = choice === "auto" ? root.getAttribute("data-browser-lang") : choice;
+      /* Another language: 文A follows the menu's link to it. The link itself
+         does the rest, and this page only changes its icon if the link
+         opens in a new tab or window. */
       if (target && target !== pageLang) {
-        if (picked.value === "auto") location.href = langMenu.menu.querySelector("a[data-lang-set]").href;
-        return;
+        if (choice === "auto") {
+          location.href = langMenu.menu.querySelector("a[data-lang-set]").href;
+          return;
+        }
+        if (!(event.ctrlKey || event.metaKey || event.shiftKey)) return;
       }
       readLang();
     });
@@ -300,14 +304,14 @@
     };
 
     themeMenu.menu.addEventListener("click", function (event) {
-      var picked = chosenIn(event, "data-theme-set");
-      if (!picked) return;
+      var choice = choiceIn(event, "data-theme-set");
+      if (!choice) return;
       try {
-        if (picked.value === "system") localStorage.removeItem("theme");
-        else localStorage.setItem("theme", picked.value);
+        if (choice === "system") localStorage.removeItem("theme");
+        else localStorage.setItem("theme", choice);
       } catch (e) {}
       themeMenu.close();
-      useTheme(picked.value);
+      useTheme(choice);
     });
     /* Follow the latest choice on a page restored by Back or Forward, and in
        other open tabs. */
