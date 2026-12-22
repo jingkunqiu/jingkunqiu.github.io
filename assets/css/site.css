@@ -470,20 +470,19 @@ h2 {
   display: none;
 }
 
-/* The menu unfolds from the button. */
+/* The menu slides out from under the button. Not by clip-path, which
+   Chromium does not click through until the animation ends, so a quick
+   click on an icon would be lost. */
 @media (prefers-reduced-motion: no-preference) {
   .theme-menu {
-    animation: theme-unfold 0.18s var(--ease-out);
+    animation: theme-drop 0.16s var(--ease-out);
   }
 }
 
-@keyframes theme-unfold {
+@keyframes theme-drop {
   from {
-    clip-path: inset(-3px 0 100%);
-  }
-
-  to {
-    clip-path: inset(-3px -4px -4px);
+    opacity: 0;
+    transform: translateY(-8px);
   }
 }
 

@@ -228,8 +228,10 @@
         if (theme === "system") localStorage.removeItem("theme");
         else localStorage.setItem("theme", theme);
       } catch (e) {}
-      /* First, as the chosen option is about to disappear from the menu. */
-      themeToggle.focus();
+      /* The chosen icon is about to leave the menu: focus inside it moves to
+         the button. Only then, as Safari does not focus a clicked button and
+         would draw a focus ring around this one after a mouse click. */
+      if (themeMenu.contains(document.activeElement)) themeToggle.focus();
       openThemes(false);
       useTheme(theme);
     });
