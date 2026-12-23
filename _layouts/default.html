@@ -90,13 +90,13 @@
 
       /* Fetch the Chinese page first, then go to it. This page, hidden
          meanwhile, shows after all if that fails or keeps it waiting for more
-         than three seconds. (Going there at once would leave nothing to show,
-         as a browser stops loading a page once it starts to leave it. So the
-         stylesheet, which the Chinese page needs as well, gets to arrive
-         first, too.) */
+         than three seconds. So leave only once it is here in full: a browser
+         stops loading a page once it starts to leave it, and would have
+         nothing to show. The stylesheet is here by then, too, which the
+         Chinese page needs as well. */
       var chinese = twin + location.search;
       var request = new XMLHttpRequest();
-      var fetched = false, styled = false, timer;
+      var fetched = false, parsed = false, timer;
       var giveUp = function () {
         request.onloadend = null;
         request.abort();
@@ -110,20 +110,20 @@
         startVisit();
       };
       var go = function () {
-        if (!fetched || !styled) return;
+        if (!fetched || !parsed) return;
         clearTimeout(timer);
         removeEventListener("beforeunload", giveUp);
         location.replace(chinese + location.hash);
         /* Most browsers have the Chinese page by now, but Safari asks for it
-           again. If that takes more than three seconds, show this page, or
-           load it anew if it was cut off before its script ran. */
+           again. If that takes more than three seconds, show this page, and
+           ask for its script again if that was still on its way. */
         timer = setTimeout(function () {
-          if (!d.hasAttribute("data-site-js")) {
-            location.reload();
-            return;
-          }
           window.stop();
           stay();
+          if (d.hasAttribute("data-site-js")) return;
+          var script = document.createElement("script");
+          script.src = document.querySelector('script[src*="site.js"]').src;
+          document.body.appendChild(script);
         }, 3000);
       };
       request.onloadend = function () {
@@ -134,10 +134,13 @@
       /* Sent by the script after the stylesheet: from here on this page could
          show, so the three seconds begin. */
       document.addEventListener("styled", function () {
-        styled = true;
         timer = setTimeout(stay, 3000);
-        go();
       });
+      /* The first change: this page is here in full. */
+      document.addEventListener("readystatechange", function () {
+        parsed = true;
+        go();
+      }, { once: true });
       /* A visitor who goes elsewhere meanwhile is not called back, and one
          who comes back to this page sees it. */
       addEventListener("beforeunload", giveUp);

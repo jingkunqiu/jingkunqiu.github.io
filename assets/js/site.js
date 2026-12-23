@@ -9,6 +9,9 @@
   "use strict";
 
   var root = document.documentElement;
+  /* Once only: the layout's inline script may have to ask for this file a
+     second time. */
+  if (root.hasAttribute("data-site-js")) return;
   var nav = document.querySelector(".nav");
 
   /* Menu button on narrow screens. */
