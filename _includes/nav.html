@@ -52,7 +52,7 @@
       {%- comment %} With JavaScript on, the theme button shows from the first paint; the layout hides it again if the script never
       runs. {% endcomment %}
       {%- comment %} Opens the mail program (assets/js/site.js); without JavaScript it leads to the e-mail section of the home page. {% endcomment %}
-      <a class="btn solid" href="{% include page-url.html ref='about' lang=page.lang %}#email" data-email-send {% include email-data.html address=site.email %}>{{ L.email_me }}</a>
+      <a class="btn solid" href="{% include page-url.html ref='about' lang=page.lang %}#email" data-email-send {% include email-data.html address=site.email %}><span class="btn-label">{{ L.email_me }}</span></a>
     </div>
     <button class="nav-burger" type="button" aria-label="{{ L.menu }}" aria-expanded="false" aria-controls="nav-panel"><i></i><i></i><i></i></button>
   </div>

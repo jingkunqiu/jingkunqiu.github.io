@@ -392,6 +392,13 @@ h2 {
   box-shadow: 0 0 0 2px var(--paper);
 }
 
+/* As wide as "Email me", so that the shorter 发邮件 makes the same button and
+   the icons beside it stay in place when the language changes. */
+.btn-label {
+  min-width: 4.045em;
+  text-align: center;
+}
+
 /* The icon buttons (language and theme) and the icons in their menus: quiet
    outlined buttons beside "Email me". */
 .btn.ghost {
