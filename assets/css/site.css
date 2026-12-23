@@ -379,7 +379,7 @@ h2 {
   white-space: nowrap;
   -webkit-user-select: none;
   user-select: none;
-  transition: box-shadow 0.2s ease-in-out;
+  transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
 }
 
 .btn.solid {
@@ -400,13 +400,13 @@ h2 {
 }
 
 /* The icon buttons (language and theme) and the icons in their menus: quiet
-   outlined buttons beside "Email me". */
+   outlined buttons beside "Email me", the outline as tall as it is. */
 .btn.ghost {
-  box-shadow: inset 0 0 0 1px var(--line);
+  border-color: var(--line);
 }
 
 .btn.ghost:hover {
-  box-shadow: inset 0 0 0 1px var(--ink-3);
+  border-color: var(--ink-3);
 }
 
 /* The icon buttons: the icon at twice its pixel size; the smaller padding
@@ -447,12 +447,11 @@ h2 {
 
 /* The menu hangs from its button with the two other settings, so a choice
    moves its icon up to the button and the one it replaces down here. The
-   three make one column: a button's outline sits 2px inside its edge, so
-   an overlap of 3px puts two neighbours' outlines on the same line. The
-   background inside the outline keeps that line from being drawn twice,
-   and leaves the sides of the column unbroken. (Not with .btn + .btn: the
-   setting in use is hidden here, but still counts.) The one under the
-   pointer or in focus is drawn in front of the others. */
+   three make one column: each overlaps the one above by the 1px of its
+   outline, so that two neighbours share one line. The background keeps
+   that line from being drawn twice. (Not with .btn + .btn: the setting in
+   use is hidden here, but still counts.) The one under the pointer or in
+   focus is drawn in front of the others. */
 .pick-menu {
   position: absolute;
   top: 100%;
@@ -462,11 +461,11 @@ h2 {
 }
 
 .pick .btn {
-  background: var(--bg) padding-box;
+  background: var(--bg);
 }
 
 .pick-menu .btn {
-  margin-top: -3px;
+  margin-top: -1px;
 }
 
 .pick > .btn {
