@@ -218,6 +218,7 @@
     })(document.documentElement);
   </script>
   {%- if page.ref == "about" %}
+  {%- assign own_links = site.data.links | where_exp: "link", "link.own != false" %}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -225,7 +226,7 @@
       "name": {{ site.title | jsonify }},
       "alternateName": {{ site.title_zh | jsonify }},
       "url": {{ page.url | absolute_url | jsonify }},
-      "sameAs": {{ site.data.links | map: "url" | jsonify }}
+      "sameAs": {{ own_links | map: "url" | jsonify }}
     }
   </script>
   {%- endif %}

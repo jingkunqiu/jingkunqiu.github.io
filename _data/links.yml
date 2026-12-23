@@ -1,10 +1,16 @@
-# Links listed under "Elsewhere" in the footer.
+# Links listed under "Elsewhere" in the footer. The home page also tells search
+# engines that they lead to pages about you; "own: false" leaves one out there.
 
 - label: "Google Scholar"
   url: "https://scholar.google.com/citations?user=5B0mXiQAAAAJ"
 
 - label: "ORCID"
   url: "https://orcid.org/0009-0004-5901-5140"
+
+- label: "Chen Group"
+  label_zh: "陈松蹊研究团队"
+  url: "https://www.songxichen.com"
+  own: false
 
 - label: "KU Leuven"
   label_zh: "鲁汶大学"
