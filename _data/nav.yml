@@ -2,8 +2,7 @@
 # "key" is the letter that opens the link from the keyboard. It is shown in
 # brackets before the label, so give every link a different letter (a link
 # without "key" has no shortcut).
-# "ref" names the page to link to; the link goes to the English or Chinese
-# version of that page to match the page it is on.
+# "ref" names the page to link to, by the "ref" at the top of its file.
 # Layout note: the top bar is laid out for four links and has room for one
 # more with a short label.
 

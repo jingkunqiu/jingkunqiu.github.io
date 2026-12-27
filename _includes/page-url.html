@@ -1,7 +1,6 @@
 {%- comment -%}
-  Prints the address of a page of this site, by its "ref" and language.
-  Usage: {% include page-url.html ref="awards" lang=page.lang %}
+  Prints the address of a page of this site, by its "ref".
+  Usage: {% include page-url.html ref="awards" %}
 {%- endcomment -%}
-{%- assign pu_page = site.pages | where: "ref", include.ref | where: "lang", include.lang | first -%}
-{%- unless pu_page -%}{%- assign pu_page = site.pages | where: "ref", include.ref | where: "lang", "en" | first -%}{%- endunless -%}
+{%- assign pu_page = site.pages | where: "ref", include.ref | first -%}
 {%- if pu_page -%}{{ pu_page.url | relative_url }}{%- endif -%}

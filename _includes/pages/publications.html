@@ -1,5 +1,5 @@
 {%- comment %} The Publications page, in either language. Content comes from _data/publications.yml. {% endcomment -%}
-{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign L = site.data.i18n[lang] | default: site.data.i18n.en -%}
 {%- assign pubs = site.data.publications -%}
 {%- include lead-index.html items=pubs -%}
 {%- capture me %}<b class="me">{{ site.title }}</b>{% endcapture -%}
@@ -13,7 +13,7 @@
 {%- include filter-leads.html types=type_list lead_index=lead_index -%}
 
 <div class="list-top stag" style="--i:{{ i }}">
-  <h1 class="tabs"><span class="on">{{ page.title }}</span></h1>
+  <h1 class="tabs"><span class="on">{% include tr.html item=page key="title" %}</span></h1>
   <p class="list-aside" data-count>{{ pubs | size }} {{ L.count.publications }}</p>
   {%- include filter-tabs.html items=pubs types=type_list order="journal,preprint" label=L.filter_papers %}
 </div>

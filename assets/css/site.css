@@ -212,6 +212,17 @@ h2 {
   display: none !important;
 }
 
+/* A page holds its parts in both languages (data-only) and shows the ones in
+   the language that the layout's script picked (data-lang). Without
+   JavaScript the frame is in English and the content in both languages, one
+   below the other. */
+:root[data-lang="en"] [data-only="zh"],
+:root[data-lang="zh"] [data-only="en"],
+:root:not([data-lang]) :not(main) > [data-only="zh"],
+:root[data-lang] .lang-link {
+  display: none;
+}
+
 /* While the theme button switches modes, every colour changes at once
    (assets/js/site.js), rather than some fading from the old mode. */
 .theme-switching *,
@@ -422,9 +433,8 @@ h2 {
 
 /* The language and theme buttons. Each shows the setting in use: 文A or a
    monitor while the site follows the visitor's browser or device, and after
-   a choice the icon of the page's language or of the mode (data-lang-chosen,
-   data-theme). The page's language comes from data-lang-pick, as a browser
-   that translates the page changes the lang attribute. */
+   a choice the icon of the language or of the mode (data-lang-chosen,
+   data-theme). */
 .pick {
   position: relative;
   display: flex;
@@ -437,8 +447,7 @@ h2 {
 }
 
 :root:not([data-lang-chosen]) .lang .auto,
-:root[data-lang-chosen] [data-lang-pick="zh"] .lang .zh,
-:root[data-lang-chosen] [data-lang-pick="en"] .lang .en,
+:root[data-lang-chosen] .lang .here,
 :root:not([data-theme]) .theme .monitor,
 :root[data-theme="light"] .theme .sun,
 :root[data-theme="dark"] .theme .moon {
@@ -478,8 +487,8 @@ h2 {
 }
 
 :root:not([data-lang-chosen]) [data-lang-set="auto"],
-:root[data-lang-chosen] [data-lang-pick="zh"] [data-lang-set="zh"],
-:root[data-lang-chosen] [data-lang-pick="en"] [data-lang-set="en"],
+:root[data-lang-chosen="zh"] [data-lang-set="zh"],
+:root[data-lang-chosen="en"] [data-lang-set="en"],
 :root:not([data-theme]) [data-theme-set="system"],
 :root[data-theme="light"] [data-theme-set="light"],
 :root[data-theme="dark"] [data-theme-set="dark"] {
@@ -710,9 +719,9 @@ html:not(.js) .nav-panel .k,
   display: none;
 }
 
-/* Show the filter tabs and the theme button from the first paint, so the list
-   and the top bar do not jump when the script runs; the layout script undoes
-   this if it never runs. (A link stands in for the language button.) */
+/* Show the filter tabs and the language and theme buttons from the first
+   paint, so the list and the top bar do not jump when the script runs; the
+   layout script undoes this if it never runs. */
 .js .filters[data-tabs][hidden],
 .js .pick[hidden] {
   display: flex !important;

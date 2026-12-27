@@ -1,18 +1,22 @@
-{%- comment %} The home page, in either language. Content comes from _data/about.yml. {% endcomment -%}
-{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- comment %}
+  The home page, in either language. Content comes from _data/about.yml.
+  data-anchor: the id that the section has while its language shows, so that
+  "/#email" works in both (see the layout).
+{% endcomment -%}
+{%- assign L = site.data.i18n[lang] | default: site.data.i18n.en -%}
 {%- assign about = site.data.about -%}
 {%- assign i = 1 -%}
 
 <div class="list-top stag" style="--i:{{ i }}">
-  <h2 class="tabs"><span class="on">{{ page.title }}</span></h2>
+  <h2 class="tabs"><span class="on">{% include tr.html item=page key="title" %}</span></h2>
   {% include keys-hint.html %}
 </div>
 
 <ul class="list" role="list">
   {%- assign i = i | plus: 1 %}
-  {%- if page.lang == "zh" and about.intro.chips_zh %}{% assign chips = about.intro.chips_zh %}{% else %}{% assign chips = about.intro.chips %}{% endif %}
+  {%- if lang == "zh" and about.intro.chips_zh %}{% assign chips = about.intro.chips_zh %}{% else %}{% assign chips = about.intro.chips %}{% endif %}
   <li class="feat stag" style="--i:{{ i }}">
-    <div class="feat-tile">{% if page.lang == "zh" %}{% include icon.html name="chat" %}{% else %}{% include icon.html name="hi" %}{% endif %}</div>
+    <div class="feat-tile">{% if lang == "zh" %}{% include icon.html name="chat" %}{% else %}{% include icon.html name="hi" %}{% endif %}</div>
     <div class="feat-body">
       <div class="feat-meta">
         <span class="chips">
@@ -40,8 +44,8 @@
 </ul>
 
 {%- assign i = i | plus: 1 %}
-<section class="sec" aria-labelledby="interests">
-  <h2 class="sec-lbl stag" id="interests" style="--i:{{ i }}">{{ L.research_interests }}</h2>
+<section class="sec"{% if lang == "en" %} id="interests"{% endif %} data-anchor="interests" aria-labelledby="interests-{{ lang }}">
+  <h2 class="sec-lbl stag" id="interests-{{ lang }}" style="--i:{{ i }}">{{ L.research_interests }}</h2>
   <ul class="list" role="list">
     {%- for item in about.interests %}
     {%- assign i = i | plus: 1 %}
@@ -56,8 +60,8 @@
 </section>
 
 {%- assign i = i | plus: 1 %}
-<section class="sec" aria-labelledby="email">
-  <h2 class="sec-lbl stag" id="email" style="--i:{{ i }}">{{ L.email }}</h2>
+<section class="sec"{% if lang == "en" %} id="email"{% endif %} data-anchor="email" aria-labelledby="email-{{ lang }}">
+  <h2 class="sec-lbl stag" id="email-{{ lang }}" style="--i:{{ i }}">{{ L.email }}</h2>
   {%- comment %}
     As on KU Leuven's pages, the addresses appear only after a click on
     "Show e-mail", and none of them is in the page source: each row holds
@@ -65,12 +69,12 @@
     assets/js/site.js turns it into a link. Without JavaScript, the first
     row says that it is needed.
   {% endcomment %}
-  <ul class="list" id="email-list" role="list">
+  <ul class="list" id="email-list-{{ lang }}" role="list">
     {%- assign i = i | plus: 1 %}
     <li class="row stag" style="--i:{{ i }}" data-email-gate>
       <div class="row-when">{% include icon.html name="mail" %}</div>
       <div class="row-body">
-        <button type="button" class="btn solid email-show" data-email-show aria-controls="email-list" hidden>{{ L.show_email }}</button>
+        <button type="button" class="btn solid email-show" data-email-show aria-controls="email-list-{{ lang }}" hidden>{{ L.show_email }}</button>
         <p class="row-title dim" data-email-nojs>{{ L.email_nojs }}</p>
       </div>
     </li>

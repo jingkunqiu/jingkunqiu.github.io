@@ -5,6 +5,7 @@ title: "Jingkun Qiu"
 title_zh: "丘竞昆"
 tagline: "Postdoc at KU Leuven."
 tagline_zh: "鲁汶大学博士后。"
+# For search engines and link previews, which see the two one after the other.
 description: >-
   Jingkun Qiu is a Postdoc at KU Leuven. Research interests: limit theorems,
   high dimensional statistical inference, and statistical theory for climate
@@ -21,17 +22,6 @@ timezone: "Etc/UTC"
 
 # The design is in _layouts/, _includes/ and assets/, not in a GitHub Pages theme.
 theme: null
-
-# Pages are English unless they sit in zh/ (a page can still set its own lang).
-defaults:
-  - scope:
-      path: ""
-    values:
-      lang: "en"
-  - scope:
-      path: "zh"
-    values:
-      lang: "zh"
 
 exclude:
   - README.md

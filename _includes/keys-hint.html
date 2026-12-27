@@ -1,4 +1,4 @@
-{%- assign kh_L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign kh_L = site.data.i18n[lang] | default: site.data.i18n.en -%}
 {%- assign kh_keys = "" | split: "" -%}
 {%- for kh_item in site.data.nav -%}
   {%- assign kh_key = kh_item.key | strip | upcase -%}

@@ -1,6 +1,6 @@
-{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
-{%- if page.lang == "zh" %}{% assign foot_name = site.title_zh %}{% else %}{% assign foot_name = site.title %}{% endif -%}
-<footer class="site-footer">
+{%- assign L = site.data.i18n[lang] | default: site.data.i18n.en -%}
+{%- if lang == "zh" %}{% assign foot_name = site.title_zh %}{% else %}{% assign foot_name = site.title %}{% endif -%}
+<footer class="site-footer" lang="{{ L.html_lang }}" data-only="{{ lang }}">
   <div class="footer-bar">
     <div class="fb-brand">
       <div class="wm">{{ foot_name | escape }}</div>
@@ -15,7 +15,7 @@
       <h2 class="fh">{{ L.pages }}</h2>
       <ul role="list">
         {%- for item in site.data.nav %}{% unless item.url %}
-        <li><a href="{% include page-url.html ref=item.ref lang=page.lang %}">{% include tr.html item=item key="label" %}</a></li>
+        <li><a href="{% include page-url.html ref=item.ref %}">{% include tr.html item=item key="label" %}</a></li>
         {%- endunless %}{% endfor %}
       </ul>
     </div>
@@ -32,7 +32,7 @@
       {%- comment %} "Show e-mail" turns into a link to the address when clicked (assets/js/site.js); the address is not in the page source. {% endcomment %}
       <button type="button" class="fn-row" data-email-show {% include email-data.html address=site.email %} hidden><span>{{ L.show_email }}</span>{% include icon.html name="arrow-e" class="fn-arr" %}</button>
       <p class="fn-row" data-email-nojs><span>{{ L.email_nojs }}</span></p>
-      <p class="fn-note">{{ L.primary_before }}<a href="{% include page-url.html ref='about' lang=page.lang %}#email">{{ L.primary_link }}</a>{{ L.primary_after }}</p>
+      <p class="fn-note">{{ L.primary_before }}<a href="{% include page-url.html ref='about' %}#email">{{ L.primary_link }}</a>{{ L.primary_after }}</p>
     </div>
   </div>
 </footer>

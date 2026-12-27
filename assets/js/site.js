@@ -1,24 +1,25 @@
 /* Small enhancements. The site reads and navigates fine without this file,
    except that e-mail addresses, the links to the PDFs of posters and long
-   versions of papers, and the theme button stay hidden, and the language
-   menu is a plain link to the page in the other language (choices made
-   earlier in either menu still apply through the layout's inline script):
-   if it does not run, the inline script in the layout drops the "js" class
-   and the page falls back to its no-JavaScript layout. */
+   versions of papers, and the language and theme buttons stay hidden (the
+   layout's inline script still picks the language, and applies choices made
+   earlier): if it does not run, that script drops the "js" class and the
+   page falls back to its no-JavaScript layout. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
-  /* Once only: the layout's inline script may have to ask for this file a
-     second time. */
-  if (root.hasAttribute("data-site-js")) return;
-  var nav = document.querySelector(".nav");
+  var main = document.getElementById("main");
+  /* A page holds its parts once in each language and shows one of them (see
+     the layout), so everything here is set up for both: the parts of the
+     other language are ready when a visitor switches to it. */
+  var each = function (selector, work) {
+    Array.prototype.forEach.call(document.querySelectorAll(selector), work);
+  };
 
   /* Menu button on narrow screens. */
-  var burger = nav && nav.querySelector(".nav-burger");
-  var panel = document.getElementById("nav-panel");
-  var closeMenu = function () {};
-  if (burger && panel) {
+  each(".nav", function (nav) {
+    var burger = nav.querySelector(".nav-burger");
+    var panel = nav.querySelector(".nav-panel");
     var isOpen = function () {
       return nav.classList.contains("menu-open");
     };
@@ -26,14 +27,13 @@
       nav.classList.toggle("menu-open", open);
       burger.setAttribute("aria-expanded", String(open));
     };
-    closeMenu = function () {
-      setOpen(false);
-    };
     burger.addEventListener("click", function () {
       setOpen(!isOpen());
     });
+    /* A click elsewhere closes the menu, and so does one on the language or
+       theme button, whose menu opens instead. */
     document.addEventListener("click", function (event) {
-      if (!nav.contains(event.target)) setOpen(false);
+      if (!nav.contains(event.target) || event.target.closest(".pick")) setOpen(false);
     });
     /* Escape closes the menu; from inside it, focus goes back to the button. */
     document.addEventListener("keydown", function (event) {
@@ -58,7 +58,7 @@
     window.addEventListener("pageshow", function (event) {
       if (event.persisted) setOpen(false);
     });
-  }
+  });
 
   /* Tell the layout that this script runs. */
   root.setAttribute("data-site-js", "");
@@ -102,38 +102,48 @@
     return link;
   };
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-email-nojs]"), function (note) {
+  /* Puts the address or addresses in place of a "Show e-mail" button, and
+     returns the first link. */
+  var showEmail = function (button) {
+    var list = document.getElementById(button.getAttribute("aria-controls") || "");
+    var first = null;
+    if (list) {
+      Array.prototype.forEach.call(list.querySelectorAll("[data-u]"), function (slot) {
+        var link = addressLink(slot);
+        slot.parentNode.replaceChild(link, slot);
+        if (!first) first = link;
+      });
+      Array.prototype.forEach.call(list.querySelectorAll("[data-email-row]"), function (row) {
+        row.hidden = false;
+      });
+      var gate = button.closest("[data-email-gate]");
+      if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
+    } else if (button.parentNode) {
+      first = addressLink(button);
+      button.parentNode.replaceChild(first, button);
+    }
+    return first;
+  };
+
+  each("[data-email-nojs]", function (note) {
     note.hidden = true;
   });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-email-show]"), function (button) {
+  each("[data-email-show]", function (button) {
     button.hidden = false;
     button.addEventListener("click", function () {
       /* Change the page only once this click is over, so that no browser
          can hand the click on to the new link. */
       setTimeout(function () {
-        var list = document.getElementById(button.getAttribute("aria-controls") || "");
-        var first = null;
-        if (list) {
-          Array.prototype.forEach.call(list.querySelectorAll("[data-u]"), function (slot) {
-            var link = addressLink(slot);
-            slot.parentNode.replaceChild(link, slot);
-            if (!first) first = link;
-          });
-          Array.prototype.forEach.call(list.querySelectorAll("[data-email-row]"), function (row) {
-            row.hidden = false;
-          });
-          var gate = button.closest("[data-email-gate]");
-          if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
-        } else if (button.parentNode) {
-          first = addressLink(button);
-          button.parentNode.replaceChild(first, button);
-        }
-        /* The button is gone: keep the keyboard on the address. */
-        if (first) first.focus();
+        /* The same button in the other language has done its work, too. */
+        each(button.hasAttribute("aria-controls") ? "[data-email-show][aria-controls]" : "[data-email-show]:not([aria-controls])", function (twin) {
+          var first = showEmail(twin);
+          /* The button is gone: keep the keyboard on the address. */
+          if (twin === button && first) first.focus();
+        });
       }, 0);
     });
   });
-  Array.prototype.forEach.call(document.querySelectorAll("a[data-email-send]"), function (link) {
+  each("a[data-email-send]", function (link) {
     link.addEventListener("click", function () {
       link.href = "mailto:" + mailAddress(link);
     });
@@ -147,7 +157,7 @@
      it: pointer down, keyboard focus or click, so the middle button and
      "Copy link" work too, also from the keyboard. A click then downloads
      the file, once for a double click. */
-  Array.prototype.forEach.call(document.querySelectorAll("a[data-file-get]"), function (link) {
+  each("a[data-file-get]", function (link) {
     var arm = function () {
       link.href = backwards(link.getAttribute("data-f1")) + backwards(link.getAttribute("data-f2"));
       /* Empty: the browser names the file after its address, decoded, so a
@@ -186,30 +196,13 @@
 
     pick.hidden = false;
     toggle.addEventListener("click", function () {
-      var open = menu.hidden;
-      if (open) closeMenu();
-      setOpen(open);
+      setOpen(menu.hidden);
     });
     document.addEventListener("click", function (event) {
       if (!pick.contains(event.target)) setOpen(false);
     });
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !menu.hidden) close();
-    });
-    /* The other language is a link, but looks like the buttons beside it, so
-       the space bar works on it as on them: it does not scroll the page, and
-       chooses the link once let go, if it was also pressed there. */
-    var pressed = null;
-    menu.addEventListener("keydown", function (event) {
-      if (event.key !== " ") return;
-      pressed = event.target.closest("a");
-      if (pressed) event.preventDefault();
-    });
-    menu.addEventListener("keyup", function (event) {
-      if (event.key === " " && pressed) pressed.click();
-    });
-    menu.addEventListener("focusout", function () {
-      pressed = null;
     });
     pick.addEventListener("focusout", function (event) {
       if (event.relatedTarget && !pick.contains(event.relatedTarget)) setOpen(false);
@@ -219,60 +212,63 @@
     });
     return { toggle: toggle, menu: menu, close: close };
   };
+  var pickMenus = function (selector) {
+    return Array.prototype.map.call(document.querySelectorAll(selector), pickMenu);
+  };
   var choiceIn = function (event, attribute) {
     var option = event.target.closest("[" + attribute + "]");
     return option && option.getAttribute(attribute);
   };
 
-  /* Language. The site speaks English and Chinese; every page has a twin in
-     the other language. Until a visitor chooses, the button shows 文A and
-     the site follows their browser: arriving at an English page with a
-     browser set to Chinese opens its Chinese twin (the layout's inline
-     script does this before anything is drawn, and says there when not).
-     The menu offers 文A, Chinese and English. A choice is stored
-     (localStorage "lang"; 文A removes it) and opens the page in that
-     language, where the button then shows its icon; on a page someone
-     opened in the other language, the button shows the page's own. */
-  var langPick = document.querySelector("[data-lang-pick]");
-  if (langPick) {
-    var langMenu = pickMenu(langPick);
-    var pageLang = langPick.getAttribute("data-lang-pick");
-    /* The button takes over from the link that stood in for it. */
-    var plainLink = langPick.querySelector(".lang-link");
-    langMenu.toggle.hidden = false;
-    if (plainLink === document.activeElement) langMenu.toggle.focus();
-    plainLink.hidden = true;
+  /* Language. Until a visitor chooses, the button shows 文A and the site
+     follows their browser. The menu offers 文A, Chinese and English; a choice
+     there is stored (localStorage "lang"; 文A removes it) and shows the page
+     in that language at once, with its icon on the button. The layout's
+     inline script does the showing (showLang), as when a page opens. */
+  var langMenus = pickMenus("[data-lang-pick]");
+  if (langMenus.length && window.showLang) {
+    var useLang = function (chosen) {
+      var before = root.getAttribute("data-lang");
+      window.showLang(chosen);
+      var label = root.hasAttribute("data-lang-chosen") ? "data-label-here" : "data-label-auto";
+      langMenus.forEach(function (item) {
+        item.toggle.title = item.toggle.getAttribute(label);
+      });
+      if (root.getAttribute("data-lang") === before) return;
+      /* The other language appears at once, without the entrance of a page
+         that opens, and without the room that the filter tabs held. */
+      root.classList.remove("intro");
+      each(".stag", function (part) {
+        part.classList.remove("stag");
+      });
+      if (main) main.style.minHeight = "";
+    };
+
     var readLang = function () {
       var lang = null;
       try {
         lang = localStorage.getItem("lang");
       } catch (e) {}
-      var chosen = lang === "en" || lang === "zh";
-      if (chosen) root.setAttribute("data-lang-chosen", "");
-      else root.removeAttribute("data-lang-chosen");
-      langMenu.toggle.title = langMenu.toggle.getAttribute(chosen ? "data-label-here" : "data-label-auto");
+      useLang(lang);
     };
-    langMenu.menu.addEventListener("click", function (event) {
-      var choice = choiceIn(event, "data-lang-set");
-      if (!choice) return;
-      try {
-        if (choice === "auto") localStorage.removeItem("lang");
-        else localStorage.setItem("lang", choice);
-      } catch (e) {}
-      langMenu.close();
-      var target = choice === "auto" ? root.getAttribute("data-browser-lang") : choice;
-      /* Another language: 文A follows the menu's link to it. The link itself
-         does the rest, and this page only changes its icon if the link
-         opens in a new tab or window. */
-      if (target && target !== pageLang) {
-        if (choice === "auto") {
-          location.href = langMenu.menu.querySelector("a[data-lang-set]").href;
-          return;
-        }
-        if (!(event.ctrlKey || event.metaKey || event.shiftKey)) return;
-      }
-      readLang();
+
+    langMenus.forEach(function (item) {
+      item.menu.addEventListener("click", function (event) {
+        var choice = choiceIn(event, "data-lang-set");
+        if (!choice) return;
+        try {
+          if (choice === "auto") localStorage.removeItem("lang");
+          else localStorage.setItem("lang", choice);
+        } catch (e) {}
+        var focused = item.menu.contains(document.activeElement);
+        item.close();
+        useLang(choice);
+        /* The button that shows now, which can be the other language's. */
+        if (focused) document.querySelector('[data-only="' + root.getAttribute("data-lang") + '"] .lang').focus();
+      });
     });
+    /* Follow the latest choice on a page restored by Back or Forward, and in
+       other open tabs. */
     window.addEventListener("pageshow", function (event) {
       if (event.persisted) readLang();
     });
@@ -292,9 +288,8 @@
      later. The button's title names the mode in use. The theme-color metas
      give the browser's own bar the page's colour while a choice applies;
      data-own keeps what the page says. */
-  var themePick = document.querySelector("[data-theme-pick]");
-  if (themePick) {
-    var themeMenu = pickMenu(themePick);
+  var themeMenus = pickMenus("[data-theme-pick]");
+  if (themeMenus.length) {
     var themeMetas = Array.prototype.map.call(document.querySelectorAll('meta[name="theme-color"]'), function (meta) {
       return { meta: meta, own: meta.getAttribute("data-own") || meta.getAttribute("content") };
     });
@@ -302,7 +297,9 @@
     var showTheme = function () {
       var chosen = root.getAttribute("data-theme");
       var bg = getComputedStyle(root).getPropertyValue("--bg").trim();
-      themeMenu.toggle.title = themeMenu.toggle.getAttribute("data-label-" + (chosen || "system"));
+      themeMenus.forEach(function (item) {
+        item.toggle.title = item.toggle.getAttribute("data-label-" + (chosen || "system"));
+      });
       /* The browser's own bar takes the page's colour. */
       themeMetas.forEach(function (item) {
         item.meta.setAttribute("content", chosen && bg ? bg : item.own);
@@ -328,15 +325,17 @@
       useTheme(theme);
     };
 
-    themeMenu.menu.addEventListener("click", function (event) {
-      var choice = choiceIn(event, "data-theme-set");
-      if (!choice) return;
-      try {
-        if (choice === "system") localStorage.removeItem("theme");
-        else localStorage.setItem("theme", choice);
-      } catch (e) {}
-      themeMenu.close();
-      useTheme(choice);
+    themeMenus.forEach(function (item) {
+      item.menu.addEventListener("click", function (event) {
+        var choice = choiceIn(event, "data-theme-set");
+        if (!choice) return;
+        try {
+          if (choice === "system") localStorage.removeItem("theme");
+          else localStorage.setItem("theme", choice);
+        } catch (e) {}
+        item.close();
+        useTheme(choice);
+      });
     });
     /* Follow the latest choice on a page restored by Back or Forward, and in
        other open tabs. */
@@ -354,7 +353,6 @@
      The links are marked with aria-keyshortcuts here, not in the page, so
      the shortcuts are announced only while they work. */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[data-key]"));
-  var toggle = document.querySelector("[data-keys-toggle]");
   var keysOff = false;
 
   var readKeys = function () {
@@ -369,13 +367,15 @@
       if (keysOff) link.removeAttribute("aria-keyshortcuts");
       else link.setAttribute("aria-keyshortcuts", link.getAttribute("data-key").toUpperCase());
     });
-    if (toggle) toggle.textContent = toggle.getAttribute(keysOff ? "data-label-on" : "data-label-off");
+    each("[data-keys-toggle]", function (toggle) {
+      toggle.textContent = toggle.getAttribute(keysOff ? "data-label-on" : "data-label-off");
+    });
   };
 
   if (navLinks.length) {
     readKeys();
     applyKeys();
-    if (toggle) {
+    each("[data-keys-toggle]", function (toggle) {
       toggle.hidden = false;
       toggle.addEventListener("click", function () {
         keysOff = !keysOff;
@@ -384,7 +384,7 @@
         } catch (e) {}
         applyKeys();
       });
-    }
+    });
     /* Follow the latest choice on a page restored by Back or Forward, and in
        other open tabs. */
     window.addEventListener("pageshow", function (event) {
@@ -421,23 +421,22 @@
      tab shows one entry large: the one whose data-lead names the tab (see
      _includes/filter-leads.html). That entry's row stays hidden meanwhile.
      Also as on claude.dev, the entries change at once, without animation. */
-  var tabs = document.querySelector("[data-tabs]");
-  if (tabs) {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-tabs] button[data-filter]"));
+  if (buttons.length) {
     var items = Array.prototype.slice.call(document.querySelectorAll(".list > li[data-type]"));
-    var buttons = Array.prototype.slice.call(tabs.querySelectorAll("button[data-filter]"));
-    var count = document.querySelector("[data-count]");
-    var main = document.getElementById("main");
 
-    tabs.hidden = false;
-    if (count) count.hidden = true;
+    each("[data-tabs]", function (tabs) {
+      tabs.hidden = false;
+    });
+    each("[data-count]", function (count) {
+      count.hidden = true;
+    });
 
-    tabs.addEventListener("click", function (event) {
-      var button = event.target.closest("button[data-filter]");
-      if (!button || button.classList.contains("on")) return;
-      var filter = button.getAttribute("data-filter");
-
+    /* Both languages at once, so that a tab stays chosen when a visitor
+       switches between them. */
+    var useFilter = function (filter) {
       buttons.forEach(function (other) {
-        var on = other === button;
+        var on = other.getAttribute("data-filter") === filter;
         other.classList.toggle("on", on);
         other.setAttribute("aria-pressed", String(on));
       });
@@ -463,10 +462,10 @@
          page still cached from an earlier version of the site: then every
          row of the tab is shown. */
       items.forEach(function (item) {
+        var isLead = leadEntry !== null && item.getAttribute("data-entry") === leadEntry;
         var show = item.hasAttribute("data-lead")
-          ? item === lead
-          : (filter === "all" || item.getAttribute("data-type") === filter) &&
-            (leadEntry === null || item.getAttribute("data-entry") !== leadEntry);
+          ? isLead
+          : (filter === "all" || item.getAttribute("data-type") === filter) && !isLead;
         item.hidden = !show;
         /* An entry shown again would replay its page-load entrance. */
         item.classList.remove("stag");
@@ -476,6 +475,12 @@
         var spare = Math.floor(root.scrollHeight - bottom);
         if (spare > 0) main.style.minHeight = Math.max(0, main.getBoundingClientRect().height - spare) + "px";
       }
+    };
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        if (!button.classList.contains("on")) useFilter(button.getAttribute("data-filter"));
+      });
     });
   }
 })();

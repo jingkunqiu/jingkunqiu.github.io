@@ -1,5 +1,5 @@
 # Words that appear around the content, in English (en) and Chinese (zh).
-# Each page says which one it uses with "lang: en" or "lang: zh" at its top.
+# Every page of the site holds both and shows one of them.
 
 en:
   html_lang: "en"
@@ -14,14 +14,11 @@ en:
   email_nojs: "Turn on JavaScript to see e-mail addresses."
   # The language button in the top bar (文A) and its menu: "lang_auto" while
   # the site follows the visitor's browser, "lang_here" after a choice, and
-  # "switch", the other language named in itself, for its icon in the menu
-  # (and for the link that stands in for the button without JavaScript and
-  # until site.js has run). All are shown on hover and read out by screen
-  # readers.
+  # "lang_name", the language named in itself, for its icon in the menu. All
+  # are shown on hover and read out by screen readers.
   lang_auto: "Language: system"
   lang_here: "Language: English"
-  switch: "中文"
-  switch_lang: "zh-Hans"
+  lang_name: "English"
   # The theme button in the top bar and its menu: each names a mode, the one
   # in use on the button and the two others in the menu.
   theme_system: "Theme: system"
@@ -93,8 +90,7 @@ zh:
   email_nojs: "开启 JavaScript 后才能看到邮箱地址。"
   lang_auto: "语言：跟随系统"
   lang_here: "语言：中文"
-  switch: "English"
-  switch_lang: "en"
+  lang_name: "中文"
   theme_system: "外观：跟随系统"
   theme_light: "外观：浅色"
   theme_dark: "外观：深色"

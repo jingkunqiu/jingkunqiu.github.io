@@ -2,8 +2,8 @@
 #
 # Keep the double quotes around every value: they make punctuation such as
 # ":" safe; inside a value, write \" for a double quote and \\ for a
-# backslash. A field ending in _zh is shown on the Chinese page instead of the
-# field before it; without one, the Chinese page shows the English text
+# backslash. A field ending in _zh is shown in Chinese instead of the
+# field before it; without one, the Chinese version shows the English text
 # (talk titles and session names usually stay in English).
 #
 #   date      shown in the date column

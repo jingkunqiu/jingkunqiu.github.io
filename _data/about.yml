@@ -4,8 +4,8 @@
 # ":" safe. The intro text and the experience title and text may contain
 # Markdown links, written [text](https://...); other values are shown exactly
 # as typed. Inside a value, write \" for a double quote and \\ for a backslash.
-# A field ending in _zh is shown on the Chinese page instead of the field
-# before it; without one, the Chinese page shows the English text.
+# A field ending in _zh is shown in Chinese instead of the field
+# before it; without one, the Chinese version shows the English text.
 # "icon" is the name of a pixel icon from _dev/icons.txt.
 
 intro:

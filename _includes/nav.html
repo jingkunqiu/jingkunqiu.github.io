@@ -1,64 +1,51 @@
-{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
-{%- if page.lang == "zh" -%}
-  {%- assign nav_name = site.title_zh -%}{%- assign nav_other = "en" -%}
-{%- else -%}
-  {%- assign nav_name = site.title -%}{%- assign nav_other = "zh" -%}
-{%- endif -%}
-{%- assign nav_twin = nil -%}
-{%- if page.ref -%}{%- assign nav_twin = site.pages | where: "ref", page.ref | where: "lang", nav_other | first -%}{%- endif -%}
-<nav class="nav" aria-label="{{ L.nav_label }}">
+{%- assign L = site.data.i18n[lang] | default: site.data.i18n.en -%}
+{%- assign en = site.data.i18n.en -%}{%- assign zh = site.data.i18n.zh -%}
+{%- if lang == "zh" %}{% assign nav_name = site.title_zh %}{% else %}{% assign nav_name = site.title %}{% endif -%}
+<nav class="nav" lang="{{ L.html_lang }}" data-only="{{ lang }}" aria-label="{{ L.nav_label }}">
   <div class="nav-in">
-    <a class="nav-brand" href="{% include page-url.html ref='about' lang=page.lang %}" aria-label="{{ nav_name | escape }}{{ L.label_sep }}{{ L.home }}">{% include mark.html %}</a>
+    <a class="nav-brand" href="{% include page-url.html ref='about' %}" aria-label="{{ nav_name | escape }}{{ L.label_sep }}{{ L.home }}">{% include mark.html %}</a>
     <div class="nav-links">
       {%- for item in site.data.nav %}
-      {%- capture nav_href %}{% if item.url %}{{ item.url | escape }}{% else %}{% include page-url.html ref=item.ref lang=page.lang %}{% endif %}{% endcapture %}
+      {%- capture nav_href %}{% if item.url %}{{ item.url | escape }}{% else %}{% include page-url.html ref=item.ref %}{% endif %}{% endcapture %}
       {%- assign nav_key = item.key | strip | downcase %}
       <a href="{{ nav_href }}"{% if nav_key != "" %} data-key="{{ nav_key | escape }}"{% endif %}{% if item.ref and item.ref == page.ref %} class="on" aria-current="page"{% endif %}>{% if nav_key != "" %}<span class="k" aria-hidden="true">[{{ nav_key | upcase | escape }}]</span>{% endif %}<span class="w">{% include tr.html item=item key="label" %}</span>{% if item.url %}{% include icon.html name="arrow-ne" class="ext" %}{% endif %}</a>
       {%- endfor %}
     </div>
     <div class="nav-cta">
-      {%- if nav_twin %}
-      {%- comment %} The language (assets/js/site.js). The button shows 文A while the site follows the visitor's browser, and after a
-      choice the icon of this page's language. Its menu offers the two others; the stylesheet hides the one in use. The icon of the other
-      language is a link to this page in it. Until the script has run, and without JavaScript, a plain link to that page stands in for
-      the button and looks the same. {% endcomment %}
-      {%- assign own = site.data.i18n[nav_other] %}
-      {%- assign own_icon = "lang-" | append: page.lang %}
-      <div class="pick" data-lang-pick="{{ page.lang }}">
-        <button type="button" class="btn ghost ico lang" data-label-auto="{{ L.lang_auto }}" data-label-here="{{ L.lang_here }}" title="{{ L.lang_auto }}" aria-expanded="false" aria-controls="lang-menu" hidden>{% include icon.html name="translate" class="auto" %}{% include icon.html name="lang-zh" class="zh" %}{% include icon.html name="lang-en" class="en" %}</button>
-        <a class="btn ghost ico lang lang-link" href="{{ nav_twin.url | relative_url }}" hreflang="{{ L.switch_lang }}" lang="{{ L.switch_lang }}" title="{{ L.switch }}">{% include icon.html name="translate" class="auto" %}{% include icon.html name=own_icon class=page.lang %}</a>
-        <div class="pick-menu" id="lang-menu" hidden>
+      {%- comment %} The language (assets/js/site.js). The button shows 文A while the site follows the visitor's browser, and the icon of
+      the language after a choice. Its menu offers the two others; the stylesheet hides the one in use. {% endcomment %}
+      {%- assign own_icon = "lang-" | append: lang %}
+      <div class="pick" data-lang-pick hidden>
+        <button type="button" class="btn ghost ico lang" data-label-auto="{{ L.lang_auto }}" data-label-here="{{ L.lang_here }}" title="{{ L.lang_auto }}" aria-expanded="false" aria-controls="lang-menu-{{ lang }}">{% include icon.html name="translate" class="auto" %}{% include icon.html name=own_icon class="here" %}</button>
+        <div class="pick-menu" id="lang-menu-{{ lang }}" hidden>
           <button type="button" class="btn ghost ico" data-lang-set="auto" title="{{ L.lang_auto }}">{% include icon.html name="translate" %}</button>
-          {%- if page.lang == "zh" %}
-          <button type="button" class="btn ghost ico" data-lang-set="zh" lang="{{ own.switch_lang }}" title="{{ own.switch }}">{% include icon.html name="lang-zh" %}</button>
-          <a class="btn ghost ico" data-lang-set="en" href="{{ nav_twin.url | relative_url }}" hreflang="{{ L.switch_lang }}" lang="{{ L.switch_lang }}" title="{{ L.switch }}">{% include icon.html name="lang-en" %}</a>
-          {%- else %}
-          <a class="btn ghost ico" data-lang-set="zh" href="{{ nav_twin.url | relative_url }}" hreflang="{{ L.switch_lang }}" lang="{{ L.switch_lang }}" title="{{ L.switch }}">{% include icon.html name="lang-zh" %}</a>
-          <button type="button" class="btn ghost ico" data-lang-set="en" lang="{{ own.switch_lang }}" title="{{ own.switch }}">{% include icon.html name="lang-en" %}</button>
-          {%- endif %}
+          <button type="button" class="btn ghost ico" data-lang-set="zh" lang="{{ zh.html_lang }}" title="{{ zh.lang_name }}">{% include icon.html name="lang-zh" %}</button>
+          <button type="button" class="btn ghost ico" data-lang-set="en" lang="{{ en.html_lang }}" title="{{ en.lang_name }}">{% include icon.html name="lang-en" %}</button>
         </div>
       </div>
+      {%- if lang == "en" %}
+      {%- comment %} Without JavaScript, a page has its content in both languages, the Chinese below the English. This link leads there. {% endcomment %}
+      <a class="btn ghost ico lang-link" href="#zh" lang="{{ zh.html_lang }}" title="{{ zh.lang_name }}">{% include icon.html name="translate" %}</a>
       {%- endif %}
       {%- comment %} Dark or light mode (assets/js/site.js). The button shows the mode in use: a monitor while the page follows the
       visitor's device, the sun or the moon after a choice. Its menu offers the two other modes; the stylesheet hides the one in use. {% endcomment %}
       <div class="pick" data-theme-pick hidden>
-        <button type="button" class="btn ghost ico theme" data-label-system="{{ L.theme_system }}" data-label-light="{{ L.theme_light }}" data-label-dark="{{ L.theme_dark }}" title="{{ L.theme_system }}" aria-expanded="false" aria-controls="theme-menu">{% include icon.html name="monitor" class="monitor" %}{% include icon.html name="sun" class="sun" %}{% include icon.html name="moon" class="moon" %}</button>
-        <div class="pick-menu" id="theme-menu" hidden>
+        <button type="button" class="btn ghost ico theme" data-label-system="{{ L.theme_system }}" data-label-light="{{ L.theme_light }}" data-label-dark="{{ L.theme_dark }}" title="{{ L.theme_system }}" aria-expanded="false" aria-controls="theme-menu-{{ lang }}">{% include icon.html name="monitor" class="monitor" %}{% include icon.html name="sun" class="sun" %}{% include icon.html name="moon" class="moon" %}</button>
+        <div class="pick-menu" id="theme-menu-{{ lang }}" hidden>
           <button type="button" class="btn ghost ico" data-theme-set="system" title="{{ L.theme_system }}">{% include icon.html name="monitor" %}</button>
           <button type="button" class="btn ghost ico" data-theme-set="light" title="{{ L.theme_light }}">{% include icon.html name="sun" %}</button>
           <button type="button" class="btn ghost ico" data-theme-set="dark" title="{{ L.theme_dark }}">{% include icon.html name="moon" %}</button>
         </div>
       </div>
-      {%- comment %} With JavaScript on, the theme button shows from the first paint; the layout hides it again if the script never
-      runs. {% endcomment %}
+      {%- comment %} With JavaScript on, both buttons show from the first paint; the layout hides them again if the script never runs. {% endcomment %}
       {%- comment %} Opens the mail program (assets/js/site.js); without JavaScript it leads to the e-mail section of the home page. {% endcomment %}
-      <a class="btn solid" href="{% include page-url.html ref='about' lang=page.lang %}#email" data-email-send {% include email-data.html address=site.email %}><span class="btn-label">{{ L.email_me }}</span></a>
+      <a class="btn solid" href="{% include page-url.html ref='about' %}#email" data-email-send {% include email-data.html address=site.email %}><span class="btn-label">{{ L.email_me }}</span></a>
     </div>
-    <button class="nav-burger" type="button" aria-label="{{ L.menu }}" aria-expanded="false" aria-controls="nav-panel"><i></i><i></i><i></i></button>
+    <button class="nav-burger" type="button" aria-label="{{ L.menu }}" aria-expanded="false" aria-controls="nav-panel-{{ lang }}"><i></i><i></i><i></i></button>
   </div>
-  <div class="nav-panel" id="nav-panel">
+  <div class="nav-panel" id="nav-panel-{{ lang }}">
     {%- for item in site.data.nav %}
-    {%- capture nav_href %}{% if item.url %}{{ item.url | escape }}{% else %}{% include page-url.html ref=item.ref lang=page.lang %}{% endif %}{% endcapture %}
+    {%- capture nav_href %}{% if item.url %}{{ item.url | escape }}{% else %}{% include page-url.html ref=item.ref %}{% endif %}{% endcapture %}
     {%- assign nav_key = item.key | strip | upcase %}
     <a href="{{ nav_href }}"{% if item.ref and item.ref == page.ref %} class="on" aria-current="page"{% endif %}>{% if nav_key != "" %}<span class="k" aria-hidden="true">[{{ nav_key | escape }}]</span>{% endif %}<span class="w">{% include tr.html item=item key="label" %}</span>{% if item.url %}{% include icon.html name="arrow-ne" class="ext" %}{% endif %}</a>
     {%- endfor %}

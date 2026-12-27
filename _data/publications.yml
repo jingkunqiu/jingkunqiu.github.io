@@ -2,12 +2,12 @@
 #
 # Keep the double quotes around every value: they make punctuation such as
 # ":" safe; inside a value, write \" for a double quote and \\ for a
-# backslash. A field ending in _zh is shown on the Chinese page instead of the
+# backslash. A field ending in _zh is shown in Chinese instead of the
 # field before it; titles and author names stay in English on both pages.
 #
 #   date      shown in the date column, written YYYY-MM-DD: "2026-06-23"
-#             appears as Jun 23, 2026 on the English page and as
-#             2026年6月23日 on the Chinese page. For a journal article, the
+#             appears as Jun 23, 2026 in English and as
+#             2026年6月23日 in Chinese. For a journal article, the
 #             day it first appeared online or, until then, the day it was
 #             accepted; for a preprint, the day of its latest arXiv version.
 #   type      journal or preprint (the filter tab it goes under)

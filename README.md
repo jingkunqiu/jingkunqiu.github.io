@@ -1,6 +1,6 @@
 # jingkunqiu.github.io
 
-Source of my personal homepage, <https://jingkunqiu.github.io>, in English and in Chinese (<https://jingkunqiu.github.io/zh/>).
+Source of my personal homepage, <https://jingkunqiu.github.io>, in English and in Chinese.
 
 GitHub Pages rebuilds the site about a minute after every commit to `main`.
 
@@ -37,9 +37,11 @@ Both languages come from the same files. A field whose name ends in `_zh` is the
   title_zh: "国家奖学金"
 ```
 
-The English pages show `title`, the Chinese pages show `title_zh`. When an entry has no `_zh` field, the Chinese page shows the English text, which is what you want for paper and talk titles.
+Every page has one address and holds both languages. In English it shows `title`, in Chinese `title_zh`. When an entry has no `_zh` field, the Chinese version shows the English text, which is what you want for paper and talk titles.
 
-The 文A button in the top bar follows the visitor's browser: someone who comes to an English page from outside the site, with a browser set to Chinese before English, sees its Chinese version instead (or the English page after all, if the Chinese one does not arrive within three seconds). Its menu offers Chinese (中文) and English (Eng); a choice is kept in the visitor's browser, and choosing Chinese has the same effect as a Chinese browser. Chinese pages never turn into English ones by themselves, so links to them always open in Chinese. The script in `_layouts/default.html` does this; without JavaScript, 文A is a plain link to the page in the other language.
+Visitors see Chinese if their browser prefers Chinese to English, and English otherwise. The 文A button in the top bar stands for this; its menu offers Chinese (中文) and English (Eng), and a choice is kept in the visitor's browser and applies to every page. An address therefore never decides the language. The first script in `_layouts/default.html` picks the language, and the button switches it in place, without loading another page. Without JavaScript, a page shows its content in both languages, the Chinese below the English.
+
+Search engines and link previews see one page: its title in English, and its description in English followed by the Chinese.
 
 Three rules keep the build working:
 
@@ -53,7 +55,7 @@ Mark one entry per list with `featured: true` to show it large at the top. When 
 
 ### Photos
 
-The Home, Awards and Talks pages each show one photo, set in the `photo:` block at the top of the page file: `index.html`, `awards.html` and `presentations.html` for English, and the files of the same name in `zh/` for Chinese. To replace one, upload the new image and update `src`, `width` and `height` (in pixels) and `alt` (a short description for readers who cannot see the image) in both files. To show a caption under the photo, add a line `  caption: "..."` inside the `photo:` block, indented by two spaces like `alt:`.
+The Home, Awards and Talks pages each show one photo, set in the `photo:` block at the top of the page file: `index.html`, `awards.html` and `presentations.html`. To replace one, upload the new image and update `src`, `width` and `height` (in pixels), `alt` (a short description for readers who cannot see the image) and `alt_zh` (the same in Chinese). To show a caption under the photo, add the lines `  caption: "..."` and `  caption_zh: "..."` inside the `photo:` block, indented by two spaces like `alt:`.
 
 ### Icons
 
@@ -65,17 +67,17 @@ The icons are drawn as ASCII art in `_dev/icons.txt`. To change one or add a new
 
 ## How it is put together
 
-The site is plain Jekyll, built by GitHub Pages with its default plugins and no theme. Any Markdown file you add to the repository becomes an English page of the site (one inside `zh/` becomes a Chinese page). To add a page in both languages with its own place in the top bar, copy `publications.html` and `zh/publications.html`, give both the same new `ref:` (and the Chinese one a `permalink:` under `/zh/`), and add that `ref` to `_data/nav.yml`, with a shortcut letter that no other link uses.
+The site is plain Jekyll, built by GitHub Pages with its default plugins and no theme. Any Markdown file you add to the repository becomes a page of the site, with the same text in both languages. To add a page in both languages with its own place in the top bar, copy `publications.html`, give it a new `ref:` and its own titles and descriptions, and add that `ref` to `_data/nav.yml`, with a shortcut letter that no other link uses. The last line of the file names the file in `_includes/pages/` that holds the page body.
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `publications.html`, `awards.html`, `presentations.html`, `404.html` | The English pages: settings at the top, then one line that brings in the page body. |
-| `zh/` | The Chinese pages, the same way. |
+| `index.html`, `publications.html`, `awards.html`, `presentations.html`, `404.html` | The pages: settings at the top, then one line that brings in the page body. |
+| `zh/` | The former addresses of the Chinese pages. They forward to the pages above, so that old links still work. |
 | `_includes/pages/` | The page bodies, shared by both languages. |
-| `_layouts/default.html` | The frame shared by every page. |
-| `_includes/` | Top bar, footer, site mark, icon helper and the language helper `tr.html`. |
+| `_layouts/default.html` | The frame shared by every page, and the script that picks the language. |
+| `_includes/` | Top bar, footer, site mark, icon helper and the language helpers: `both.html` prints a page body in both languages, `tr.html` one field in the language at hand. |
 | `assets/css/site.css` | All of the styles. |
-| `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the language and theme menus in the top bar, the filter tabs on the Publications and Talks pages, showing the e-mail addresses, and the links to the PDFs of posters and long versions of papers. The site works without it, except that the e-mail addresses, those links and the theme button stay hidden, and 文A is a plain link. The theme button shows a monitor while the site is dark or light as the visitor's device is set; its menu offers the sun and the moon, and a choice is kept in their browser. Printing is always light. |
+| `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the language and theme menus in the top bar, the filter tabs on the Publications and Talks pages, showing the e-mail addresses, and the links to the PDFs of posters and long versions of papers. The site works without it, except that the e-mail addresses, those links and the language and theme buttons stay hidden. The theme button shows a monitor while the site is dark or light as the visitor's device is set; its menu offers the sun and the moon, and a choice is kept in their browser. Printing is always light. |
 | `assets/fonts/` | The two typefaces, with their licences. |
 | `assets/files/` | Files the pages offer: the PDFs of posters (the `poster` field in `_data/presentations.yml`) and of long versions of papers (the `long_version` field in `_data/publications.yml`). |
 

@@ -1,179 +1,94 @@
 <!DOCTYPE html>
-{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en %}
-{%- if page.lang == "zh" %}
-  {%- assign site_name = site.title_zh %}
-  {%- assign site_tagline = site.tagline_zh %}
-  {%- assign site_description = site.description_zh %}
-{%- else %}
-  {%- assign site_name = site.title %}
-  {%- assign site_tagline = site.tagline %}
-  {%- assign site_description = site.description %}
-{%- endif %}
+{%- comment %}
+  Every page is in English and in Chinese at one address. It holds each of
+  its parts (the top bar, the name, the content, the footer) once in either
+  language, marked data-only="en" or "zh"; the first script below picks the
+  language, and the stylesheet shows the parts in it. What a page can say
+  only once, here in its head, is in English, but the description is in both.
+{% endcomment %}
+{%- assign L = site.data.i18n.en %}
 {%- if page.ref == "about" %}
-  {%- assign full_title = site_name %}
+  {%- assign title_en = site.title %}
+  {%- assign title_zh = site.title_zh %}
 {%- else %}
-  {%- capture full_title %}{{ page.title }} / {{ site_name }}{% endcapture %}
+  {%- capture title_en %}{{ page.title }} / {{ site.title }}{% endcapture %}
+  {%- capture title_zh %}{{ page.title_zh | default: page.title }} / {{ site.title_zh }}{% endcapture %}
 {%- endif %}
-{%- assign twins = "" | split: "" %}
-{%- if page.ref %}{% assign twins = site.pages | where: "ref", page.ref %}{% endif %}
-{%- comment %} data-twin: the Chinese version of an English page, for the script below. Not on the 404 page, which any missing address shows. {% endcomment %}
-{%- assign twin_path = "" %}
-{%- if page.lang == "en" and page.ref != "notfound" %}{% for twin in twins %}{% if twin.lang == "zh" %}{% assign twin_path = twin.url | relative_url %}{% endif %}{% endfor %}{% endif %}
-<html lang="{{ L.html_lang }}"{% if twin_path != "" %} data-twin="{{ twin_path | escape }}"{% endif %}>
+{%- if page.description %}
+  {%- capture description %}{{ page.description | strip }} {{ page.description_zh | strip }}{% endcapture %}
+{%- else %}
+  {%- capture description %}{{ site.description | strip }} {{ site.description_zh | strip }}{% endcapture %}
+{%- endif %}
+<html lang="{{ L.html_lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- if page.ref == "notfound" and page.lang != "zh" %}
+  <title data-en="{{ title_en | escape }}" data-zh="{{ title_zh | escape }}">{{ title_en | escape }}</title>
   <script>
-    /* GitHub Pages serves this page for every missing address: send the
-       Chinese part of the site to the Chinese version, before anything shows. */
-    (function (zh) {
-      var path = location.pathname;
-      if (path.indexOf(zh) === 0 && path !== zh + "404.html") {
-        document.documentElement.setAttribute("hidden", "");
-        location.replace(zh + "404.html");
-      }
-    })({{ "/zh/" | relative_url | jsonify }});
-  </script>
-  {%- endif %}
-  <script>
-    /* Ahead of the stylesheet and the fonts, so that the Chinese version is
-       asked for at once, and a visitor who is sent on to it does not wait for
-       the fonts on a slow connection. */
     (function (d) {
       d.classList.add("js");
 
-      /* The first page that a visit shows plays the opening animation. */
-      var startVisit = function () {
-        try {
-          if (!sessionStorage.getItem("seen")) {
-            sessionStorage.setItem("seen", "1");
-            d.classList.add("intro");
-          }
-        } catch (e) {}
-      };
-
-      /* Language. The first of the browser's languages that the site has,
-         and the visitor's own choice in the language menu, if any
-         (assets/js/site.js), which counts before the browser. If that is
-         Chinese and someone arrives at an English page from outside the
-         site, the Chinese version opens instead, before anything is drawn.
-         Never the other way round, so links to Chinese pages always open in
-         Chinese, and not on Back or a reload, which return to the page the
-         visitor had, nor in a copy of the page saved as a file. */
-      var browserLang = "en", chosenLang = null;
-      var asks = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
-      for (var n = 0; n < asks.length; n++) {
-        var asked = String(asks[n]).slice(0, 2).toLowerCase();
-        if (asked === "zh" || asked === "en") {
-          browserLang = asked;
-          break;
+      /* Language: the one that the visitor chose in the language menu, if
+         any (assets/js/site.js), or else the first of their browser's
+         languages that the site has, or else English. The stylesheet shows
+         the parts of the page in it. The title goes with it, and, once the
+         page is here (see its end), the photo's description and the ids of
+         the sections, so that a link such as "/#email" works in both. */
+      window.showLang = function (chosen) {
+        var lang = chosen === "en" || chosen === "zh" ? chosen : "";
+        if (lang) d.setAttribute("data-lang-chosen", lang);
+        else d.removeAttribute("data-lang-chosen");
+        var asks = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+        for (var i = 0; !lang && i < asks.length; i++) {
+          var asked = String(asks[i]).slice(0, 2).toLowerCase();
+          if (asked === "en" || asked === "zh") lang = asked;
         }
-      }
+        lang = lang || "en";
+        d.setAttribute("data-lang", lang);
+        d.lang = lang === "zh" ? {{ site.data.i18n.zh.html_lang | jsonify }} : {{ L.html_lang | jsonify }};
+        document.title = document.querySelector("title").getAttribute("data-" + lang);
+        var photo = document.querySelector("img[data-alt-" + lang + "]");
+        if (photo) photo.alt = photo.getAttribute("data-alt-" + lang);
+        var sections = document.querySelectorAll("[data-anchor]");
+        for (var n = 0; n < sections.length; n++) {
+          if (sections[n].closest("[data-only]").getAttribute("data-only") === lang) sections[n].id = sections[n].getAttribute("data-anchor");
+          else sections[n].removeAttribute("id");
+        }
+      };
+      var chosenLang = null;
       try {
         chosenLang = localStorage.getItem("lang");
       } catch (e) {}
-      if (chosenLang !== "en" && chosenLang !== "zh") chosenLang = null;
-      d.setAttribute("data-browser-lang", browserLang);
-      if (chosenLang) d.setAttribute("data-lang-chosen", "");
-      var twin = d.getAttribute("data-twin");
-      var leaving = false;
-      if (twin && location.protocol.indexOf("http") === 0 && (chosenLang || browserLang) === "zh") {
-        var entry = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-        var arrived = !entry || (entry.type !== "back_forward" && entry.type !== "reload");
-        leaving = arrived && document.referrer.indexOf(location.origin + "/") !== 0;
-      }
-      if (!leaving) {
-        startVisit();
-        return;
-      }
+      showLang(chosenLang);
 
-      /* Fetch the Chinese page first, then go to it. This page, hidden
-         meanwhile, shows after all if that fails or keeps it waiting for more
-         than three seconds. So leave only once it is here in full: a browser
-         stops loading a page once it starts to leave it, and would have
-         nothing to show. The stylesheet is here by then, too, which the
-         Chinese page needs as well. */
-      var chinese = twin + location.search;
-      var request = new XMLHttpRequest();
-      var fetched = false, parsed = false, timer;
-      var giveUp = function () {
-        request.onloadend = null;
-        request.abort();
-        fetched = false;
-      };
-      var stay = function () {
-        giveUp();
-        clearTimeout(timer);
-        removeEventListener("beforeunload", giveUp);
-        d.style.visibility = "";
-        startVisit();
-      };
-      var go = function () {
-        if (!fetched || !parsed) return;
-        clearTimeout(timer);
-        removeEventListener("beforeunload", giveUp);
-        location.replace(chinese + location.hash);
-        /* Most browsers have the Chinese page by now, but Safari asks for it
-           again. If that takes more than three seconds, show this page, and
-           ask for its script again if that was still on its way. */
-        timer = setTimeout(function () {
-          window.stop();
-          stay();
-          if (d.hasAttribute("data-site-js")) return;
-          var script = document.createElement("script");
-          script.src = document.querySelector('script[src*="site.js"]').src;
-          document.body.appendChild(script);
-        }, 3000);
-      };
-      request.onloadend = function () {
-        fetched = request.status === 200;
-        if (fetched) go();
-        else stay();
-      };
-      /* Sent by the script after the stylesheet: from here on this page could
-         show, so the three seconds begin. */
-      document.addEventListener("styled", function () {
-        timer = setTimeout(stay, 3000);
-      });
-      /* The first change: this page is here in full. */
-      document.addEventListener("readystatechange", function () {
-        parsed = true;
-        go();
-      }, { once: true });
-      /* A visitor who goes elsewhere meanwhile is not called back, and one
-         who comes back to this page sees it. */
-      addEventListener("beforeunload", giveUp);
-      addEventListener("pageshow", function (event) {
-        if (event.persisted) stay();
-      });
-      d.style.visibility = "hidden";
-      request.open("GET", chinese);
-      request.send();
+      /* The first page that a visit shows plays the opening animation. */
+      try {
+        if (!sessionStorage.getItem("seen")) {
+          sessionStorage.setItem("seen", "1");
+          d.classList.add("intro");
+        }
+      } catch (e) {}
+      try {
+        if (localStorage.getItem("keys") === "off") d.classList.add("keys-off");
+      } catch (e) {}
     })(document.documentElement);
   </script>
-  <title>{{ full_title | escape }}</title>
-  <meta name="description" content="{{ page.description | default: site_description | strip | escape }}">
-  <meta name="author" content="{{ site_name | escape }}">
+  <meta name="description" content="{{ description | strip | escape }}">
+  <meta name="author" content="{{ site.title | escape }}">
   {%- if page.ref == "notfound" %}
   <meta name="robots" content="noindex">
   {%- else %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  {%- for twin in twins %}
-  <link rel="alternate" hreflang="{{ site.data.i18n[twin.lang].html_lang }}" href="{{ twin.url | absolute_url }}">
-  {%- if twin.lang == "en" %}
-  <link rel="alternate" hreflang="x-default" href="{{ twin.url | absolute_url }}">
-  {%- endif %}
-  {%- endfor %}
   {%- endif %}
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="{{ site_name | escape }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
   <meta property="og:locale" content="{{ L.og_locale }}">
-  <meta property="og:title" content="{{ full_title | escape }}">
-  <meta property="og:description" content="{{ page.description | default: site_description | strip | escape }}">
+  <meta property="og:locale:alternate" content="{{ site.data.i18n.zh.og_locale }}">
+  <meta property="og:title" content="{{ title_en | escape }}">
+  <meta property="og:description" content="{{ description | strip | escape }}">
   {%- unless page.ref == "notfound" %}
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   {%- endunless %}
@@ -187,13 +102,8 @@
   <link rel="preload" href="{{ '/assets/fonts/jetbrains-mono-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script>
-    /* Runs once the stylesheet above is here, which the first script waits
-       for and the colours below come from. */
+    /* After the stylesheet, which the colour below comes from. */
     (function (d) {
-      document.dispatchEvent(new Event("styled"));
-      try {
-        if (localStorage.getItem("keys") === "off") d.classList.add("keys-off");
-      } catch (e) {}
       /* Dark or light mode as the visitor chose it with the theme button
          (assets/js/site.js), set before anything is drawn; the browser's
          own bar takes the page's colour too (data-own keeps its own). */
@@ -209,11 +119,10 @@
           }
         }
       } catch (e) {}
-      /* If site.js never ran, fall back to the layout without JavaScript. */
+      /* If site.js never ran, fall back to the layout without JavaScript,
+         still in the language picked above. */
       addEventListener("load", function () {
-        if (d.hasAttribute("data-site-js")) return;
-        d.classList.remove("js");
-        d.removeAttribute("data-lang-chosen");
+        if (!d.hasAttribute("data-site-js")) d.classList.remove("js");
       });
     })(document.documentElement);
   </script>
@@ -232,32 +141,50 @@
   {%- endif %}
 </head>
 <body>
-  <a class="skip" href="#main">{{ L.skip }}</a>
+  {%- for language in site.data.i18n %}
+  <a class="skip" href="#main" lang="{{ language[1].html_lang }}" data-only="{{ language[0] }}">{{ language[1].skip }}</a>
+  {%- endfor %}
+  {%- for language in site.data.i18n %}
+  {%- assign lang = language[0] %}
   {% include nav.html %}
+  {%- endfor %}
   <div class="wrap">
     <div class="below">
-      <header class="rail">
+      {%- for language in site.data.i18n %}
+      {%- assign lang = language[0] %}
+      {%- if lang == "zh" %}{% assign site_name = site.title_zh %}{% assign site_tagline = site.tagline_zh %}{% else %}{% assign site_name = site.title %}{% assign site_tagline = site.tagline %}{% endif %}
+      <header class="rail" lang="{{ language[1].html_lang }}" data-only="{{ lang }}">
         {%- if page.ref == "about" %}
         <h1 class="wm" style="--n:{{ site_name.size }}"><span class="wm-name">{{ site_name | escape }}</span><span class="wm-caret" aria-hidden="true"></span></h1>
         {%- else %}
-        <p class="wm" style="--n:{{ site_name.size }}"><a href="{% include page-url.html ref='about' lang=page.lang %}"><span class="wm-name">{{ site_name | escape }}</span><span class="wm-caret" aria-hidden="true"></span></a></p>
+        <p class="wm" style="--n:{{ site_name.size }}"><a href="{% include page-url.html ref='about' %}"><span class="wm-name">{{ site_name | escape }}</span><span class="wm-caret" aria-hidden="true"></span></a></p>
         {%- endif %}
         <p class="rail-sub stag" style="--i:0">{{ site_tagline | escape }}</p>
       </header>
+      {%- endfor %}
       <main class="col" id="main">
         {{ content }}
         {%- if page.photo %}
         <figure class="shot stag" style="--i:12">
-          <img src="{{ page.photo.src | relative_url }}" width="{{ page.photo.width }}" height="{{ page.photo.height }}" alt="{{ page.photo.alt | escape }}" loading="lazy" decoding="async">
+          <img src="{{ page.photo.src | relative_url }}" width="{{ page.photo.width }}" height="{{ page.photo.height }}" alt="{{ page.photo.alt | escape }}" data-alt-en="{{ page.photo.alt | escape }}" data-alt-zh="{{ page.photo.alt_zh | default: page.photo.alt | escape }}" loading="lazy" decoding="async">
           {%- if page.photo.caption %}
-          <figcaption>{{ page.photo.caption | escape }}</figcaption>
+          <figcaption>
+            {%- for language in site.data.i18n %}
+            {%- assign lang = language[0] -%}
+            <span lang="{{ language[1].html_lang }}" data-only="{{ lang }}">{% include tr.html item=page.photo key="caption" %}</span>
+            {%- endfor -%}
+          </figcaption>
           {%- endif %}
         </figure>
         {%- endif %}
       </main>
     </div>
   </div>
+  {%- for language in site.data.i18n %}
+  {%- assign lang = language[0] %}
   {% include footer.html %}
+  {%- endfor %}
+  <script>showLang(document.documentElement.getAttribute("data-lang-chosen"));</script>
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

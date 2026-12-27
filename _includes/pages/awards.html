@@ -1,12 +1,12 @@
 {%- comment %} The Awards page, in either language. Content comes from _data/awards.yml. {% endcomment -%}
-{%- assign L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign L = site.data.i18n[lang] | default: site.data.i18n.en -%}
 {%- assign awards = site.data.awards -%}
 {%- include lead-index.html items=awards -%}
 {%- assign lead = nil -%}{%- if lead_index >= 0 -%}{%- assign lead = awards[lead_index] -%}{%- endif -%}
 {%- assign i = 1 -%}
 
 <div class="list-top stag" style="--i:{{ i }}">
-  <h1 class="tabs"><span class="on">{{ page.title }}</span></h1>
+  <h1 class="tabs"><span class="on">{% include tr.html item=page key="title" %}</span></h1>
   <p class="list-aside">{{ awards | size }} {{ L.count.awards }}</p>
 </div>
 

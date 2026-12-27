@@ -6,7 +6,7 @@
   Prints nothing when the entries are all of one type. The tabs stay hidden
   until assets/js/site.js shows them, so pages without JavaScript are unaffected.
 {%- endcomment -%}
-{%- assign ft_L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign ft_L = site.data.i18n[lang] | default: site.data.i18n.en -%}
 {%- assign ft_all = include.types | split: "," -%}
 {%- assign ft_order = include.order | split: "," -%}
 {%- assign ft_list = "" -%}

@@ -6,7 +6,7 @@
 {%- endcomment -%}
 <span lang="en">{{ include.pub.venue | escape }}</span>
 {%- if include.pub.details -%}
-  {%- if page.lang == "zh" and include.pub.details_zh %}，{% else %}, {% endif -%}
+  {%- if lang == "zh" and include.pub.details_zh %}，{% else %}, {% endif -%}
   {%- include tr.html item=include.pub key="details" en=true -%}
 {%- endif -%}
 {%- if include.pub.arxiv -%}
@@ -14,6 +14,6 @@
 {%- endif -%}
 {%- assign pv_long = include.pub.long_version | strip -%}
 {%- if pv_long != "" -%}
-  {%- assign pv_L = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+  {%- assign pv_L = site.data.i18n[lang] | default: site.data.i18n.en -%}
   <span data-file-gate hidden><span class="sep" aria-hidden="true">/</span><a href="#" data-file-get {% include file-data.html path=pv_long %}>{{ pv_L.long_version_pdf }}</a></span>
 {%- endif -%}

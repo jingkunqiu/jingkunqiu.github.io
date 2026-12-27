@@ -1,0 +1,12 @@
+{%- comment -%}
+  Prints the content of a page, _includes/pages/<page>.html, once in each
+  language of _data/i18n.yml; "lang" says which one to the includes. The
+  stylesheet shows the one in use (data-only; see the layout).
+  Usage: {% include both.html page="awards" %}
+{%- endcomment -%}
+{%- for language in site.data.i18n %}
+{%- assign lang = language[0] %}
+<div id="{{ lang }}" lang="{{ language[1].html_lang }}" data-only="{{ lang }}">
+{% include pages/{{ include.page }}.html %}
+</div>
+{%- endfor %}

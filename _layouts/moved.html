@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+{%- comment %}
+  The Chinese pages used to have addresses of their own, under zh/. Those
+  addresses now forward to the page, which holds both languages ("to" is its
+  "ref"), and keep what follows in the address, such as "#email".
+{% endcomment %}
+{%- capture to %}{% include page-url.html ref=page.to %}{% endcapture %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title | escape }}</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="{{ to | absolute_url }}">
+  <script>
+    location.replace({{ to | jsonify }} + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ to }}"></noscript>
+</head>
+<body>
+  <noscript><p><a href="{{ to }}">{{ site.title | escape }} <span lang="{{ site.data.i18n.zh.html_lang }}">{{ site.title_zh | escape }}</span></a></p></noscript>
+</body>
+</html>
