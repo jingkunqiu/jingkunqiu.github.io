@@ -705,8 +705,20 @@ h2 {
   white-space: nowrap;
 }
 
+/* On a narrow screen the text of the hint wraps, but not between its letters,
+   and its button stays to the right of it. */
 .list-aside.keys-hint {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
   text-transform: none;
+  text-wrap: balance;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+.keys {
+  white-space: nowrap;
 }
 
 /* The letter keys need the script, and can be turned off. */
@@ -721,15 +733,30 @@ html:not(.js) .nav-panel .k,
 }
 
 /* The button for that, beside the hint: framed like the icon buttons in the
-   top bar. The margins keep it from making its line taller. */
+   top bar. The margins keep it from making its line taller; the area around
+   it that takes a click or a tap is 44px high. */
 .keys-switch {
   position: relative;
-  margin: -3px 0 -3px 4px;
+  flex: none;
+  margin: -3px 0;
   padding: 2px 8px;
   border: 1px solid var(--line);
   color: var(--ink-2);
   letter-spacing: inherit;
+  white-space: nowrap;
   transition: color 0.15s, border-color 0.2s ease-in-out;
+}
+
+/* Alone on its line, it has a longer label, which may wrap. */
+.keys-off .keys-switch {
+  flex: initial;
+  white-space: normal;
+}
+
+.keys-switch::after {
+  content: "";
+  position: absolute;
+  inset: -10px -6px;
 }
 
 .keys-switch:hover {
@@ -1443,10 +1470,6 @@ a.plain:hover {
   html:not(.js) .nav-panel {
     display: block;
     padding: 10px var(--gutter) 0;
-  }
-
-  .keys-hint {
-    display: none;
   }
 
   .below,
