@@ -15,7 +15,8 @@
       <h2 class="fh">{{ L.elsewhere }}</h2>
       <ul role="list">
         {%- for item in site.data.links %}
-        <li><a href="{{ item.url | escape }}"{% unless item.own == false %} rel="me" aria-label="{% include tr.html item=item key="label" en=false %}{{ L.label_sep }}{{ foot_name | escape }}"{% endunless %}>{% include tr.html item=item key="label" %}</a></li>
+        {%- assign item_own = item.own | append: "" %}
+        <li><a href="{{ item.url | escape }}"{% unless item_own == "false" %} rel="me" aria-label="{% include tr.html item=item key="label" en=false %}{{ L.label_sep }}{{ foot_name | escape }}"{% endunless %}>{% include tr.html item=item key="label" %}</a></li>
         {%- endfor %}
       </ul>
     </div>

@@ -27,14 +27,15 @@
 
   /* Holding Enter down, or a double click, counts as one press: it neither
      closes the menu that it has just opened, nor turns the letter keys back
-     on, nor asks for the mail program again and again. */
+     on, nor downloads a file twice, nor asks for the mail program again and
+     again. */
   document.addEventListener("keydown", function (event) {
     if (event.repeat && event.key === "Enter" && event.target.closest("a, button")) event.preventDefault();
   });
   document.addEventListener("click", function (event) {
     if (event.detail < 2) return;
     if (event.target.closest("[aria-expanded], [data-keys-toggle]")) event.stopPropagation();
-    else if (event.target.closest("[data-email-send]")) event.preventDefault();
+    else if (event.target.closest('[data-file-get], a[href^="mailto:"]')) event.preventDefault();
   }, true);
 
   /* While a page opens, its parts appear one after another. One that the
@@ -75,9 +76,9 @@
     nav.addEventListener("focusout", function (event) {
       if (event.relatedTarget && !nav.contains(event.relatedTarget)) setOpen(false);
     });
-    /* Widening the window past the menu breakpoint (1081px, as in site.css)
+    /* Widening the window past the menu breakpoint (1080px, as in site.css)
        closes the menu and keeps focus on the same link in the top bar. */
-    window.matchMedia("(min-width: 67.5625em)").addEventListener("change", function () {
+    window.matchMedia("(max-width: 67.5em)").addEventListener("change", function () {
       var index = Array.prototype.indexOf.call(panel.querySelectorAll("a"), document.activeElement);
       setOpen(false);
       var twin = nav.querySelectorAll(".nav-links a")[index];
@@ -110,8 +111,8 @@
      aria-label). In the footer it is a row like "Show e-mail" was, with its
      text in a span and the same arrow.
      The link appears where the visitor has just clicked, so for a moment it
-     ignores clicks: the second click of a double click, or a quick second
-     click, is not a request to write an e-mail. */
+     ignores clicks: a quick second click is not a request to write an
+     e-mail. */
   var addressLink = function (el) {
     var address = mailAddress(el);
     var at = address.indexOf("@");
@@ -128,7 +129,7 @@
     if (arrow) link.appendChild(arrow.cloneNode(true));
     var shownAt = Date.now();
     link.addEventListener("click", function (event) {
-      if (event.detail > 1 || Date.now() - shownAt < 800) event.preventDefault();
+      if (Date.now() - shownAt < 800) event.preventDefault();
     });
     return link;
   };
@@ -174,14 +175,21 @@
       }, 0);
     });
   });
-  /* "Email me" gets the address when a visitor reaches for it, as the links to
-     files below do, so that "Copy link" gives the address, too. */
-  each("a[data-email-send]", function (link) {
-    ["pointerdown", "focus", "click"].forEach(function (reach) {
-      link.addEventListener(reach, function () {
-        link.href = "mailto:" + mailAddress(link);
+
+  /* Some links get their address only when a visitor reaches for them:
+     pointer down, keyboard focus or click, so the middle button and "Copy
+     link" work too, also from the keyboard. */
+  var whenReached = function (selector, work) {
+    each(selector, function (link) {
+      ["pointerdown", "focus", "click"].forEach(function (reach) {
+        link.addEventListener(reach, function () {
+          work(link);
+        });
       });
     });
+  };
+  whenReached("a[data-email-send]", function (link) {
+    link.href = "mailto:" + mailAddress(link);
   });
 
   /* Files such as a poster's PDF or a paper's long version, the same way:
@@ -189,24 +197,15 @@
      data-f2, the two halves of the file's address spelt backwards (see
      _includes/file-data.html). It shows, with the "/" before it, only when
      this script runs, and gets the address only when a visitor reaches for
-     it: pointer down, keyboard focus or click, so the middle button and
-     "Copy link" work too, also from the keyboard. A click then downloads
-     the file, once for a double click. */
+     it. A click then downloads the file. */
   each("a[data-file-get]", function (link) {
-    var arm = function () {
-      link.href = backwards(link.getAttribute("data-f1")) + backwards(link.getAttribute("data-f2"));
-      /* Empty: the browser names the file after its address, decoded, so a
-         name with spaces or Chinese characters stays readable. */
-      link.setAttribute("download", "");
-    };
-    link.addEventListener("pointerdown", arm);
-    link.addEventListener("focus", arm);
-    link.addEventListener("click", function (event) {
-      arm();
-      if (event.detail > 1) event.preventDefault();
-    });
-    var gate = link.closest("[data-file-gate]");
-    (gate || link).hidden = false;
+    (link.closest("[data-file-gate]") || link).hidden = false;
+  });
+  whenReached("a[data-file-get]", function (link) {
+    link.href = backwards(link.getAttribute("data-f1")) + backwards(link.getAttribute("data-f2"));
+    /* Empty: the browser names the file after its address, decoded, so a
+       name with spaces or Chinese characters stays readable. */
+    link.setAttribute("download", "");
   });
 
   /* The language and theme buttons in the top bar each open a menu under

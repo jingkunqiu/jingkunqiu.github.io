@@ -1,7 +1,7 @@
 {%- comment %}
   The Talks page, in either language. Content comes from _data/presentations.yml.
-  aria-label: links with the same words, or with words such as "Poster PDF",
-  also name what they belong to, for people who hear the links one by one.
+  aria-label: the links also say which conference and date they belong to, for
+  people who hear them one by one.
 {% endcomment -%}
 {%- assign L = site.data.i18n[lang] | default: site.data.i18n.en -%}
 {%- assign talks = site.data.presentations -%}
@@ -48,7 +48,7 @@
       <h2 class="feat-title">{% include tr.html item=lead key="title" en=true %}</h2>
       <div class="feat-by">
         {%- assign talk_url = lead.url %}{% if lang == "zh" and lead.url_zh %}{% assign talk_url = lead.url_zh %}{% endif %}{% assign talk_poster = lead.poster | strip %}
-        <p>{% if talk_url %}<a href="{{ talk_url | escape }}" aria-label="{% include tr.html item=lead key="event" en=false %}{{ L.label_sep }}{% include tr.html item=lead key="date" en=false %}">{% include tr.html item=lead key="event" en=true %}</a>{% else %}{% include tr.html item=lead key="event" en=true %}{% endif %}{% if talk_poster != "" %}<span data-file-gate hidden><span class="sep" aria-hidden="true">/</span><a href="#" data-file-get aria-label="{{ L.poster_pdf }}{{ L.label_sep }}{% include tr.html item=lead key="title" en=false %}" {% include file-data.html path=talk_poster %}>{{ L.poster_pdf }}</a></span>{% endif %}</p>
+        <p>{% if talk_url %}<a href="{{ talk_url | escape }}" aria-label="{% include tr.html item=lead key="event" en=false %}{{ L.label_sep }}{% include tr.html item=lead key="date" en=false %}">{% include tr.html item=lead key="event" en=true %}</a>{% else %}{% include tr.html item=lead key="event" en=true %}{% endif %}{% if talk_poster != "" %}<span data-file-gate hidden><span class="sep" aria-hidden="true">/</span><a href="#" data-file-get aria-label="{{ L.poster_pdf }}{{ L.label_sep }}{% include tr.html item=lead key="event" en=false %}{{ L.label_sep }}{% include tr.html item=lead key="date" en=false %}" {% include file-data.html path=talk_poster %}>{{ L.poster_pdf }}</a></span>{% endif %}</p>
         <p class="dim">{% include tr.html item=lead key="session" en=true %}</p>
       </div>
     </div>
@@ -67,7 +67,7 @@
     <div class="row-body">
       <h2 class="row-title">{% include tr.html item=item key="title" en=true %}</h2>
       {%- assign talk_url = item.url %}{% if lang == "zh" and item.url_zh %}{% assign talk_url = item.url_zh %}{% endif %}{% assign talk_poster = item.poster | strip %}
-      <p class="row-sub">{% if talk_url %}<a href="{{ talk_url | escape }}" aria-label="{% include tr.html item=item key="event" en=false %}{{ L.label_sep }}{% include tr.html item=item key="date" en=false %}">{% include tr.html item=item key="event" en=true %}</a>{% else %}{% include tr.html item=item key="event" en=true %}{% endif %}{% if talk_poster != "" %}<span data-file-gate hidden><span class="sep" aria-hidden="true">/</span><a href="#" data-file-get aria-label="{{ L.poster_pdf }}{{ L.label_sep }}{% include tr.html item=item key="title" en=false %}" {% include file-data.html path=talk_poster %}>{{ L.poster_pdf }}</a></span>{% endif %}</p>
+      <p class="row-sub">{% if talk_url %}<a href="{{ talk_url | escape }}" aria-label="{% include tr.html item=item key="event" en=false %}{{ L.label_sep }}{% include tr.html item=item key="date" en=false %}">{% include tr.html item=item key="event" en=true %}</a>{% else %}{% include tr.html item=item key="event" en=true %}{% endif %}{% if talk_poster != "" %}<span data-file-gate hidden><span class="sep" aria-hidden="true">/</span><a href="#" data-file-get aria-label="{{ L.poster_pdf }}{{ L.label_sep }}{% include tr.html item=item key="event" en=false %}{{ L.label_sep }}{% include tr.html item=item key="date" en=false %}" {% include file-data.html path=talk_poster %}>{{ L.poster_pdf }}</a></span>{% endif %}</p>
       <p class="row-sub dim">{% include tr.html item=item key="session" en=true %}</p>
     </div>
     <div class="row-meta">{% include tr.html item=item key="location" %}</div>

@@ -2,11 +2,14 @@
   Prints where a paper appeared: venue, details, an arXiv link if any, and
   the link to the PDF of a longer version if any (long_version), which
   assets/js/site.js shows and which downloads the file. Their aria-label also
-  names the paper, for people who hear the links one by one.
+  says which paper it is, by journal and date, for people who hear the links
+  one by one. (Not by its title, which is English on the Chinese page, too:
+  part of an attribute cannot be marked as another language.)
   Usage: {% include pub-venue.html pub=item %}
 {%- endcomment -%}
 {%- assign pv_L = site.data.i18n[lang] | default: site.data.i18n.en -%}
-{%- capture pv_of %}{{ pv_L.label_sep }}{{ include.pub.title | escape }}{% endcapture -%}
+{%- capture pv_date %}{% include pub-date.html pub=include.pub %}{% endcapture -%}
+{%- capture pv_of %}{{ pv_L.label_sep }}{{ include.pub.venue | escape }}{{ pv_L.label_sep }}{{ pv_date | strip_html | strip }}{% endcapture -%}
 <span lang="en">{{ include.pub.venue | escape }}</span>
 {%- if include.pub.details -%}
   {%- if lang == "zh" and include.pub.details_zh %}，{% else %}, {% endif -%}

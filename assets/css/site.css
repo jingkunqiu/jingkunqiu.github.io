@@ -968,7 +968,7 @@ html:not(.js) .nav-panel .k,
 /* overflow-wrap: a name glued with no-break spaces still wraps, as a last
    resort, when very large text leaves no room for it on the line. */
 .row-sub {
-  max-width: 38em; /* at most 80 characters, or 40 Chinese ones, on a line */
+  max-width: 38em; /* about 80 characters, or 40 Chinese ones, on a line */
   margin-top: 2px;
   color: var(--ink-2);
   font-size: 0.889rem;
@@ -1075,6 +1075,13 @@ html:not(.js) .nav-panel .k,
   color: var(--ink-3);
   font-size: 0.625rem;
   line-height: calc(8rem / 9); /* 16px, or more with larger text */
+}
+
+/* In front of the button below them, whose box begins above its text: a click
+   on the line under "claude.dev" is not a click on the button. */
+p.cc {
+  position: relative;
+  z-index: 1;
 }
 
 /* The padding makes it 24px high, and the margin keeps its text in place. */
@@ -1199,7 +1206,8 @@ p.fn-row:hover {
 
 /* Small controls take a click or a tap from a larger area than they are drawn
    on: 44px high where there is room for it. --reach says how far the area
-   goes beyond the control (measured from inside its border, if it has one). */
+   goes beyond the control (measured from inside its border, if it has one).
+   The list of the controls stands here twice. */
 :is(.nav-links a, .nav-burger, .nav-cta > .btn, .pick > .btn, .wm a, .tabs button, .keys-switch, .email-show, .more a, .footer-col a, .keys-toggle) {
   position: relative;
 }
@@ -1327,6 +1335,46 @@ a.plain:hover {
 .more .ext {
   --pxg: 7px;
   margin-left: 7px;
+}
+
+/* A page written in Markdown (see the README), the only kind whose <main> has
+   a language of its own: links, headings and lists look like what they are. */
+main[lang] {
+  margin-top: 4rem;
+}
+
+main[lang] > * + * {
+  margin-top: 1rem;
+}
+
+main[lang] :is(h1, h2, h3) {
+  font-weight: 600;
+}
+
+main[lang] h1 {
+  font-size: 1.5rem;
+}
+
+main[lang] h2 {
+  font-size: 1.2rem;
+}
+
+main[lang] h3 {
+  font-size: 1rem;
+}
+
+main[lang] a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+main[lang] :is(ul, ol) {
+  padding-left: 1.5em;
+  list-style: revert;
+}
+
+main[lang] pre {
+  overflow-x: auto; /* a long line of code scrolls by itself */
 }
 
 /* 11. Motion ----------------------------------------------------------------- */

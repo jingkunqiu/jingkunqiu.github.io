@@ -73,12 +73,13 @@ The five pages, in both languages, are meant to meet level AA of [WCAG 2.2](http
 - let the words of a link tell where it leads, rather than "here";
 - say in words, too, what an icon tells, because screen readers do not read the icons out;
 - write out an abbreviation the first time it appears on a page, as in "American Geophysical Union (AGU) Annual Meeting";
-- if you change a colour in `assets/css/site.css`, keep a contrast of at least 4.5:1 for text (it is 7:1 now) and 3:1 for a line that marks a link or a button, in light and in dark mode;
+- start a new page with its title as the main heading (`# Title` in Markdown, or the line with `<h1>` as in `_includes/pages/publications.html`), and make the headings under it second-level ones (`##` or `<h2>`);
+- if you change a color in `assets/css/site.css`, keep a contrast of at least 4.5:1 for text (it is 7:1 now) and 3:1 for the underline of a link or a button, in light and in dark mode;
 - keep the buttons that turn the letter keys off, which the standard asks for (2.1.4).
 
 ## How it is put together
 
-The site is plain Jekyll, built by GitHub Pages with its default plugins and no theme. Any Markdown file you add to the repository becomes a page of the site, with the same text in both languages. (If that text is Chinese, write `lang: zh` between two `---` lines at its top. The stylesheet has no rules yet for headings, lists and links in such a page, so they look like plain text until some are added.) To add a page in both languages with its own place in the top bar, copy `publications.html`, give it a new `ref:` and its own titles and descriptions, and add that `ref` to `_data/nav.yml`, with a shortcut letter that no other link uses. The last line of the file names the file in `_includes/pages/` that holds the page body: make a new one there, in HTML, and put its name in that line. Where the two languages differ, write `{% if lang == "zh" %}中文{% else %}English{% endif %}` in it.
+The site is plain Jekyll, built by GitHub Pages with its default plugins and no theme. Any Markdown file you add to the repository becomes a page of the site, with the same text in both languages. (If that text is Chinese, write `lang: zh` between two `---` lines at its top.) To add a page in both languages with its own place in the top bar, copy `publications.html`, give it a new `ref:` and its own titles and descriptions, and add that `ref` to `_data/nav.yml`, with a shortcut letter that no other link uses. The last line of the file names the file in `_includes/pages/` that holds the page body: make a new one there, in HTML, and put its name in that line. Where the two languages differ, write `{% if lang == "zh" %}中文{% else %}English{% endif %}` in it.
 
 | Path | What it is |
 | --- | --- |
@@ -88,7 +89,7 @@ The site is plain Jekyll, built by GitHub Pages with its default plugins and no 
 | `_includes/` | Top bar, footer, site mark, icon helper and the language helpers: `both.html` prints a page body in both languages, `tr.html` one field in the language at hand. |
 | `assets/css/site.css` | All of the styles. |
 | `assets/js/site.js` | Extras: the menu on small screens, the letter-key shortcuts, the language and theme menus in the top bar, the filter tabs on the Publications and Talks pages, showing the e-mail addresses, and the links to the PDFs of posters and long versions of papers. The site works without it, except that the e-mail addresses, those links and the theme button stay hidden, and that the language button has no menu but switches to the other language. The theme button shows a monitor while the site is dark or light as the visitor's device is set; its menu offers the sun and the moon, and a choice is kept in their browser. Printing is always light. |
-| `assets/fonts/` | The two typefaces, with their licences. |
+| `assets/fonts/` | The two typefaces, with their licenses. |
 | `assets/files/` | Files the pages offer: the PDFs of posters (the `poster` field in `_data/presentations.yml`) and of long versions of papers (the `long_version` field in `_data/publications.yml`). |
 
 To preview changes on your own computer, install Ruby, then run `gem install jekyll webrick` once and `jekyll serve` in this folder.

@@ -142,7 +142,7 @@
     })(document.documentElement);
   </script>
   {%- if page.ref == "about" %}
-  {%- assign own_links = site.data.links | where_exp: "link", "link.own != false" %}
+  {%- assign own_links = site.data.links | where_exp: "link", "link.own != false" | where_exp: "link", "link.own != 'false'" %}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
