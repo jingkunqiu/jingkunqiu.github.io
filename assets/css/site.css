@@ -713,10 +713,28 @@ h2 {
 html:not(.js) .keys-hint,
 html:not(.js) .nav-links .k,
 html:not(.js) .nav-panel .k,
-.keys-off .keys-hint,
 .keys-off .nav-links .k,
-.keys-off .nav-panel .k {
+.keys-off .nav-panel .k,
+.keys-off .if-keys-on,
+:root:not(.keys-off) .if-keys-off {
   display: none;
+}
+
+/* The button for that, beside the hint: framed like the icon buttons in the
+   top bar. The margins keep it from making its line taller. */
+.keys-switch {
+  position: relative;
+  margin: -3px 0 -3px 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  letter-spacing: inherit;
+  transition: color 0.15s, border-color 0.2s ease-in-out;
+}
+
+.keys-switch:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
 }
 
 /* Show the filter tabs and the language and theme buttons from the first
@@ -1043,6 +1061,13 @@ html:not(.js) .nav-panel .k,
   text-decoration-color: currentColor;
 }
 
+/* Only where the hint, with a button of its own, does not show. */
+@media (min-width: 1081px) {
+  body:has(.keys-hint) .keys-toggle {
+    display: none;
+  }
+}
+
 .fcol-5 {
   grid-column: 5 / 7;
 }
@@ -1152,6 +1177,15 @@ p.fn-row:hover {
 
 .dim {
   color: var(--ink-3);
+}
+
+/* Read out by screen readers, but not drawn. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .sep {

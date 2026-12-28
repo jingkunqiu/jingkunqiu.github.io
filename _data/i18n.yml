@@ -24,13 +24,16 @@ en:
   theme_system: "Theme: system"
   theme_light: "Theme: light"
   theme_dark: "Theme: dark"
-  # "Press P, A, T or H to navigate", with the letters from _data/nav.yml.
+  # "Press P, A, T or H to navigate", with the letters from _data/nav.yml,
+  # and the button that turns these shortcuts off and on. Beside the hint it
+  # says only "Turn off", elsewhere "Turn off letter-key shortcuts".
   keys_before: "Press "
   keys_sep: ", "
   keys_or: " or "
   keys_after: " to navigate"
-  keys_turn_off: "Turn off letter-key shortcuts"
-  keys_turn_on: "Turn on letter-key shortcuts"
+  keys_turn_off: "Turn off"
+  keys_turn_on: "Turn on"
+  keys_name: " letter-key shortcuts"
   research_interests: "Research interests"
   email: "Email"
   present: "Present"
@@ -98,8 +101,9 @@ zh:
   keys_sep: "、"
   keys_or: " 或 "
   keys_after: " 切换页面"
-  keys_turn_off: "关闭字母快捷键"
-  keys_turn_on: "开启字母快捷键"
+  keys_turn_off: "关闭"
+  keys_turn_on: "开启"
+  keys_name: "字母快捷键"
   research_interests: "研究方向"
   email: "邮箱"
   present: "至今"
