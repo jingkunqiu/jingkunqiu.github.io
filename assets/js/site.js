@@ -360,56 +360,15 @@
   }
 
   /* Letter keys follow the links in the top bar: [P] Publications, [A] ...
-     A button in the footer turns them off (WCAG 2.1.4); the choice is kept.
-     The links are marked with aria-keyshortcuts here, not in the page, so
-     the shortcuts are announced only while they work. */
+     The links are marked with aria-keyshortcuts here, not in the page, as
+     the shortcuts need this script. */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[data-key]"));
-  var keysOff = false;
-
-  var readKeys = function () {
-    try {
-      keysOff = localStorage.getItem("keys") === "off";
-    } catch (e) {}
-  };
-
-  var applyKeys = function () {
-    root.classList.toggle("keys-off", keysOff);
-    navLinks.forEach(function (link) {
-      if (keysOff) link.removeAttribute("aria-keyshortcuts");
-      else link.setAttribute("aria-keyshortcuts", link.getAttribute("data-key").toUpperCase());
-    });
-    each("[data-keys-toggle]", function (toggle) {
-      toggle.textContent = toggle.getAttribute(keysOff ? "data-label-on" : "data-label-off");
-    });
-  };
-
   if (navLinks.length) {
-    readKeys();
-    applyKeys();
-    each("[data-keys-toggle]", function (toggle) {
-      toggle.hidden = false;
-      toggle.addEventListener("click", function () {
-        keysOff = !keysOff;
-        try {
-          localStorage.setItem("keys", keysOff ? "off" : "on");
-        } catch (e) {}
-        applyKeys();
-      });
-    });
-    /* Follow the latest choice on a page restored by Back or Forward, and in
-       other open tabs. */
-    window.addEventListener("pageshow", function (event) {
-      if (!event.persisted) return;
-      readKeys();
-      applyKeys();
-    });
-    window.addEventListener("storage", function (event) {
-      if (event.key !== "keys") return;
-      readKeys();
-      applyKeys();
+    navLinks.forEach(function (link) {
+      link.setAttribute("aria-keyshortcuts", link.getAttribute("data-key").toUpperCase());
     });
     document.addEventListener("keydown", function (event) {
-      if (keysOff || event.repeat || event.defaultPrevented || event.isComposing) return;
+      if (event.repeat || event.defaultPrevented || event.isComposing) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (!/^[0-9a-z]$/i.test(event.key)) return;
       var target = event.target;

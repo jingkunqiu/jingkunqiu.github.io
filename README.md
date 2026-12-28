@@ -84,4 +84,4 @@ To preview changes on your own computer, install Ruby, then run `gem install jek
 
 ## Credits
 
-The design is inspired by [claude.dev](https://claude.dev). The typefaces are [Figtree](https://github.com/erikdkennedy/figtree) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both under the SIL Open Font License 1.1. The pixel icons were drawn for this site.
+The design is inspired in part by [claude.dev](https://claude.dev). The typefaces are [Figtree](https://github.com/erikdkennedy/figtree) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both under the SIL Open Font License 1.1. The pixel icons were drawn for this site.
