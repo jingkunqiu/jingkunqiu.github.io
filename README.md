@@ -37,6 +37,8 @@ Both languages come from the same files. A field whose name ends in `_zh` is the
   title_zh: "国家奖学金"
 ```
 
+Write out an abbreviation the first time it appears on a page, as in "American Geophysical Union (AGU) Annual Meeting".
+
 Every page has one address and holds both languages. In English it shows `title`, in Chinese `title_zh`. When an entry has no `_zh` field, the Chinese version shows the English text, which is what you want for paper and talk titles.
 
 Visitors see Chinese if their browser prefers Chinese to English, and English otherwise. The 文A button in the top bar stands for this; its menu offers Chinese (中文) and English (Eng), and a choice is kept in the visitor's browser and applies to every page. An address therefore never decides the language. The first script in `_layouts/default.html` picks the language, and the button switches it in place, without loading another page. Without JavaScript, a page shows its content in both languages, the Chinese below the English.

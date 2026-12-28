@@ -29,7 +29,7 @@
 
 - date: "Dec 7–11, 2026"
   date_zh: "2026年12月7–11日"
-  event: "AGU Annual Meeting"
+  event: "American Geophysical Union (AGU) Annual Meeting"
   event_zh: "美国地球物理联合会（AGU）年会"
   url: "https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2079984"
   location: "San Francisco, USA"
@@ -95,7 +95,7 @@
 
 - date: "Jul 6–8, 2024"
   date_zh: "2024年7月6–8日"
-  event: "IMS China Meeting"
+  event: "Institute of Mathematical Statistics (IMS) China Meeting"
   event_zh: "国际数理统计学会中国分会（IMS China）统计与概率国际会议"
   url: "https://conferences.koushare.com/2024IMS"
   location: "Yinchuan, China"
@@ -105,7 +105,7 @@
 
 - date: "Jun 28–30, 2024"
   date_zh: "2024年6月28–30日"
-  event: "ICSA China Conference"
+  event: "International Chinese Statistical Association (ICSA) China Conference"
   event_zh: "泛华统计协会（ICSA）中国会议"
   url: "https://icsa.zuel.edu.cn"
   location: "Wuhan, China"

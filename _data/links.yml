@@ -1,5 +1,6 @@
-# Links listed under "Elsewhere" in the footer. The home page also tells search
-# engines that they lead to pages about you; "own: false" leaves one out there.
+# Links listed under "Elsewhere" in the footer. Search engines and screen
+# readers are told that they lead to pages about you; "own: false" says that
+# one does not.
 
 - label: "Google Scholar"
   url: "https://scholar.google.com/citations?user=5B0mXiQAAAAJ"

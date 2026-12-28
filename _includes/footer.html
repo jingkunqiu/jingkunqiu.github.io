@@ -23,7 +23,7 @@
       <h2 class="fh">{{ L.elsewhere }}</h2>
       <ul role="list">
         {%- for item in site.data.links %}
-        <li><a href="{{ item.url | escape }}">{% include tr.html item=item key="label" %}</a></li>
+        <li><a href="{{ item.url | escape }}"{% unless item.own == false %} rel="me" aria-label="{% include tr.html item=item key="label" en=false %}{{ L.label_sep }}{{ foot_name | escape }}"{% endunless %}>{% include tr.html item=item key="label" %}</a></li>
         {%- endfor %}
       </ul>
     </div>
@@ -32,7 +32,7 @@
       {%- comment %} "Show e-mail" turns into a link to the address when clicked (assets/js/site.js); the address is not in the page source. {% endcomment %}
       <button type="button" class="fn-row" data-email-show {% include email-data.html address=site.email %} hidden><span>{{ L.show_email }}</span>{% include icon.html name="arrow-e" class="fn-arr" %}</button>
       <p class="fn-row" data-email-nojs><span>{{ L.email_nojs }}</span></p>
-      <p class="fn-note">{{ L.primary_before }}<a href="{% include page-url.html ref='about' %}#email">{{ L.primary_link }}</a>{{ L.primary_after }}</p>
+      <p class="fn-note">{{ L.primary_before }}<a href="{% include page-url.html ref='about' %}#email" aria-label="{{ L.primary_link }}{{ L.label_sep }}{{ L.email }}">{{ L.primary_link }}</a>{{ L.primary_after }}</p>
     </div>
   </div>
 </footer>

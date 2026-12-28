@@ -69,7 +69,7 @@
   --panel: #edeae2;
   --ink: #141413;
   --ink-2: #4c4b45;
-  --ink-3: #73726b;
+  --ink-3: #55544e; /* the lightest grey for text: 7:1 against --bg, also in dark mode */
   --ink-4: #a8a69d;
   --accent: #c15f3c;
   --paper: #141413; /* solid chips and buttons */
@@ -100,7 +100,7 @@
     --panel: #121110;
     --ink: #faf9f5;
     --ink-2: #b0aea5;
-    --ink-3: #87867f;
+    --ink-3: #a2a199;
     --ink-4: #5e5d59;
     --accent: #d97757;
     --paper: #faf9f5;
@@ -117,7 +117,7 @@
     --panel: #121110;
     --ink: #faf9f5;
     --ink-2: #b0aea5;
-    --ink-3: #87867f;
+    --ink-3: #a2a199;
     --ink-4: #5e5d59;
     --accent: #d97757;
     --paper: #faf9f5;
@@ -149,7 +149,7 @@ html {
   font-size: 112.5%;
   overflow-x: clip;
   scrollbar-gutter: stable;
-  scrollbar-color: var(--ink-3) var(--bg); /* thumb 4.6:1 against the track */
+  scrollbar-color: var(--ink-3) var(--bg);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -169,12 +169,12 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--bg);
+  background: color-mix(in srgb, var(--accent) 30%, var(--bg));
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 1px solid var(--ink);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -904,6 +904,7 @@ html:not(.js) .nav-panel .k,
 }
 
 .feat-by {
+  max-width: 38em; /* as .row-sub */
   color: var(--ink-2);
   font-size: 0.889rem;
   line-height: 1.5;
@@ -968,6 +969,7 @@ html:not(.js) .nav-panel .k,
 /* overflow-wrap: a name glued with no-break spaces still wraps, as a last
    resort, when very large text leaves no room for it on the line. */
 .row-sub {
+  max-width: 38em; /* at most 80 characters, or 40 Chinese ones, on a line */
   margin-top: 2px;
   color: var(--ink-2);
   font-size: 0.889rem;

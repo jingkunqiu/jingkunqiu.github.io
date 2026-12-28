@@ -213,6 +213,18 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !menu.hidden) close();
     });
+    /* While the menu is open, the arrow keys go up and down from the button
+       through the settings under it, as Tab does. */
+    pick.addEventListener("keydown", function (event) {
+      var step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+      if (!step || menu.hidden) return;
+      event.preventDefault();
+      var stops = Array.prototype.filter.call(pick.querySelectorAll("button"), function (button) {
+        return button.getClientRects().length;
+      });
+      var next = stops[stops.indexOf(document.activeElement) + step];
+      if (next) next.focus();
+    });
     pick.addEventListener("focusout", function (event) {
       if (event.relatedTarget && !pick.contains(event.relatedTarget)) setOpen(false);
     });

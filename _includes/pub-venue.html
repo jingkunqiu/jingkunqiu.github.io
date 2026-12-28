@@ -1,19 +1,21 @@
 {%- comment -%}
   Prints where a paper appeared: venue, details, an arXiv link if any, and
   the link to the PDF of a longer version if any (long_version), which
-  assets/js/site.js shows and which downloads the file.
+  assets/js/site.js shows and which downloads the file. Their aria-label also
+  names the paper, for people who hear the links one by one.
   Usage: {% include pub-venue.html pub=item %}
 {%- endcomment -%}
+{%- assign pv_L = site.data.i18n[lang] | default: site.data.i18n.en -%}
+{%- capture pv_of %}{{ pv_L.label_sep }}{{ include.pub.title | escape }}{% endcapture -%}
 <span lang="en">{{ include.pub.venue | escape }}</span>
 {%- if include.pub.details -%}
   {%- if lang == "zh" and include.pub.details_zh %}，{% else %}, {% endif -%}
   {%- include tr.html item=include.pub key="details" en=true -%}
 {%- endif -%}
 {%- if include.pub.arxiv -%}
-  <span class="sep" aria-hidden="true">/</span><a href="{{ include.pub.arxiv | escape }}">arXiv</a>
+  <span class="sep" aria-hidden="true">/</span><a href="{{ include.pub.arxiv | escape }}" aria-label="arXiv{{ pv_of }}">arXiv</a>
 {%- endif -%}
 {%- assign pv_long = include.pub.long_version | strip -%}
 {%- if pv_long != "" -%}
-  {%- assign pv_L = site.data.i18n[lang] | default: site.data.i18n.en -%}
-  <span data-file-gate hidden><span class="sep" aria-hidden="true">/</span><a href="#" data-file-get {% include file-data.html path=pv_long %}>{{ pv_L.long_version_pdf }}</a></span>
+  <span data-file-gate hidden><span class="sep" aria-hidden="true">/</span><a href="#" data-file-get aria-label="{{ pv_L.long_version_pdf }}{{ pv_of }}" {% include file-data.html path=pv_long %}>{{ pv_L.long_version_pdf }}</a></span>
 {%- endif -%}
