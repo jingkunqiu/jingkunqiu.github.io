@@ -360,8 +360,8 @@
   }
 
   /* Letter keys follow the links in the top bar: [P] Publications, [A] ...
-     A button beside the hint at the top of the page, or else in the footer,
-     turns them off (WCAG 2.1.4); the choice is kept.
+     The buttons in the footer and beside the hint on the home page turn them
+     off (WCAG 2.1.4); the choice is kept.
      The links are marked with aria-keyshortcuts here, not in the page, so
      the shortcuts are announced only while they work. */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[data-key]"));

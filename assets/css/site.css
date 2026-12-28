@@ -1061,13 +1061,6 @@ html:not(.js) .nav-panel .k,
   text-decoration-color: currentColor;
 }
 
-/* Only where the hint, with a button of its own, does not show. */
-@media (min-width: 1081px) {
-  body:has(.keys-hint) .keys-toggle {
-    display: none;
-  }
-}
-
 .fcol-5 {
   grid-column: 5 / 7;
 }
