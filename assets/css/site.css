@@ -218,7 +218,7 @@ h2 {
    below the other. */
 :root[data-lang="en"] [data-only="zh"],
 :root[data-lang="zh"] [data-only="en"],
-:root:not([data-lang]) :not(main) > [data-only="zh"],
+:root:not([data-lang]) :not(main):not(figcaption) > [data-only="zh"],
 :root[data-lang] .lang-link {
   display: none;
 }
@@ -721,9 +721,11 @@ html:not(.js) .nav-panel .k,
 
 /* Show the filter tabs and the language and theme buttons from the first
    paint, so the list and the top bar do not jump when the script runs; the
-   layout script undoes this if it never runs. */
+   layout script undoes this if it never runs, except for the language
+   button, which that script can work by itself. */
 .js .filters[data-tabs][hidden],
-.js .pick[hidden] {
+.js .pick[hidden],
+:root[data-lang] .pick[data-lang-pick] {
   display: flex !important;
 }
 

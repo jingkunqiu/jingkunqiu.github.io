@@ -3,7 +3,7 @@
 # Keep the double quotes around every value: they make punctuation such as
 # ":" safe; inside a value, write \" for a double quote and \\ for a
 # backslash. A field ending in _zh is shown in Chinese instead of the
-# field before it; titles and author names stay in English on both pages.
+# field before it; titles and author names stay in English.
 #
 #   date      shown in the date column, written YYYY-MM-DD: "2026-06-23"
 #             appears as Jun 23, 2026 in English and as

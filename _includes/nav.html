@@ -23,7 +23,7 @@
           <button type="button" class="btn ghost ico" data-lang-set="en" lang="{{ en.html_lang }}" title="{{ en.lang_name }}">{% include icon.html name="lang-en" %}</button>
         </div>
       </div>
-      {%- if lang == "en" %}
+      {%- if lang == "en" and page.ref %}
       {%- comment %} Without JavaScript, a page has its content in both languages, the Chinese below the English. This link leads there. {% endcomment %}
       <a class="btn ghost ico lang-link" href="#zh" lang="{{ zh.html_lang }}" title="{{ zh.lang_name }}">{% include icon.html name="translate" %}</a>
       {%- endif %}
@@ -37,7 +37,8 @@
           <button type="button" class="btn ghost ico" data-theme-set="dark" title="{{ L.theme_dark }}">{% include icon.html name="moon" %}</button>
         </div>
       </div>
-      {%- comment %} With JavaScript on, both buttons show from the first paint; the layout hides them again if the script never runs. {% endcomment %}
+      {%- comment %} With JavaScript on, both buttons show from the first paint. If the script never runs, the layout hides this one again, and the
+      language button switches to the other language without a menu. {% endcomment %}
       {%- comment %} Opens the mail program (assets/js/site.js); without JavaScript it leads to the e-mail section of the home page. {% endcomment %}
       <a class="btn solid" href="{% include page-url.html ref='about' %}#email" data-email-send {% include email-data.html address=site.email %}><span class="btn-label">{{ L.email_me }}</span></a>
     </div>

@@ -6,7 +6,8 @@
   language, and the stylesheet shows the parts in it. What a page can say
   only once, here in its head, is in English, but the description is in both.
 {% endcomment %}
-{%- assign L = site.data.i18n.en %}
+{%- assign en = site.data.i18n.en %}
+{%- assign zh = site.data.i18n.zh %}
 {%- if page.ref == "about" %}
   {%- assign title_en = site.title %}
   {%- assign title_zh = site.title_zh %}
@@ -19,7 +20,7 @@
 {%- else %}
   {%- capture description %}{{ site.description | strip }} {{ site.description_zh | strip }}{% endcapture %}
 {%- endif %}
-<html lang="{{ L.html_lang }}">
+<html lang="{{ en.html_lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,7 +46,7 @@
         }
         lang = lang || "en";
         d.setAttribute("data-lang", lang);
-        d.lang = lang === "zh" ? {{ site.data.i18n.zh.html_lang | jsonify }} : {{ L.html_lang | jsonify }};
+        d.lang = lang === "zh" ? {{ zh.html_lang | jsonify }} : {{ en.html_lang | jsonify }};
         document.title = document.querySelector("title").getAttribute("data-" + lang);
         var photo = document.querySelector("img[data-alt-" + lang + "]");
         if (photo) photo.alt = photo.getAttribute("data-alt-" + lang);
@@ -60,6 +61,16 @@
         chosenLang = localStorage.getItem("lang");
       } catch (e) {}
       showLang(chosenLang);
+      /* The language button gets its menu from site.js. Until that has run,
+         and if it never does, a click switches to the other language. */
+      addEventListener("click", function (event) {
+        if (d.hasAttribute("data-site-js") || !event.target.closest(".lang")) return;
+        var other = d.getAttribute("data-lang") === "zh" ? "en" : "zh";
+        try {
+          localStorage.setItem("lang", other);
+        } catch (e) {}
+        showLang(other);
+      });
 
       /* The first page that a visit shows plays the opening animation. */
       try {
@@ -85,8 +96,8 @@
   <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.title | escape }}">
-  <meta property="og:locale" content="{{ L.og_locale }}">
-  <meta property="og:locale:alternate" content="{{ site.data.i18n.zh.og_locale }}">
+  <meta property="og:locale" content="{{ en.og_locale }}">
+  <meta property="og:locale:alternate" content="{{ zh.og_locale }}">
   <meta property="og:title" content="{{ title_en | escape }}">
   <meta property="og:description" content="{{ description | strip | escape }}">
   {%- unless page.ref == "notfound" %}
@@ -162,7 +173,8 @@
         <p class="rail-sub stag" style="--i:0">{{ site_tagline | escape }}</p>
       </header>
       {%- endfor %}
-      <main class="col" id="main">
+      {%- comment %} A page without "ref" is a Markdown file in one language: its own ("lang"), or else English. {% endcomment %}
+      <main class="col" id="main"{% unless page.ref %} lang="{{ site.data.i18n[page.lang].html_lang | default: en.html_lang }}"{% endunless %}>
         {{ content }}
         {%- if page.photo %}
         <figure class="shot stag" style="--i:12">
@@ -171,7 +183,7 @@
           <figcaption>
             {%- for language in site.data.i18n %}
             {%- assign lang = language[0] -%}
-            <span lang="{{ language[1].html_lang }}" data-only="{{ lang }}">{% include tr.html item=page.photo key="caption" %}</span>
+            <div lang="{{ language[1].html_lang }}" data-only="{{ lang }}">{% include tr.html item=page.photo key="caption" %}</div>
             {%- endfor -%}
           </figcaption>
           {%- endif %}

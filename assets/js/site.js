@@ -1,9 +1,10 @@
 /* Small enhancements. The site reads and navigates fine without this file,
    except that e-mail addresses, the links to the PDFs of posters and long
-   versions of papers, and the language and theme buttons stay hidden (the
-   layout's inline script still picks the language, and applies choices made
-   earlier): if it does not run, that script drops the "js" class and the
-   page falls back to its no-JavaScript layout. */
+   versions of papers, and the theme button stay hidden, and that the
+   language button has no menu but switches to the other language (the
+   layout's inline script does that, and applies choices made earlier): if
+   it does not run, that script drops the "js" class and the page falls back
+   to its no-JavaScript layout. */
 (function () {
   "use strict";
 
