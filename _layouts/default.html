@@ -79,6 +79,9 @@
           d.classList.add("intro");
         }
       } catch (e) {}
+      try {
+        if (localStorage.getItem("keys") === "off") d.classList.add("keys-off");
+      } catch (e) {}
     })(document.documentElement);
   </script>
   <meta name="description" content="{{ description | strip | escape }}">
