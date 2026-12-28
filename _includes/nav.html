@@ -48,7 +48,7 @@
     {%- for item in site.data.nav %}
     {%- capture nav_href %}{% if item.url %}{{ item.url | escape }}{% else %}{% include page-url.html ref=item.ref %}{% endif %}{% endcapture %}
     {%- assign nav_key = item.key | strip | upcase %}
-    <a href="{{ nav_href }}"{% if item.ref and item.ref == page.ref %} class="on" aria-current="page"{% endif %}>{% if nav_key != "" %}<span class="k" aria-hidden="true">[{{ nav_key | escape }}]</span>{% endif %}<span class="w">{% include tr.html item=item key="label" %}</span>{% if item.url %}{% include icon.html name="arrow-ne" class="ext" %}{% endif %}</a>
+    <a href="{{ nav_href }}"{% if nav_key != "" %} data-key="{{ nav_key | downcase | escape }}"{% endif %}{% if item.ref and item.ref == page.ref %} class="on" aria-current="page"{% endif %}>{% if nav_key != "" %}<span class="k" aria-hidden="true">[{{ nav_key | escape }}]</span>{% endif %}<span class="w">{% include tr.html item=item key="label" %}</span>{% if item.url %}{% include icon.html name="arrow-ne" class="ext" %}{% endif %}</a>
     {%- endfor %}
   </div>
 </nav>

@@ -20,7 +20,7 @@
 {%- else %}
   {%- capture description %}{{ site.description | strip }} {{ site.description_zh | strip }}{% endcapture %}
 {%- endif %}
-<html lang="{{ en.html_lang }}">
+<html lang="{{ en.og_locale | replace: '_', '-' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,7 +46,11 @@
         }
         lang = lang || "en";
         d.setAttribute("data-lang", lang);
-        d.lang = lang === "zh" ? {{ zh.html_lang | jsonify }} : {{ en.html_lang | jsonify }};
+        /* "zh-CN" and "en-US", not "zh-Hans" and "en" as on the parts of the
+           page: where a part's tag is the same as the page's, Firefox does
+           not notice that the page's has changed, and a screen reader goes
+           on reading in the voice of the other language. */
+        d.lang = lang === "zh" ? {{ zh.og_locale | replace: "_", "-" | jsonify }} : {{ en.og_locale | replace: "_", "-" | jsonify }};
         document.title = document.querySelector("title").getAttribute("data-" + lang);
         var photo = document.querySelector("img[data-alt-" + lang + "]");
         if (photo) photo.alt = photo.getAttribute("data-alt-" + lang);

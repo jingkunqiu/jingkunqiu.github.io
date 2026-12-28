@@ -2,15 +2,7 @@
 {%- if lang == "zh" %}{% assign foot_name = site.title_zh %}{% else %}{% assign foot_name = site.title %}{% endif -%}
 <footer class="site-footer" lang="{{ L.html_lang }}" data-only="{{ lang }}">
   <div class="footer-bar">
-    <div class="fb-brand">
-      <div class="wm">{{ foot_name | escape }}</div>
-      <div class="by">
-        {%- comment %} The day GitHub Pages last built the site, that is, of the latest change to main, in UTC (timezone in _config.yml). {% endcomment %}
-        <span class="cc">{{ L.updated }}{% include date.html date=site.time %}</span>
-        <span class="cc">{{ L.credit }} <a href="https://claude.dev">claude.dev</a></span>
-        <button type="button" class="cc keys-toggle" data-keys-toggle hidden><span class="if-keys-on">{{ L.keys_turn_off }}{{ L.keys_name }}</span><span class="if-keys-off">{{ L.keys_turn_on }}{{ L.keys_name }}</span></button>
-      </div>
-    </div>
+    <div class="wm">{{ foot_name | escape }}</div>
     <div class="footer-col fcol-5">
       <h2 class="fh">{{ L.pages }}</h2>
       <ul role="list">
@@ -33,6 +25,12 @@
       <button type="button" class="fn-row" data-email-show {% include email-data.html address=site.email %} hidden><span>{{ L.show_email }}</span>{% include icon.html name="arrow-e" class="fn-arr" %}</button>
       <p class="fn-row" data-email-nojs><span>{{ L.email_nojs }}</span></p>
       <p class="fn-note">{{ L.primary_before }}<a href="{% include page-url.html ref='about' %}#email" aria-label="{{ L.primary_link }}{{ L.label_sep }}{{ L.email }}">{{ L.primary_link }}</a>{{ L.primary_after }}</p>
+    </div>
+    <div class="by">
+      {%- comment %} The day GitHub Pages last built the site, that is, of the latest change to main, in UTC (timezone in _config.yml). {% endcomment %}
+      <p class="cc">{{ L.updated }}{% include date.html date=site.time %}</p>
+      <p class="cc">{{ L.credit }} <a href="https://claude.dev">claude.dev</a></p>
+      <button type="button" class="cc keys-toggle" data-keys-toggle hidden><span class="if-keys-on">{{ L.keys_turn_off }}{{ L.keys_name }}</span><span class="if-keys-off">{{ L.keys_turn_on }}{{ L.keys_name }}</span></button>
     </div>
   </div>
 </footer>

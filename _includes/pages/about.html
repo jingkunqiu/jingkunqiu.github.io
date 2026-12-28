@@ -19,11 +19,11 @@
     <div class="feat-tile">{% if lang == "zh" %}{% include icon.html name="chat" %}{% else %}{% include icon.html name="hi" %}{% endif %}</div>
     <div class="feat-body">
       <div class="feat-meta">
-        <span class="chips">
+        <div class="chips">
           {%- for chip in chips -%}
-          <span class="chip{% if forloop.first %} solid{% endif %}">{{ chip | escape }}</span>
+          <div class="chip{% if forloop.first %} solid{% endif %}">{{ chip | escape }}</div>
           {%- endfor -%}
-        </span>
+        </div>
       </div>
       <p class="feat-title">{% include tr.html item=about.intro key="title" %}</p>
       <p class="feat-by">{% include tr.html item=about.intro key="text" md=true %}</p>

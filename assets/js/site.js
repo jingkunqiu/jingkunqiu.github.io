@@ -25,6 +25,26 @@
     document.addEventListener("pointerup", work);
   };
 
+  /* Holding Enter down, or a double click, counts as one press: it neither
+     closes the menu that it has just opened, nor turns the letter keys back
+     on, nor asks for the mail program again and again. */
+  document.addEventListener("keydown", function (event) {
+    if (event.repeat && event.key === "Enter" && event.target.closest("a, button")) event.preventDefault();
+  });
+  document.addEventListener("click", function (event) {
+    if (event.detail < 2) return;
+    if (event.target.closest("[aria-expanded], [data-keys-toggle]")) event.stopPropagation();
+    else if (event.target.closest("[data-email-send]")) event.preventDefault();
+  }, true);
+
+  /* While a page opens, its parts appear one after another. One that the
+     keyboard reaches before its turn appears at once. (Not on a press of the
+     mouse: the part would jump away from under the pointer.) */
+  document.addEventListener("focusin", function (event) {
+    var part = event.target.closest(".stag");
+    if (part && event.target.matches(":focus-visible")) part.classList.remove("stag");
+  });
+
   /* Menu button on narrow screens. */
   each(".nav", function (nav) {
     var burger = nav.querySelector(".nav-burger");
@@ -55,9 +75,9 @@
     nav.addEventListener("focusout", function (event) {
       if (event.relatedTarget && !nav.contains(event.relatedTarget)) setOpen(false);
     });
-    /* Widening the window past the menu breakpoint closes the menu and keeps
-       focus on the same link in the top bar. */
-    window.matchMedia("(min-width: 1081px)").addEventListener("change", function () {
+    /* Widening the window past the menu breakpoint (1081px, as in site.css)
+       closes the menu and keeps focus on the same link in the top bar. */
+    window.matchMedia("(min-width: 67.5625em)").addEventListener("change", function () {
       var index = Array.prototype.indexOf.call(panel.querySelectorAll("a"), document.activeElement);
       setOpen(false);
       var twin = nav.querySelectorAll(".nav-links a")[index];
@@ -86,8 +106,9 @@
   };
 
   /* A new link to el's address, its text free to break before "@" on a
-     narrow screen. In the footer it is a row like "Show e-mail" was, with
-     its text in a span and the same arrow.
+     narrow screen (which Chrome would read out as a space, hence the
+     aria-label). In the footer it is a row like "Show e-mail" was, with its
+     text in a span and the same arrow.
      The link appears where the visitor has just clicked, so for a moment it
      ignores clicks: the second click of a double click, or a quick second
      click, is not a request to write an e-mail. */
@@ -98,6 +119,7 @@
     var text = el.querySelector("span") ? document.createElement("span") : link;
     link.className = el.className;
     link.href = "mailto:" + address;
+    link.setAttribute("aria-label", address);
     text.appendChild(document.createTextNode(address.slice(0, at)));
     text.appendChild(document.createElement("wbr"));
     text.appendChild(document.createTextNode(address.slice(at)));
@@ -152,9 +174,13 @@
       }, 0);
     });
   });
+  /* "Email me" gets the address when a visitor reaches for it, as the links to
+     files below do, so that "Copy link" gives the address, too. */
   each("a[data-email-send]", function (link) {
-    link.addEventListener("click", function () {
-      link.href = "mailto:" + mailAddress(link);
+    ["pointerdown", "focus", "click"].forEach(function (reach) {
+      link.addEventListener(reach, function () {
+        link.href = "mailto:" + mailAddress(link);
+      });
     });
   });
 
@@ -240,6 +266,12 @@
     var option = event.target.closest("[" + attribute + "]");
     return option && option.getAttribute(attribute);
   };
+  /* Whether a click in a menu comes from a mouse or a finger. The keyboard's
+     has detail 0. One from a screen reader looks like the mouse's in Chrome
+     and Firefox, but without a pointer over the menu. */
+  var byPointer = function (event) {
+    return event.detail > 0 && event.currentTarget.matches(":hover");
+  };
 
   /* Language. Until a visitor chooses, the button shows 文A and the site
      follows their browser. The menu offers 文A, Chinese and English; a choice
@@ -281,13 +313,14 @@
           if (choice === "auto") localStorage.removeItem("lang");
           else localStorage.setItem("lang", choice);
         } catch (e) {}
-        /* After a choice from the keyboard (detail 0), the focus goes to the
-           button that shows now, which can be the other language's. After
-           the mouse it does not, so that the space bar scrolls the page. */
-        var byKeyboard = event.detail === 0 && item.menu.contains(document.activeElement);
+        /* After a choice from the keyboard or with a screen reader, the focus
+           goes to the button that shows now, which can be the other
+           language's. After the mouse it does not, so that the space bar
+           scrolls the page. */
+        var pointed = byPointer(event);
         item.close();
         useLang(choice);
-        if (byKeyboard) document.querySelector('[data-only="' + root.getAttribute("data-lang") + '"] .lang').focus();
+        if (!pointed) document.querySelector('[data-only="' + root.getAttribute("data-lang") + '"] .lang').focus();
       });
     });
     /* Follow the latest choice on a page restored by Back or Forward, and in
@@ -356,8 +389,10 @@
           if (choice === "system") localStorage.removeItem("theme");
           else localStorage.setItem("theme", choice);
         } catch (e) {}
+        var pointed = byPointer(event);
         item.close();
         useTheme(choice);
+        if (!pointed) item.toggle.focus();
       });
     });
     /* Follow the latest choice on a page restored by Back or Forward, and in
@@ -374,9 +409,10 @@
   /* Letter keys follow the links in the top bar: [P] Publications, [A] ...
      The buttons in the footer and beside the hint on the home page turn them
      off (WCAG 2.1.4); the choice is kept.
-     The links are marked with aria-keyshortcuts here, not in the page, so
-     the shortcuts are announced only while they work. */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[data-key]"));
+     The links, and those in the menu of narrow screens, are marked with
+     aria-keyshortcuts here, not in the page, so the shortcuts are announced
+     only while they work. */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav a[data-key]"));
   var keysOff = false;
 
   var readKeys = function () {

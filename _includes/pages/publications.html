@@ -38,9 +38,9 @@
     <div class="feat-tile">{% if type == "journal" %}{% include icon.html name="journal" %}{% else %}{% include icon.html name="paper" %}{% endif %}</div>
     <div class="feat-body">
       <div class="feat-meta">
-        <span class="chips"><span class="chip solid">{% include pub-date.html pub=lead %}</span><span class="chip">{% if L.type[type] %}{{ L.type[type] }}{% else %}<span lang="en">{{ type | capitalize | escape }}</span>{% endif %}</span></span>
+        <div class="chips"><div class="chip solid">{% include pub-date.html pub=lead %}</div><div class="chip">{% if L.type[type] %}{{ L.type[type] }}{% else %}<span lang="en">{{ type | capitalize | escape }}</span>{% endif %}</div></div>
       </div>
-      <p class="feat-title" lang="en"><a class="plain" href="{{ lead.url | escape }}">{{ lead.title | escape }}</a></p>
+      <h2 class="feat-title" lang="en"><a class="plain" href="{{ lead.url | escape }}">{{ lead.title | escape }}</a></h2>
       <div class="feat-by">
         <p lang="en">{{ lead.authors | escape | replace: site.title, me }}</p>
         <p class="dim">{% include pub-venue.html pub=lead %}</p>
@@ -58,7 +58,7 @@
   {%- endif %}
     <div class="row-when">{% if type == "journal" %}{% include icon.html name="journal" %}{% else %}{% include icon.html name="paper" %}{% endif %}<span class="row-date">{% include pub-date.html pub=item %}</span></div>
     <div class="row-body">
-      <p class="row-title" lang="en"><a class="plain" href="{{ item.url | escape }}">{{ item.title | escape }}</a></p>
+      <h2 class="row-title" lang="en"><a class="plain" href="{{ item.url | escape }}">{{ item.title | escape }}</a></h2>
       <p class="row-sub" lang="en">{{ item.authors | escape | replace: site.title, me }}</p>
       <p class="row-sub dim">{% include pub-venue.html pub=item %}</p>
     </div>

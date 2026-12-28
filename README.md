@@ -37,8 +37,6 @@ Both languages come from the same files. A field whose name ends in `_zh` is the
   title_zh: "国家奖学金"
 ```
 
-Write out an abbreviation the first time it appears on a page, as in "American Geophysical Union (AGU) Annual Meeting".
-
 Every page has one address and holds both languages. In English it shows `title`, in Chinese `title_zh`. When an entry has no `_zh` field, the Chinese version shows the English text, which is what you want for paper and talk titles.
 
 Visitors see Chinese if their browser prefers Chinese to English, and English otherwise. The 文A button in the top bar stands for this; its menu offers Chinese (中文) and English (Eng), and a choice is kept in the visitor's browser and applies to every page. An address therefore never decides the language. The first script in `_layouts/default.html` picks the language, and the button switches it in place, without loading another page. Without JavaScript, a page shows its content in both languages, the Chinese below the English.
@@ -67,9 +65,20 @@ The `icon` fields take one of these names:
 
 The icons are drawn as ASCII art in `_dev/icons.txt`. To change one or add a new one, edit that file and run `python3 _dev/build_icons.py`, which rewrites `_data/icons.yml`.
 
+### Accessibility
+
+The five pages, in both languages, are meant to meet level AA of [WCAG 2.2](https://www.w3.org/TR/WCAG22/), the W3C's standard for accessible websites. The PDFs are not covered. When you edit the site:
+
+- say in `alt` and `alt_zh` what a photo shows and, where it matters, who is in it;
+- let the words of a link tell where it leads, rather than "here";
+- say in words, too, what an icon tells, because screen readers do not read the icons out;
+- write out an abbreviation the first time it appears on a page, as in "American Geophysical Union (AGU) Annual Meeting";
+- if you change a colour in `assets/css/site.css`, keep a contrast of at least 4.5:1 for text (it is 7:1 now) and 3:1 for a line that marks a link or a button, in light and in dark mode;
+- keep the buttons that turn the letter keys off, which the standard asks for (2.1.4).
+
 ## How it is put together
 
-The site is plain Jekyll, built by GitHub Pages with its default plugins and no theme. Any Markdown file you add to the repository becomes a page of the site, with the same text in both languages. (If that text is Chinese, write `lang: zh` between two `---` lines at its top.) To add a page in both languages with its own place in the top bar, copy `publications.html`, give it a new `ref:` and its own titles and descriptions, and add that `ref` to `_data/nav.yml`, with a shortcut letter that no other link uses. The last line of the file names the file in `_includes/pages/` that holds the page body: make a new one there, in HTML, and put its name in that line. Where the two languages differ, write `{% if lang == "zh" %}中文{% else %}English{% endif %}` in it.
+The site is plain Jekyll, built by GitHub Pages with its default plugins and no theme. Any Markdown file you add to the repository becomes a page of the site, with the same text in both languages. (If that text is Chinese, write `lang: zh` between two `---` lines at its top. The stylesheet has no rules yet for headings, lists and links in such a page, so they look like plain text until some are added.) To add a page in both languages with its own place in the top bar, copy `publications.html`, give it a new `ref:` and its own titles and descriptions, and add that `ref` to `_data/nav.yml`, with a shortcut letter that no other link uses. The last line of the file names the file in `_includes/pages/` that holds the page body: make a new one there, in HTML, and put its name in that line. Where the two languages differ, write `{% if lang == "zh" %}中文{% else %}English{% endif %}` in it.
 
 | Path | What it is |
 | --- | --- |
