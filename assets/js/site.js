@@ -17,6 +17,14 @@
     Array.prototype.forEach.call(document.querySelectorAll(selector), work);
   };
 
+  /* Runs work after a click anywhere on the page. Safari on an iPhone or
+     iPad reports a tap on plain text or an empty spot only as a pointer
+     event. */
+  var onClickAnywhere = function (work) {
+    document.addEventListener("click", work);
+    document.addEventListener("pointerup", work);
+  };
+
   /* Menu button on narrow screens. */
   each(".nav", function (nav) {
     var burger = nav.querySelector(".nav-burger");
@@ -33,7 +41,7 @@
     });
     /* A click elsewhere closes the menu, and so does one on the language or
        theme button, whose menu opens instead. */
-    document.addEventListener("click", function (event) {
+    onClickAnywhere(function (event) {
       if (!nav.contains(event.target) || event.target.closest(".pick")) setOpen(false);
     });
     /* Escape closes the menu; from inside it, focus goes back to the button. */
@@ -199,7 +207,7 @@
     toggle.addEventListener("click", function () {
       setOpen(menu.hidden);
     });
-    document.addEventListener("click", function (event) {
+    onClickAnywhere(function (event) {
       if (!pick.contains(event.target)) setOpen(false);
     });
     document.addEventListener("keydown", function (event) {
@@ -261,11 +269,13 @@
           if (choice === "auto") localStorage.removeItem("lang");
           else localStorage.setItem("lang", choice);
         } catch (e) {}
-        var focused = item.menu.contains(document.activeElement);
+        /* After a choice from the keyboard (detail 0), the focus goes to the
+           button that shows now, which can be the other language's. After
+           the mouse it does not, so that the space bar scrolls the page. */
+        var byKeyboard = event.detail === 0 && item.menu.contains(document.activeElement);
         item.close();
         useLang(choice);
-        /* The button that shows now, which can be the other language's. */
-        if (focused) document.querySelector('[data-only="' + root.getAttribute("data-lang") + '"] .lang').focus();
+        if (byKeyboard) document.querySelector('[data-only="' + root.getAttribute("data-lang") + '"] .lang').focus();
       });
     });
     /* Follow the latest choice on a page restored by Back or Forward, and in
@@ -276,7 +286,7 @@
     window.addEventListener("storage", function (event) {
       if (event.key === "lang" || event.key === null) readLang();
     });
-    readLang();
+    useLang(root.getAttribute("data-lang-chosen"));
   }
 
   /* Dark or light mode. Until a visitor chooses, the page follows their

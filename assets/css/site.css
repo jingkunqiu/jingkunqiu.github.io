@@ -966,10 +966,13 @@ html:not(.js) .nav-panel .k,
   border-top: 1px solid var(--line-soft);
 }
 
+/* overflow-anchor: the two languages share the photo, and a browser that held
+   on to it when the language changes would scroll the page. */
 .shot {
   margin-top: 72px;
   border: 1px solid var(--line-soft);
   background: var(--panel);
+  overflow-anchor: none;
 }
 
 .shot img {
