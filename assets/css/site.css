@@ -1293,6 +1293,11 @@ p.fn-row:hover {
   word-break: keep-all;
 }
 
+/* Words that stay together on one line, also at a hyphen. */
+.nowrap {
+  white-space: nowrap;
+}
+
 /* Your own name in a list of authors. */
 .me {
   color: var(--ink);

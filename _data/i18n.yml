@@ -229,5 +229,6 @@ nl:
   not_found_after: "."
   # Small print at the bottom left of every page, only in this language. Take
   # it out once a person has checked the translation. The &nbsp; keeps "niet"
-  # (not) on one line with "nagekeken" (checked).
-  translation_note: "Nederlandse vertaling door Claude Opus 5.6, niet&nbsp;nagekeken door een mens, enkel ter informatie."
+  # (not) on one line with "nagekeken" (checked), and the span does the same
+  # for "via e-mail" (by e-mail).
+  translation_note: "Nederlandse vertaling door Claude Opus 5.6, niet&nbsp;nagekeken door een mens, enkel ter informatie. Taalfout opgemerkt? Verbeteringen zijn welkom <span class='nowrap'>via e-mail</span>."
