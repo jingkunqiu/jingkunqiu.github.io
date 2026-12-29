@@ -1,10 +1,13 @@
 {%- comment %}
   The Awards page, in one language. Content comes from _data/awards.yml.
   aria-label: the link on the name of a society also names the award, for
-  people who hear the links one by one.
+  people who hear the links one by one. It is marked as English when neither
+  name has a translation.
 {% endcomment -%}
 {%- assign L = site.data.i18n[lang] | default: site.data.i18n.en -%}
 {%- assign awards = site.data.awards -%}
+{%- assign org_own = "org_" | append: lang -%}
+{%- assign title_own = "title_" | append: lang -%}
 {%- include lead-index.html items=awards -%}
 {%- assign lead = nil -%}{%- if lead_index >= 0 -%}{%- assign lead = awards[lead_index] -%}{%- endif -%}
 {%- assign i = 1 -%}
@@ -25,7 +28,7 @@
         <div class="chips"><div class="chip solid">{% include tr.html item=lead key="year" en=false %}</div></div>
       </div>
       <h2 class="feat-title">{% include tr.html item=lead key="title" en=true %}</h2>
-      <p class="feat-by">{% if lead.url %}<a href="{{ lead.url | escape }}" aria-label="{% include tr.html item=lead key="org" en=false %}{{ L.label_sep }}{% include tr.html item=lead key="title" en=false %}">{% include tr.html item=lead key="org" en=true %}</a>{% else %}{% include tr.html item=lead key="org" en=true %}{% endif %}</p>
+      <p class="feat-by">{% if lead.url %}<a href="{% include tr.html item=lead key="url" en=false %}"{% if lang != "en" and lead[org_own] == nil and lead[title_own] == nil %} lang="en"{% endif %} aria-label="{% include tr.html item=lead key="org" en=false %}{{ L.label_sep }}{% include tr.html item=lead key="title" en=false %}">{% include tr.html item=lead key="org" en=true %}</a>{% else %}{% include tr.html item=lead key="org" en=true %}{% endif %}</p>
     </div>
   </li>
   {%- endif %}
@@ -37,7 +40,7 @@
     <div class="row-when">{% include icon.html name=icon_name %}<span class="row-date">{% include tr.html item=item key="year" en=false %}</span></div>
     <div class="row-body">
       <h2 class="row-title">{% include tr.html item=item key="title" en=true %}</h2>
-      <p class="row-sub">{% if item.url %}<a href="{{ item.url | escape }}" aria-label="{% include tr.html item=item key="org" en=false %}{{ L.label_sep }}{% include tr.html item=item key="title" en=false %}">{% include tr.html item=item key="org" en=true %}</a>{% else %}{% include tr.html item=item key="org" en=true %}{% endif %}</p>
+      <p class="row-sub">{% if item.url %}<a href="{% include tr.html item=item key="url" en=false %}"{% if lang != "en" and item[org_own] == nil and item[title_own] == nil %} lang="en"{% endif %} aria-label="{% include tr.html item=item key="org" en=false %}{{ L.label_sep }}{% include tr.html item=item key="title" en=false %}">{% include tr.html item=item key="org" en=true %}</a>{% else %}{% include tr.html item=item key="org" en=true %}{% endif %}</p>
     </div>
   </li>
   {%- endunless %}

@@ -7,6 +7,8 @@
     md    true when the field may contain Markdown links
     en    false to leave English text in a part in another language unmarked
           (by default it is marked lang="en")
+  The title of a Markdown page, which Jekyll takes from its heading, is escaped
+  already, hence escape_once.
   Usage: {% include tr.html item=award key="title" en=true %}
 {%- endcomment -%}
 {%- assign tr_key = include.key -%}
@@ -20,7 +22,7 @@
 {%- if include.md -%}
   {%- assign tr_out = tr_value | markdownify | remove: "<p>" | remove: "</p>" | strip -%}
 {%- else -%}
-  {%- assign tr_out = tr_value | escape -%}
+  {%- assign tr_out = tr_value | escape_once -%}
 {%- endif -%}
 {%- if tr_fallback and include.en != false -%}
 <span lang="en">{{ tr_out }}</span>

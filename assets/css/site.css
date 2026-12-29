@@ -234,7 +234,8 @@ h2 {
 :root[data-lang="zh"] [data-only]:not([data-only="zh"]),
 :root[data-lang="nl"] [data-only]:not([data-only="nl"]),
 :root:not([data-lang]) :not(main):not(figcaption) > [data-only]:not([data-only="en"]),
-:root[data-lang] .lang-link {
+:root[data-lang] .lang-link,
+:root[data-lang] .note-apart {
   display: none;
 }
 
@@ -1637,6 +1638,13 @@ main[lang] pre {
     display: contents;
   }
 
+  /* "sept. 2021 – juni 2026", longer than in the other languages, wraps where
+     it has no room. */
+  .row-when:lang(nl) {
+    white-space: normal;
+    text-wrap: balance;
+  }
+
   .row-when .pxg {
     position: absolute;
     top: calc(1rem + 4px);
@@ -1772,12 +1780,6 @@ main[lang] pre {
   .nav-burger {
     --reach: -5px -4px;
   }
-
-  /* "sept. 2021 – juni 2026", longer than in the other languages. */
-  .row-when:lang(nl) {
-    white-space: normal;
-    text-wrap: balance;
-  }
 }
 
 /* Narrower still, as when a phone's browser enlarges the page to 150% or
@@ -1811,12 +1813,15 @@ main[lang] pre {
   .wm-name,
   .row-when,
   .tabs > *,
+  .list-aside,
+  .chip,
   .email-show:lang(nl) {
     white-space: normal;
   }
 
   .tabs button {
     --reach: -3px 0;
+    text-align: left; /* where a long label wraps */
   }
 
   /* The name is there at once: typed out letter by letter, it would wrap all
@@ -1872,6 +1877,11 @@ main[lang] pre {
   .filters,
   .more {
     display: none !important;
+  }
+
+  /* The footer stays off the paper, but its note about a translation does not. */
+  :root[data-lang] .note-apart {
+    display: block;
   }
 
   .stag,

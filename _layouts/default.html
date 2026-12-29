@@ -25,7 +25,7 @@
   <title
     {%- for language in site.data.i18n %}
     {%- assign lang = language[0] %} data-{{ lang }}="{% unless page.ref == "about" %}{% include tr.html item=page key="title" en=false %} / {% endunless %}{% include tr.html item=site key="title" en=false %}"
-    {%- endfor %}>{{ title_en | escape }}</title>
+    {%- endfor %}>{{ title_en | escape_once }}</title>
   <script>
     (function (d) {
       d.classList.add("js");
@@ -112,7 +112,7 @@
   {%- for language in site.data.i18n %}{% unless language[0] == "en" %}
   <meta property="og:locale:alternate" content="{{ language[1].og_locale }}">
   {%- endunless %}{% endfor %}
-  <meta property="og:title" content="{{ title_en | escape }}">
+  <meta property="og:title" content="{{ title_en | escape_once }}">
   <meta property="og:description" content="{{ description | strip | escape }}">
   {%- unless page.ref == "notfound" %}
   <meta property="og:url" content="{{ page.url | absolute_url }}">

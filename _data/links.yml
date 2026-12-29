@@ -1,6 +1,7 @@
 # Links listed under "Elsewhere" in the footer. Search engines and screen
 # readers are told that they lead to pages about you; "own: false" says that
-# one does not.
+# one does not. url_nl is the address for the Dutch pages, if it is another
+# one, and url_zh the one for the Chinese.
 
 - label: "Google Scholar"
   url: "https://scholar.google.com/citations?user=5B0mXiQAAAAJ"

@@ -9,7 +9,8 @@
 #   year      shown in the date column
 #   title     name of the award
 #   org       awarding body
-#   url       (optional) link for the awarding body
+#   url       (optional) link for the awarding body; url_zh and url_nl for its
+#             Chinese and Dutch pages
 #   icon      (optional) pixel icon from _dev/icons.txt; "medal" if left out
 #   featured  (optional) true for the one award shown large at the top
 
@@ -44,7 +45,7 @@
   year_nl: "2020 en 2025"
   title: "National Scholarship"
   title_zh: "国家奖学金"
-  title_nl: "Nationale beurs"
+  title_nl: "Nationale excellentiebeurs"
   org: "Ministry of Education of the People’s Republic of China"
   org_zh: "中华人民共和国教育部"
   org_nl: "Ministerie van Onderwijs van de Volksrepubliek China"

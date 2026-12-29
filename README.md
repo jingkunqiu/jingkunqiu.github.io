@@ -35,14 +35,14 @@ All languages come from the same files. A field whose name ends in `_zh` is the 
 - year: "2025"
   title: "National Scholarship"
   title_zh: "国家奖学金"
-  title_nl: "Nationale beurs"
+  title_nl: "Nationale excellentiebeurs"
 ```
 
 Every page has one address and holds all languages. In English it shows `title`, in Chinese `title_zh` and in Dutch `title_nl`. When an entry has no such field, that version shows the English text, which is what you want for the titles of papers and talks.
 
 Visitors see the first language of their browser that the site has, or English if it has none of them. The 文A button in the top bar stands for this; its menu offers Chinese (中文), English (Eng) and Dutch (Ned), and a choice is kept in the visitor's browser and applies to every page. An address therefore never decides the language. The first script in `_layouts/default.html` picks the language, and the button switches it in place, without loading another page. Without JavaScript, a page shows its content in every language, one below the other.
 
-The Dutch, in the usage of Belgium, is a machine translation that no person has checked, and the small print at the bottom left of the Dutch pages says so (`translation_note` in `_data/i18n.yml`; take the line out once somebody has checked the translation). When you change an English text, change its `_nl` field too, or delete it, so that the Dutch version shows the new English text rather than an old translation.
+The Dutch, in the usage of Belgium, is a machine translation that no person has checked, and the small print at the bottom left of the Dutch pages says so (`translation_note` in `_data/i18n.yml`; take the line out once somebody has checked the translation). When you change an English text, change its `_nl` field too, or delete it, so that the Dutch version shows the new English text rather than an old translation. In `_data/i18n.yml`, where each language has a block of its own, keep every line in every block: a line that is missing there leaves an empty place on the page, not the English word.
 
 Search engines and link previews see one page: its title in English, and its description in English followed by the Chinese.
 
@@ -84,7 +84,13 @@ The five pages, in every language, are meant to meet level AA of [WCAG 2.2](http
 
 The site is plain Jekyll, built by GitHub Pages with its default plugins and no theme. Any Markdown file you add to the repository becomes a page of the site, with the same text in every language. (If that text is in Chinese or Dutch, write `lang: zh` or `lang: nl` between two `---` lines at its top.) To add a page in all languages with its own place in the top bar, copy `publications.html`, give it a new `ref:` and its own titles and descriptions, and add that `ref` to `_data/nav.yml`, with a shortcut letter that no other link uses. The last line of the file names the file in `_includes/pages/` that holds the page body: make a new one there, in HTML, and put its name in that line. Where the languages differ, write `{% if lang == "zh" %}中文{% elsif lang == "nl" %}Nederlands{% else %}English{% endif %}` in it.
 
-To add a language, copy a block of `_data/i18n.yml` and translate it, draw its icon (`lang-` and its two letters) in `_dev/icons.txt`, add its two letters to the list in `_includes/nav.html` (search for `zh,en,nl`) and to the two in `assets/css/site.css` (search for `data-lang="nl"` and `data-lang-chosen="nl"`), and give the other files fields that end in `_` and those letters.
+To add a language, such as French (`fr`), go in this order, because the site has the language as soon as its block is in `_data/i18n.yml`:
+
+1. In `assets/css/site.css`, copy the line that begins with `:root[data-lang="nl"]` and the one that begins with `:root[data-lang-chosen="nl"]`. In the copies, change every `"nl"`, with its quotes, to `"fr"`; the letters nl in the word `data-only` stay. (Without these lines, visitors in that language see the page in all languages at once.)
+2. Draw its icon, `lang-fr`, in `_dev/icons.txt` and run `python3 _dev/build_icons.py`, as under Icons. (Without it, the button shows a dot.)
+3. Give the other files fields that end in `_fr`. Where there is none, the English text shows.
+4. In `_data/i18n.yml`, copy the whole block `nl:`, write `fr:` in place of its first line and translate the rest, `html_lang` and `og_locale` included.
+5. In `_includes/nav.html`, add `fr` to the list `zh,en,nl`.
 
 | Path | What it is |
 | --- | --- |

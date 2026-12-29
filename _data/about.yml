@@ -91,7 +91,7 @@ emails:
   - address: "jkqiu@stu.pku.edu.cn"
     note: "Valid until Mar 2027"
     note_zh: "有效期至2027年3月"
-    note_nl: "Geldig tot maart 2027"
+    note_nl: "Tot en met maart 2027"
 
   - address: "jkqiu@stu.xmu.edu.cn"
     note: "Permanent"

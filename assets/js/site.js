@@ -232,6 +232,9 @@
     toggle.addEventListener("click", function () {
       setOpen(menu.hidden);
     });
+    menu.addEventListener("click", function (event) {
+      if (byPointer(event)) lastChoice = event;
+    });
     onClickAnywhere(function (event) {
       if (!pick.contains(event.target)) setOpen(false);
     });
@@ -258,6 +261,16 @@
     });
     return { toggle: toggle, menu: menu, close: close };
   };
+  /* A choice closes its menu, and the second click of a double click would go
+     to what was under it: the name, which leads to the home page, or a filter
+     tab. So, just after a choice, a click in the same place does nothing. */
+  var lastChoice = null;
+  document.addEventListener("click", function (event) {
+    if (lastChoice && event.timeStamp - lastChoice.timeStamp < 500 && Math.abs(event.pageX - lastChoice.pageX) < 24 && Math.abs(event.pageY - lastChoice.pageY) < 24) {
+      event.preventDefault();
+      event.stopPropagation();
+    } else lastChoice = null;
+  }, true);
   var pickMenus = function (selector) {
     return Array.prototype.map.call(document.querySelectorAll(selector), pickMenu);
   };
@@ -294,6 +307,11 @@
         part.classList.remove("stag");
       });
       if (main) main.style.minHeight = "";
+      /* Firefox tells a screen reader the language of the photo's description
+         only when the photo is put in the page. */
+      each(".shot img", function (photo) {
+        photo.replaceWith(photo);
+      });
     };
 
     var readLang = function () {

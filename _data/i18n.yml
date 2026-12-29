@@ -1,6 +1,9 @@
 # Words that appear around the content, in English (en), Chinese (zh) and
 # Dutch (nl, in the usage of Belgium). Every page of the site holds all of
 # them and shows one.
+# Keep every line in every block: one that is missing leaves an empty place on
+# the page, not the English word. (Only "months" and "translation_note" are in
+# nl alone.)
 
 en:
   # The language's tag for browsers and screen readers, and, with the country,
@@ -156,6 +159,8 @@ zh:
   not_found_after: "。"
 
 nl:
+  # &shy; marks where a long word may break, with a hyphen, on a very narrow
+  # screen.
   html_lang: "nl"
   og_locale: "nl_BE"
   date: "%-d MONTH %Y"
@@ -181,7 +186,7 @@ nl:
   keys_off_short: "Uitschakelen"
   keys_off: "Sneltoetsen met letters uitschakelen"
   keys_on: "Sneltoetsen met letters inschakelen"
-  research_interests: "Onderzoeksinteresses"
+  research_interests: "Onderzoeks&shy;interesses"
   email: "E-mail"
   present: "heden"
   all: "Alle"
@@ -192,7 +197,7 @@ nl:
     awards: "prijzen en beurzen"
     presentations: "presentaties"
   types:
-    journal: "Tijdschriftartikels"
+    journal: "Tijdschrift&shy;artikels"
     preprint: "Preprints"
     invited: "Op uitnodiging"
     contributed: "Ingezonden"
@@ -200,7 +205,7 @@ nl:
     poster: "Posters"
     other: "Andere"
   type:
-    journal: "Tijdschriftartikel"
+    journal: "Tijdschrift&shy;artikel"
     preprint: "Preprint"
     invited: "Op uitnodiging"
     contributed: "Ingezonden"
@@ -223,5 +228,6 @@ nl:
   not_found_link: "startpagina"
   not_found_after: "."
   # Small print at the bottom left of every page, only in this language. Take
-  # it out once a person has checked the translation.
-  translation_note: "Nederlandse vertaling door Claude Opus 5.6, niet door een mens nagekeken. Enkel ter informatie."
+  # it out once a person has checked the translation. The &nbsp; keeps "niet"
+  # (not) on one line with "nagekeken" (checked).
+  translation_note: "Nederlandse vertaling door Claude Opus 5.6, niet&nbsp;nagekeken door een mens, enkel ter informatie."

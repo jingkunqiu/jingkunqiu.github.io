@@ -7,11 +7,15 @@
 # shows the English text (talk titles and session names usually stay in
 # English, and in Dutch also the names of conferences).
 #
-#   date      shown in the date column
+#   date      shown in the date column; date_nl has the day first and the
+#             month as in the list "months" of _data/i18n.yml, for example
+#             "7–11 dec. 2026"
 #   event     name of the conference
 #   url       (optional) link for the conference, or for the talk's own page
-#             in the conference programme; url_zh for its Chinese page
-#   location  city and country
+#             in the conference programme; url_zh for its Chinese page and
+#             url_nl for its Dutch one
+#   location  city and country; write location_nl even where it is the same,
+#             as in "Wuhan, China", or screen readers say it in English
 #   session   session name
 #   title     title of the talk
 #   type      (optional) the filter tab it goes under: invited, contributed,
@@ -63,6 +67,7 @@
   url: "https://jcsds2026.scimeeting.cn/en/web/index/31392"
   location: "Guiyang, China"
   location_zh: "中国贵阳"
+  location_nl: "Guiyang, China"
   session: "Young Researchers Workshop, Flash Talk"
   session_zh: "青年学者工作坊，快速演讲"
   title: "Asymptotics of Higher Criticism via Gaussian Approximation"
@@ -89,6 +94,7 @@
   url_zh: "https://www.jconf-sds.com/cn/web/index/25705"
   location: "Hangzhou, China"
   location_zh: "中国杭州"
+  location_nl: "Hangzhou, China"
   session: "Invited Session IS095: Advanced Statistical Methods in Geophysics"
   title: "Effects of Spatial Dependence and Non-Gaussianity on Errors-in-Variables Regression Models"
 
@@ -100,6 +106,7 @@
   url: "https://jcsds2024.scimeeting.cn"
   location: "Kunming, China"
   location_zh: "中国昆明"
+  location_nl: "Kunming, China"
   session: "Contributed Session CS03: High-Dimensional Statistical Inference"
   title: "Beyond Detection Boundary: Minimax Deficiency for Two-Sample Mean Tests in High Dimensions"
 
@@ -111,6 +118,7 @@
   url: "https://conferences.koushare.com/2024IMS"
   location: "Yinchuan, China"
   location_zh: "中国银川"
+  location_nl: "Yinchuan, China"
   session: "Contributed Session CS015: High Dimensional Statistical Inference"
   title: "Beyond Detection Boundary: Minimax Deficiency for Two-Sample Mean Tests in High Dimensions"
 
@@ -122,5 +130,6 @@
   url: "https://icsa.zuel.edu.cn"
   location: "Wuhan, China"
   location_zh: "中国武汉"
+  location_nl: "Wuhan, China"
   session: "Invited Session 24CHI37: High-Dimensional Data Analysis and Variable Selection"
   title: "Self-Normalized Cramér Type Moderate Deviation Theorem for Gaussian Approximation"

@@ -4,7 +4,8 @@
 # without "key" has no shortcut).
 # "ref" names the page to link to, by the "ref" at the top of its file.
 # Layout note: the top bar is laid out for four links and has room for one
-# more with a short label.
+# more with a short label: in Dutch, whose labels are the longest, at most
+# about ten letters.
 
 - key: "P"
   ref: "publications"
