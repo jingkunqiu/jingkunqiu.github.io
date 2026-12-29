@@ -24,7 +24,7 @@ intro:
   title_nl: "Hallo! Ik ben Jingkun Qiu."
   text: "I am a Postdoc at [KU Leuven](https://www.kuleuven.be/wieiswie/en/person/00187394) under the supervision of Professor [Ingrid Van Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)."
   text_zh: "目前在[鲁汶大学](https://www.kuleuven.be/wieiswie/en/person/00187394)从事博士后研究，合作导师为 [Ingrid&nbsp;Van&nbsp;Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)&nbsp;教授。"
-  text_nl: "Ik ben postdoc aan de [KU Leuven](https://www.kuleuven.be/wieiswie/nl/person/00187394), onder supervisie van professor [Ingrid Van Keilegom](https://www.kuleuven.be/wieiswie/nl/person/00062045)."
+  text_nl: "Ik werk als postdoc aan de [KU Leuven](https://www.kuleuven.be/wieiswie/nl/person/00187394), onder supervisie van professor [Ingrid&nbsp;Van&nbsp;Keilegom](https://www.kuleuven.be/wieiswie/nl/person/00062045)."
 
 # Newest first. Leave out "end" for a position you still hold.
 experience:
@@ -37,7 +37,7 @@ experience:
     title_nl: "Postdoc aan de [KU Leuven](https://www.kuleuven.be/wieiswie/nl/person/00187394)"
     text: "Under the supervision of Professor [Ingrid Van Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)"
     text_zh: "合作导师：[Ingrid&nbsp;Van&nbsp;Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)&nbsp;教授"
-    text_nl: "Onder supervisie van professor [Ingrid Van Keilegom](https://www.kuleuven.be/wieiswie/nl/person/00062045)"
+    text_nl: "Supervisor: professor [Ingrid&nbsp;Van&nbsp;Keilegom](https://www.kuleuven.be/wieiswie/nl/person/00062045)"
 
   - start: "Sep 2021"
     start_zh: "2021.09"
@@ -48,10 +48,10 @@ experience:
     icon: "cap"
     title: "Ph.D. in Statistics at [Peking University](https://www.gsm.pku.edu.cn/statistic/)"
     title_zh: "[北京大学](https://www.gsm.pku.edu.cn/statistic/)统计学博士"
-    title_nl: "Doctor in de statistiek, [Universiteit van Peking](https://www.gsm.pku.edu.cn/statistic/)"
+    title_nl: "Doctoraat in de statistiek aan de [Universiteit van Peking](https://www.gsm.pku.edu.cn/statistic/)"
     text: "Under the supervision of Professor [Song Xi Chen](https://www.songxichen.com)"
     text_zh: "导师：[陈松蹊](https://www.songxichen.com)教授"
-    text_nl: "Promotor: professor [Song Xi Chen](https://www.songxichen.com)"
+    text_nl: "Promotor: professor [Song&nbsp;Xi&nbsp;Chen](https://www.songxichen.com)"
 
   - start: "Sep 2017"
     start_zh: "2017.09"
@@ -62,7 +62,7 @@ experience:
     icon: "book"
     title: "B.Sc. in Statistics at [Xiamen University](https://stats.xmu.edu.cn/)"
     title_zh: "[厦门大学](https://stats.xmu.edu.cn/)统计学学士"
-    title_nl: "Bachelor in de statistiek, [Universiteit van Xiamen](https://stats.xmu.edu.cn/)"
+    title_nl: "Bachelor in de statistiek aan de [Universiteit van Xiamen](https://stats.xmu.edu.cn/)"
 
 interests:
   - title: "Limit theorems"

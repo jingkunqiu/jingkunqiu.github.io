@@ -1753,6 +1753,14 @@ main[lang] pre {
   }
 }
 
+/* The hint about the letter keys and its button are longest in Dutch: here
+   the button moves under the text. */
+@media (max-width: 20em) { /* 320px */
+  .list-aside.keys-hint:lang(nl) {
+    flex-wrap: wrap;
+  }
+}
+
 /* Screens of 300 px and less, such as a folded phone at 280 px: smaller
    gaps, so that the top bar still fits. */
 @media (max-width: 18.75em) { /* 300px */

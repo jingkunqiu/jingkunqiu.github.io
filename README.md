@@ -35,7 +35,7 @@ All languages come from the same files. A field whose name ends in `_zh` is the 
 - year: "2025"
   title: "National Scholarship"
   title_zh: "国家奖学金"
-  title_nl: "Nationale studiebeurs"
+  title_nl: "Nationale beurs"
 ```
 
 Every page has one address and holds all languages. In English it shows `title`, in Chinese `title_zh` and in Dutch `title_nl`. When an entry has no such field, that version shows the English text, which is what you want for the titles of papers and talks.

@@ -37,7 +37,7 @@
   venue: "Bernoulli"
   details: "accepted"
   details_zh: "已接收"
-  details_nl: "aanvaard"
+  details_nl: "aanvaard voor publicatie"
   url: "https://www.e-publications.org/ims/submission/BEJ/user/submissionFile/72933?confirm=64346242"
   long_version: "/assets/files/qiu-chen-shao-multivariate-mdt-long-version.pdf"
   featured: true
@@ -49,7 +49,7 @@
   venue: "Journal of the American Statistical Association"
   details: "published online"
   details_zh: "在线发表"
-  details_nl: "online verschenen"
+  details_nl: "online gepubliceerd"
   url: "https://doi.org/10.1080/01621459.2026.2692074"
 
 - date: "2026-05-07"
