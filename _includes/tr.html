@@ -1,29 +1,28 @@
 {%- comment -%}
   Prints one field of a data entry in the language "lang", which the layout
-  and _includes/both.html set. In Chinese it prints <key>_zh when the entry
-  has one, else <key>.
+  and _includes/languages.html set: <key>_zh in Chinese and <key>_nl in Dutch when
+  the entry has it, else <key>, which is in English.
     item  the entry, e.g. one award
     key   the field, e.g. "title"
     md    true when the field may contain Markdown links
-    en    false to leave an English fallback in a Chinese part unmarked
+    en    false to leave English text in a part in another language unmarked
           (by default it is marked lang="en")
   Usage: {% include tr.html item=award key="title" en=true %}
 {%- endcomment -%}
 {%- assign tr_key = include.key -%}
-{%- assign tr_key_zh = tr_key | append: "_zh" -%}
-{%- assign tr_value = include.item[tr_key] -%}
-{%- assign tr_fallback = true -%}
-{%- assign tr_zh = include.item[tr_key_zh] | default: "" | strip -%}
-{%- if lang == "zh" and tr_zh != "" -%}
-  {%- assign tr_value = tr_zh -%}
-  {%- assign tr_fallback = false -%}
+{%- assign tr_key_own = tr_key | append: "_" | append: lang -%}
+{%- assign tr_value = include.item[tr_key_own] | default: "" | strip -%}
+{%- assign tr_fallback = false -%}
+{%- if tr_value == "" -%}
+  {%- assign tr_value = include.item[tr_key] -%}
+  {%- if lang != "en" -%}{%- assign tr_fallback = true -%}{%- endif -%}
 {%- endif -%}
 {%- if include.md -%}
   {%- assign tr_out = tr_value | markdownify | remove: "<p>" | remove: "</p>" | strip -%}
 {%- else -%}
   {%- assign tr_out = tr_value | escape -%}
 {%- endif -%}
-{%- if lang == "zh" and tr_fallback and include.en != false -%}
+{%- if tr_fallback and include.en != false -%}
 <span lang="en">{{ tr_out }}</span>
 {%- else -%}
 {{ tr_out }}

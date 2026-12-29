@@ -1,7 +1,7 @@
 {%- comment -%}
   Prints the date of a paper in the language "lang", from its "date" field
-  written YYYY-MM-DD: "Jun 23, 2026" in English and "2026年6月23日" in
-  Chinese. A paper with only a "year" shows the year.
+  written YYYY-MM-DD (see date.html). A paper with only a "year" shows the
+  year.
   Usage: {% include pub-date.html pub=item %}
 {%- endcomment -%}
 {%- assign pd_date = include.pub.date | default: "" | strip -%}

@@ -2,9 +2,10 @@
 #
 # Keep the double quotes around every value: they make punctuation such as
 # ":" safe; inside a value, write \" for a double quote and \\ for a
-# backslash. A field ending in _zh is shown in Chinese instead of the
-# field before it; without one, the Chinese version shows the English text
-# (talk titles and session names usually stay in English).
+# backslash. A field ending in _zh is shown in Chinese, and one ending in
+# _nl in Dutch, instead of the field before it; without one, that version
+# shows the English text (talk titles and session names usually stay in
+# English, and in Dutch also the names of conferences).
 #
 #   date      shown in the date column
 #   event     name of the conference
@@ -15,8 +16,8 @@
 #   title     title of the talk
 #   type      (optional) the filter tab it goes under: invited, contributed,
 #             workshop or poster, one per talk. A new type also needs its tab
-#             name in _data/i18n.yml, under types: and type:, in both en: and
-#             zh:. Without a type, a session with "Invited" in its name counts
+#             name in _data/i18n.yml, under types: and type:, in en:, zh: and
+#             nl:. Without a type, a session with "Invited" in its name counts
 #             as invited and one with "Contributed" as contributed. The type
 #             also sets the icon: a microphone for invited talks, a book for
 #             workshops, a poster sheet for posters and a screen for the rest.
@@ -29,11 +30,13 @@
 
 - date: "Dec 7–11, 2026"
   date_zh: "2026年12月7–11日"
+  date_nl: "7–11 dec. 2026"
   event: "American Geophysical Union (AGU) Annual Meeting"
   event_zh: "美国地球物理联合会（AGU）年会"
   url: "https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2079984"
   location: "San Francisco, USA"
   location_zh: "美国旧金山"
+  location_nl: "San Francisco, VS"
   session: "Poster Session GC31K: Advancing Climate Attribution Science: Extreme Events, Associated Impacts, and Applications for Climate Justice I"
   title: "Valid Confidence Intervals for Detection and Attribution in Climate Change Studies"
   type: "poster"
@@ -42,16 +45,19 @@
 
 - date: "Aug 1–6, 2026"
   date_zh: "2026年8月1–6日"
+  date_nl: "1–6 aug. 2026"
   event: "Joint Statistical Meetings"
   event_zh: "联合统计会议（JSM）"
   url: "https://ww2.amstat.org/meetings/jsm/2026/index.cfm"
   location: "Boston, USA"
   location_zh: "美国波士顿"
+  location_nl: "Boston, VS"
   session: "Contributed Session: Advances in High-Dimensional Hypothesis Testing and Debiased Inference"
   title: "Optimally Adaptive Test for High Dimensional Hypotheses via Minimax Deficiency"
 
 - date: "Jul 8–10, 2026"
   date_zh: "2026年7月8–10日"
+  date_nl: "8–10 juli 2026"
   event: "Joint Conference on Statistics and Data Science in China"
   event_zh: "全国统计与数据科学联合会议"
   url: "https://jcsds2026.scimeeting.cn/en/web/index/31392"
@@ -64,16 +70,19 @@
 
 - date: "Aug 2–7, 2025"
   date_zh: "2025年8月2–7日"
+  date_nl: "2–7 aug. 2025"
   event: "Joint Statistical Meetings"
   event_zh: "联合统计会议（JSM）"
   url: "https://ww2.amstat.org/meetings/jsm/2025/index.cfm"
   location: "Nashville, USA"
   location_zh: "美国纳什维尔"
+  location_nl: "Nashville, VS"
   session: "Contributed Session: Advances in Statistical Inference"
   title: "Optimally Adaptive Test for High Dimensional Hypotheses via Minimax Deficiency"
 
 - date: "Jul 11–13, 2025"
   date_zh: "2025年7月11–13日"
+  date_nl: "11–13 juli 2025"
   event: "Joint Conference on Statistics and Data Science in China"
   event_zh: "全国统计与数据科学联合会议"
   url: "https://www.jconf-sds.com/en/web/index/25705"
@@ -85,6 +94,7 @@
 
 - date: "Jul 12–14, 2024"
   date_zh: "2024年7月12–14日"
+  date_nl: "12–14 juli 2024"
   event: "Joint Conference on Statistics and Data Science in China"
   event_zh: "全国统计与数据科学联合会议"
   url: "https://jcsds2024.scimeeting.cn"
@@ -95,6 +105,7 @@
 
 - date: "Jul 6–8, 2024"
   date_zh: "2024年7月6–8日"
+  date_nl: "6–8 juli 2024"
   event: "Institute of Mathematical Statistics (IMS) China Meeting"
   event_zh: "国际数理统计学会中国分会（IMS China）统计与概率国际会议"
   url: "https://conferences.koushare.com/2024IMS"
@@ -105,6 +116,7 @@
 
 - date: "Jun 28–30, 2024"
   date_zh: "2024年6月28–30日"
+  date_nl: "28–30 juni 2024"
   event: "International Chinese Statistical Association (ICSA) China Conference"
   event_zh: "泛华统计协会（ICSA）中国会议"
   url: "https://icsa.zuel.edu.cn"

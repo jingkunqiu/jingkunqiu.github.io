@@ -10,7 +10,7 @@
   {%- if forloop.index > 1 -%}{%- if forloop.last -%}{{ kh_L.keys_or }}{%- else -%}{{ kh_L.keys_sep }}{%- endif -%}{%- endif -%}
   {{- kh_key | escape -}}
 {%- endfor -%}
-</span>{{ kh_L.keys_after }}</span> <button type="button" class="keys-switch" data-keys-toggle><span class="if-keys-on">{{ kh_L.keys_turn_off }}<span class="unseen">{{ kh_L.keys_name }}</span></span><span class="if-keys-off">{{ kh_L.keys_turn_on }}{{ kh_L.keys_name }}</span></button></p>
+</span>{{ kh_L.keys_after }}</span> <button type="button" class="keys-switch" data-keys-toggle><span class="if-keys-on"><span aria-hidden="true">{{ kh_L.keys_off_short }}</span><span class="unseen">{{ kh_L.keys_off }}</span></span><span class="if-keys-off">{{ kh_L.keys_on }}</span></button></p>
 {%- endif -%}
 {%- comment -%}
   The hint beside the first heading of the home and 404 pages, "Press P, A,

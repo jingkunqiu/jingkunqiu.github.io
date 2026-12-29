@@ -1,8 +1,11 @@
 {%- comment -%}
-  Prints a date in the language "lang", inside <time>: "Jun 23, 2026" in
-  English and "2026年6月23日" in Chinese. The date can be written YYYY-MM-DD
-  or be a time such as site.time.
+  Prints a date in the language "lang", inside <time>, in the form that
+  _data/i18n.yml gives ("date"): "Jun 23, 2026" in English, "2026年6月23日" in
+  Chinese and "23 juni 2026" in Dutch. The date can be written YYYY-MM-DD or be
+  a time such as site.time.
   Usage: {% include date.html date=site.time %}
 {%- endcomment -%}
-<time datetime="{{ include.date | date: "%Y-%m-%d" }}">{% if lang == "zh" %}{{ include.date | date: "%Y年%-m月%-d日" }}{% else %}{{ include.date | date: "%b %-d, %Y" }}{% endif %}</time>
+{%- assign dt_L = site.data.i18n[lang] | default: site.data.i18n.en -%}
+{%- assign dt_month = include.date | date: "%-m" | minus: 1 -%}
+<time datetime="{{ include.date | date: "%Y-%m-%d" }}">{{ include.date | date: dt_L.date | replace: "MONTH", dt_L.months[dt_month] }}</time>
 {%- comment -%} (This comment sits last so that the include leaves no stray whitespace.) {%- endcomment -%}

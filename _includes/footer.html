@@ -1,8 +1,7 @@
 {%- assign L = site.data.i18n[lang] | default: site.data.i18n.en -%}
-{%- if lang == "zh" %}{% assign foot_name = site.title_zh %}{% else %}{% assign foot_name = site.title %}{% endif -%}
 <footer class="site-footer" lang="{{ L.html_lang }}" data-only="{{ lang }}">
   <div class="footer-bar">
-    <div class="wm">{{ foot_name | escape }}</div>
+    <div class="wm">{% include tr.html item=site key="title" en=false %}</div>
     <div class="footer-col fcol-5">
       <h2 class="fh">{{ L.pages }}</h2>
       <ul role="list">
@@ -16,7 +15,7 @@
       <ul role="list">
         {%- for item in site.data.links %}
         {%- assign item_own = item.own | append: "" %}
-        <li><a href="{{ item.url | escape }}"{% unless item_own == "false" %} rel="me" aria-label="{% include tr.html item=item key="label" en=false %}{{ L.label_sep }}{{ foot_name | escape }}"{% endunless %}>{% include tr.html item=item key="label" %}</a></li>
+        <li><a href="{% include tr.html item=item key="url" en=false %}"{% unless item_own == "false" %} rel="me" aria-label="{% include tr.html item=item key="label" en=false %}{{ L.label_sep }}{% include tr.html item=site key="title" en=false %}"{% endunless %}>{% include tr.html item=item key="label" %}</a></li>
         {%- endfor %}
       </ul>
     </div>
@@ -31,7 +30,10 @@
       {%- comment %} The day GitHub Pages last built the site, that is, of the latest change to main, in UTC (timezone in _config.yml). {% endcomment %}
       <p class="cc">{{ L.updated }}{% include date.html date=site.time %}</p>
       <p class="cc">{{ L.credit }} <a href="https://claude.dev">claude.dev</a></p>
-      <button type="button" class="cc keys-toggle" data-keys-toggle hidden><span class="if-keys-on">{{ L.keys_turn_off }}{{ L.keys_name }}</span><span class="if-keys-off">{{ L.keys_turn_on }}{{ L.keys_name }}</span></button>
+      {%- if L.translation_note %}
+      <p class="cc">{{ L.translation_note }}</p>
+      {%- endif %}
+      <button type="button" class="cc keys-toggle" data-keys-toggle hidden><span class="if-keys-on">{{ L.keys_off }}</span><span class="if-keys-off">{{ L.keys_on }}</span></button>
     </div>
   </div>
 </footer>

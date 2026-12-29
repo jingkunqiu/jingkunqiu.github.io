@@ -1,9 +1,16 @@
-# Words that appear around the content, in English (en) and Chinese (zh).
-# Every page of the site holds both and shows one of them.
+# Words that appear around the content, in English (en), Chinese (zh) and
+# Dutch (nl, in the usage of Belgium). Every page of the site holds all of
+# them and shows one.
 
 en:
+  # The language's tag for browsers and screen readers, and, with the country,
+  # the one for link previews and for the page as a whole.
   html_lang: "en"
   og_locale: "en_US"
+  # Dates that the site writes out itself: %-d is the day, %-m the month as a
+  # number, %b as an English word, %Y the year. MONTH stands for the word in
+  # the list "months".
+  date: "%b %-d, %Y"
   nav_label: "Main"
   home: "home"
   label_sep: ", "
@@ -26,14 +33,15 @@ en:
   theme_dark: "Theme: dark"
   # "Press P, A, T or H to navigate", with the letters from _data/nav.yml,
   # and the button that turns these shortcuts off and on. Beside the hint it
-  # says only "Turn off", elsewhere "Turn off letter-key shortcuts".
+  # shows only the short form; screen readers always read the long one, which
+  # must contain the words of the short one.
   keys_before: "Press "
   keys_sep: ", "
   keys_or: " or "
   keys_after: " to navigate"
-  keys_turn_off: "Turn off"
-  keys_turn_on: "Turn on"
-  keys_name: " letter-key shortcuts"
+  keys_off_short: "Turn off"
+  keys_off: "Turn off letter-key shortcuts"
+  keys_on: "Turn on letter-key shortcuts"
   research_interests: "Research interests"
   email: "Email"
   present: "Present"
@@ -83,6 +91,7 @@ en:
 zh:
   html_lang: "zh-Hans"
   og_locale: "zh_CN"
+  date: "%Y年%-m月%-d日"
   nav_label: "主导航"
   home: "主页"
   label_sep: "，"
@@ -101,9 +110,9 @@ zh:
   keys_sep: "、"
   keys_or: " 或 "
   keys_after: " 切换页面"
-  keys_turn_off: "关闭"
-  keys_turn_on: "开启"
-  keys_name: "字母快捷键"
+  keys_off_short: "关闭"
+  keys_off: "关闭字母快捷键"
+  keys_on: "开启字母快捷键"
   research_interests: "研究方向"
   email: "邮箱"
   present: "至今"
@@ -145,3 +154,74 @@ zh:
   not_found_before: "返回"
   not_found_link: "主页"
   not_found_after: "。"
+
+nl:
+  html_lang: "nl"
+  og_locale: "nl_BE"
+  date: "%-d MONTH %Y"
+  months: ["jan.", "feb.", "mrt.", "apr.", "mei", "juni", "juli", "aug.", "sept.", "okt.", "nov.", "dec."]
+  nav_label: "Hoofdnavigatie"
+  home: "startpagina"
+  label_sep: ", "
+  skip: "Naar de inhoud"
+  menu: "Menu"
+  email_me: "Mail mij"
+  show_email: "Toon e-mailadres"
+  email_nojs: "Schakel JavaScript in om e-mailadressen te zien."
+  lang_auto: "Taal: systeeminstelling"
+  lang_here: "Taal: Nederlands"
+  lang_name: "Nederlands"
+  theme_system: "Thema: systeeminstelling"
+  theme_light: "Thema: licht"
+  theme_dark: "Thema: donker"
+  keys_before: "Druk op "
+  keys_sep: ", "
+  keys_or: " of "
+  keys_after: " om te navigeren"
+  keys_off_short: "Uitschakelen"
+  keys_off: "Lettersneltoetsen uitschakelen"
+  keys_on: "Lettersneltoetsen inschakelen"
+  research_interests: "Onderzoeksinteresses"
+  email: "E-mail"
+  present: "heden"
+  all: "Alle"
+  filter_papers: "Toon publicaties"
+  filter_talks: "Toon presentaties"
+  count:
+    publications: "publicaties"
+    awards: "prijzen en beurzen"
+    presentations: "presentaties"
+  types:
+    journal: "Tijdschriftartikelen"
+    preprint: "Preprints"
+    invited: "Op uitnodiging"
+    contributed: "Ingediend"
+    workshop: "Workshop"
+    poster: "Posters"
+    other: "Andere"
+  type:
+    journal: "Tijdschriftartikel"
+    preprint: "Preprint"
+    invited: "Op uitnodiging"
+    contributed: "Ingediend"
+    workshop: "Workshop"
+    poster: "Poster"
+    other: "Presentatie"
+  poster_pdf: "Poster (pdf)"
+  long_version_pdf: "Uitgebreide versie (pdf)"
+  scholar_more: "Alle publicaties op Google Scholar"
+  pages: "Pagina’s"
+  elsewhere: "Elders"
+  primary_before: "Hoofdadres. De andere staan op de "
+  primary_link: "startpagina"
+  primary_after: "."
+  credit: "Ontwerp deels geïnspireerd door"
+  updated: "Laatst bijgewerkt op "
+  not_found_chip: "Niet gevonden"
+  not_found_title: "Deze pagina bestaat niet."
+  not_found_before: "Ga terug naar de "
+  not_found_link: "startpagina"
+  not_found_after: "."
+  # Small print at the bottom left of every page, only in this language. Take
+  # it out once a person has checked the translation.
+  translation_note: "Nederlandse vertaling door Claude Opus 5.6, niet door een mens nagekeken, enkel ter informatie."

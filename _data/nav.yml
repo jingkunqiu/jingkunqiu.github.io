@@ -10,18 +10,22 @@
   ref: "publications"
   label: "Publications"
   label_zh: "论文"
+  label_nl: "Publicaties"
 
 - key: "A"
   ref: "awards"
   label: "Awards"
   label_zh: "奖励"
+  label_nl: "Prijzen"
 
 - key: "T"
   ref: "presentations"
   label: "Talks"
   label_zh: "报告"
+  label_nl: "Presentaties"
 
 - key: "H"
   ref: "about"
   label: "Home"
   label_zh: "主页"
+  label_nl: "Home"

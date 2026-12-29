@@ -1,7 +1,7 @@
 {%- comment %}
-  The home page, in either language. Content comes from _data/about.yml.
+  The home page, in one language. Content comes from _data/about.yml.
   data-anchor: the id that the section has while its language shows, so that
-  "/#email" works in both (see the layout).
+  "/#email" works in each (see the layout).
 {% endcomment -%}
 {%- assign L = site.data.i18n[lang] | default: site.data.i18n.en -%}
 {%- assign about = site.data.about -%}
@@ -14,9 +14,10 @@
 
 <ul class="list" role="list">
   {%- assign i = i | plus: 1 %}
-  {%- if lang == "zh" and about.intro.chips_zh %}{% assign chips = about.intro.chips_zh %}{% else %}{% assign chips = about.intro.chips %}{% endif %}
+  {%- assign chips_own = "chips_" | append: lang %}
+  {%- assign chips = about.intro[chips_own] | default: about.intro.chips %}
   <li class="feat stag" style="--i:{{ i }}">
-    <div class="feat-tile">{% if lang == "zh" %}{% include icon.html name="chat" %}{% else %}{% include icon.html name="hi" %}{% endif %}</div>
+    <div class="feat-tile">{% if lang == "en" %}{% include icon.html name="hi" %}{% else %}{% include icon.html name="chat" %}{% endif %}</div>
     <div class="feat-body">
       <div class="feat-meta">
         <div class="chips">

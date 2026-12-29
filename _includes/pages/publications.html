@@ -1,4 +1,4 @@
-{%- comment %} The Publications page, in either language. Content comes from _data/publications.yml. {% endcomment -%}
+{%- comment %} The Publications page, in one language. Content comes from _data/publications.yml. {% endcomment -%}
 {%- assign L = site.data.i18n[lang] | default: site.data.i18n.en -%}
 {%- assign pubs = site.data.publications -%}
 {%- include lead-index.html items=pubs -%}

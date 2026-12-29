@@ -2,8 +2,9 @@
 #
 # Keep the double quotes around every value: they make punctuation such as
 # ":" safe; inside a value, write \" for a double quote and \\ for a
-# backslash. A field ending in _zh is shown in Chinese instead of the
-# field before it; without one, the Chinese version shows the English text.
+# backslash. A field ending in _zh is shown in Chinese, and one ending in
+# _nl in Dutch, instead of the field before it; without one, that version
+# shows the English text.
 #
 #   year      shown in the date column
 #   title     name of the award
@@ -17,6 +18,7 @@
   title_zh: "新研究者旅行奖"
   org: "Institute of Mathematical Statistics"
   org_zh: "国际数理统计学会（IMS）"
+  org_nl: "Institute of Mathematical Statistics (IMS)"
   url: "https://imstat.org/2026/04/29/recipients-of-the-2026-ims-new-researcher-travel-awards-announced/"
   icon: "plane"
   featured: true
@@ -24,8 +26,10 @@
 - year: "2026"
   title: "Outstanding Doctoral Dissertation Award"
   title_zh: "优秀博士学位论文"
+  title_nl: "Prijs voor uitmuntend doctoraatsproefschrift"
   org: "Peking University"
   org_zh: "北京大学"
+  org_nl: "Universiteit van Peking"
   icon: "star"
 
 - year: "2025"
@@ -33,27 +37,35 @@
   title_zh: "Hannan 研究生旅行奖"
   org: "Institute of Mathematical Statistics"
   org_zh: "国际数理统计学会（IMS）"
+  org_nl: "Institute of Mathematical Statistics (IMS)"
   url: "https://imstat.org/2025/05/15/ims-travel-awards-2025-meet-the-winners/"
   icon: "plane"
 
 - year: "2020 & 2025"
   year_zh: "2020、2025"
+  year_nl: "2020 en 2025"
   title: "National Scholarship"
   title_zh: "国家奖学金"
+  title_nl: "Nationale studiebeurs"
   org: "Ministry of Education of the People’s Republic of China"
   org_zh: "中华人民共和国教育部"
+  org_nl: "Ministerie van Onderwijs van de Volksrepubliek China"
   icon: "trophy"
 
 - year: "2025"
   title: "Ph.D. Student Presidential Scholarship"
   title_zh: "博士研究生校长奖学金"
+  title_nl: "Rectorsbeurs voor doctoraatsstudenten"
   org: "Peking University"
   org_zh: "北京大学"
+  org_nl: "Universiteit van Peking"
   icon: "medal"
 
 - year: "2025"
   title: "Excellence in Teaching Assistantship"
   title_zh: "优秀助教"
+  title_nl: "Prijs voor uitmuntende onderwijsassistent"
   org: "Undergraduate and Postgraduate (UG&PG) Programs Office, Guanghua School of Management, Peking University"
   org_zh: "北京大学光华管理学院本科研究生项目办公室"
+  org_nl: "Dienst bachelor- en masteropleidingen, Guanghua School of Management, Universiteit van Peking"
   icon: "star"

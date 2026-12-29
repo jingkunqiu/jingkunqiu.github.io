@@ -2,14 +2,15 @@
 #
 # Keep the double quotes around every value: they make punctuation such as
 # ":" safe; inside a value, write \" for a double quote and \\ for a
-# backslash. A field ending in _zh is shown in Chinese instead of the
-# field before it; titles and author names stay in English.
+# backslash. A field ending in _zh is shown in Chinese, and one ending in
+# _nl in Dutch, instead of the field before it; titles and author names stay
+# in English.
 #
 #   date      shown in the date column, written YYYY-MM-DD: "2026-06-23"
-#             appears as Jun 23, 2026 in English and as
-#             2026年6月23日 in Chinese. For a journal article, the
-#             day it first appeared online or, until then, the day it was
-#             accepted; for a preprint, the day of its latest arXiv version.
+#             appears in the form of each language, such as Jun 23, 2026
+#             in English. For a journal article, the day it first appeared
+#             online or, until then, the day it was accepted; for a preprint,
+#             the day of its latest arXiv version.
 #   type      journal or preprint (the filter tab it goes under)
 #   title     title of the paper; it links to "url"
 #   authors   in order; your own name is set in bold
@@ -36,6 +37,7 @@
   venue: "Bernoulli"
   details: "accepted"
   details_zh: "已接收"
+  details_nl: "aanvaard"
   url: "https://www.e-publications.org/ims/submission/BEJ/user/submissionFile/72933?confirm=64346242"
   long_version: "/assets/files/qiu-chen-shao-multivariate-mdt-long-version.pdf"
   featured: true
@@ -47,6 +49,7 @@
   venue: "Journal of the American Statistical Association"
   details: "published online"
   details_zh: "在线发表"
+  details_nl: "online verschenen"
   url: "https://doi.org/10.1080/01621459.2026.2692074"
 
 - date: "2026-05-07"

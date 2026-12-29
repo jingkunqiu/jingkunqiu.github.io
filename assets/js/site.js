@@ -1,7 +1,7 @@
 /* Small enhancements. The site reads and navigates fine without this file,
    except that e-mail addresses, the links to the PDFs of posters and long
    versions of papers, and the theme button stay hidden, and that the
-   language button has no menu but switches to the other language (the
+   language button has no menu but switches to the next language (the
    layout's inline script does that, and applies choices made earlier): if
    it does not run, that script drops the "js" class and the page falls back
    to its no-JavaScript layout. */
@@ -11,8 +11,8 @@
   var root = document.documentElement;
   var main = document.getElementById("main");
   /* A page holds its parts once in each language and shows one of them (see
-     the layout), so everything here is set up for both: the parts of the
-     other language are ready when a visitor switches to it. */
+     the layout), so everything here is set up for each: the parts of another
+     language are ready when a visitor switches to it. */
   var each = function (selector, work) {
     Array.prototype.forEach.call(document.querySelectorAll(selector), work);
   };
@@ -166,7 +166,7 @@
       /* Change the page only once this click is over, so that no browser
          can hand the click on to the new link. */
       setTimeout(function () {
-        /* The same button in the other language has done its work, too. */
+        /* The same button in the other languages has done its work, too. */
         each(button.hasAttribute("aria-controls") ? "[data-email-show][aria-controls]" : "[data-email-show]:not([aria-controls])", function (twin) {
           var first = showEmail(twin);
           /* The button is gone: keep the keyboard on the address. */
@@ -273,7 +273,7 @@
   };
 
   /* Language. Until a visitor chooses, the button shows 文A and the site
-     follows their browser. The menu offers 文A, Chinese and English; a choice
+     follows their browser. The menu offers 文A and the languages; a choice
      there is stored (localStorage "lang"; 文A removes it) and shows the page
      in that language at once, with its icon on the button. The layout's
      inline script does the showing (showLang), as when a page opens. */
@@ -287,7 +287,7 @@
         item.toggle.title = item.toggle.getAttribute(label);
       });
       if (root.getAttribute("data-lang") === before) return;
-      /* The other language appears at once, without the entrance of a page
+      /* The new language appears at once, without the entrance of a page
          that opens, and without the room that the filter tabs held. */
       root.classList.remove("intro");
       each(".stag", function (part) {
@@ -313,7 +313,7 @@
           else localStorage.setItem("lang", choice);
         } catch (e) {}
         /* After a choice from the keyboard or with a screen reader, the focus
-           goes to the button that shows now, which can be the other
+           goes to the button that shows now, which can be another
            language's. After the mouse it does not, so that the space bar
            scrolls the page. */
         var pointed = byPointer(event);
@@ -488,7 +488,7 @@
       count.hidden = true;
     });
 
-    /* Both languages at once, so that a tab stays chosen when a visitor
+    /* All languages at once, so that a tab stays chosen when a visitor
        switches between them. */
     var useFilter = function (filter) {
       buttons.forEach(function (other) {

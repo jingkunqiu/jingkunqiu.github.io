@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 {%- comment %}
-  Every page is in English and in Chinese at one address. It holds each of
-  its parts (the top bar, the name, the content, the footer) once in either
-  language, marked data-only="en" or "zh"; the first script below picks the
-  language, and the stylesheet shows the parts in it. What a page can say
-  only once, here in its head, is in English, but the description is in both.
+  Every page is in English, Chinese and Dutch at one address: the languages of
+  _data/i18n.yml. It holds each of its parts (the top bar, the name, the
+  content, the footer) once in each language, marked data-only="en", "zh" or
+  "nl"; the first script below picks the language, and the stylesheet shows
+  the parts in it. What a page can say only once, here in its head, is in
+  English, but the description is in English and Chinese.
 {% endcomment %}
 {%- assign en = site.data.i18n.en %}
-{%- assign zh = site.data.i18n.zh %}
 {%- if page.ref == "about" %}
   {%- assign title_en = site.title %}
-  {%- assign title_zh = site.title_zh %}
 {%- else %}
   {%- capture title_en %}{{ page.title }} / {{ site.title }}{% endcapture %}
-  {%- capture title_zh %}{{ page.title_zh | default: page.title }} / {{ site.title_zh }}{% endcapture %}
 {%- endif %}
 {%- if page.description %}
   {%- capture description %}{{ page.description | strip }} {{ page.description_zh | strip }}{% endcapture %}
@@ -24,7 +22,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-en="{{ title_en | escape }}" data-zh="{{ title_zh | escape }}">{{ title_en | escape }}</title>
+  <title
+    {%- for language in site.data.i18n %}
+    {%- assign lang = language[0] %} data-{{ lang }}="{% unless page.ref == "about" %}{% include tr.html item=page key="title" en=false %} / {% endunless %}{% include tr.html item=site key="title" en=false %}"
+    {%- endfor %}>{{ title_en | escape }}</title>
   <script>
     (function (d) {
       d.classList.add("js");
@@ -34,23 +35,29 @@
          languages that the site has, or else English. The stylesheet shows
          the parts of the page in it. The title goes with it, and, once the
          page is here (see its end), the photo's description and the ids of
-         the sections, so that a link such as "/#email" works in both. */
+         the sections, so that a link such as "/#email" works in each.
+         Below, each language's tag for the page as a whole: "zh-CN", not
+         "zh-Hans" as on the parts of the page. Where a part's tag is the same
+         as the page's, Firefox does not notice that the page's has changed,
+         and a screen reader goes on reading in the voice of the language
+         before. */
+      var tags = {
+        {%- for language in site.data.i18n -%}
+        {{ language[0] | jsonify }}: {{ language[1].og_locale | replace: "_", "-" | jsonify }}{% unless forloop.last %}, {% endunless %}
+        {%- endfor -%}
+      };
       window.showLang = function (chosen) {
-        var lang = chosen === "en" || chosen === "zh" ? chosen : "";
+        var lang = tags.hasOwnProperty(chosen) ? chosen : "";
         if (lang) d.setAttribute("data-lang-chosen", lang);
         else d.removeAttribute("data-lang-chosen");
         var asks = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
         for (var i = 0; !lang && i < asks.length; i++) {
           var asked = String(asks[i]).slice(0, 2).toLowerCase();
-          if (asked === "en" || asked === "zh") lang = asked;
+          if (tags.hasOwnProperty(asked)) lang = asked;
         }
         lang = lang || "en";
         d.setAttribute("data-lang", lang);
-        /* "zh-CN" and "en-US", not "zh-Hans" and "en" as on the parts of the
-           page: where a part's tag is the same as the page's, Firefox does
-           not notice that the page's has changed, and a screen reader goes
-           on reading in the voice of the other language. */
-        d.lang = lang === "zh" ? {{ zh.og_locale | replace: "_", "-" | jsonify }} : {{ en.og_locale | replace: "_", "-" | jsonify }};
+        d.lang = tags[lang];
         document.title = document.querySelector("title").getAttribute("data-" + lang);
         var photo = document.querySelector("img[data-alt-" + lang + "]");
         if (photo) photo.alt = photo.getAttribute("data-alt-" + lang);
@@ -66,14 +73,15 @@
       } catch (e) {}
       showLang(chosenLang);
       /* The language button gets its menu from site.js. Until that has run,
-         and if it never does, a click switches to the other language. */
+         and if it never does, a click switches to the next language. */
       addEventListener("click", function (event) {
         if (d.hasAttribute("data-site-js") || !event.target.closest(".lang")) return;
-        var other = d.getAttribute("data-lang") === "zh" ? "en" : "zh";
+        var all = Object.keys(tags);
+        var next = all[(all.indexOf(d.getAttribute("data-lang")) + 1) % all.length];
         try {
-          localStorage.setItem("lang", other);
+          localStorage.setItem("lang", next);
         } catch (e) {}
-        showLang(other);
+        showLang(next);
       });
 
       /* The first page that a visit shows plays the opening animation. */
@@ -101,7 +109,9 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.title | escape }}">
   <meta property="og:locale" content="{{ en.og_locale }}">
-  <meta property="og:locale:alternate" content="{{ zh.og_locale }}">
+  {%- for language in site.data.i18n %}{% unless language[0] == "en" %}
+  <meta property="og:locale:alternate" content="{{ language[1].og_locale }}">
+  {%- endunless %}{% endfor %}
   <meta property="og:title" content="{{ title_en | escape }}">
   <meta property="og:description" content="{{ description | strip | escape }}">
   {%- unless page.ref == "notfound" %}
@@ -167,14 +177,14 @@
     <div class="below">
       {%- for language in site.data.i18n %}
       {%- assign lang = language[0] %}
-      {%- if lang == "zh" %}{% assign site_name = site.title_zh %}{% assign site_tagline = site.tagline_zh %}{% else %}{% assign site_name = site.title %}{% assign site_tagline = site.tagline %}{% endif %}
+      {%- capture site_name %}{% include tr.html item=site key="title" en=false %}{% endcapture %}
       <header class="rail" lang="{{ language[1].html_lang }}" data-only="{{ lang }}">
         {%- if page.ref == "about" %}
-        <h1 class="wm" style="--n:{{ site_name.size }}"><span class="wm-name">{{ site_name | escape }}</span><span class="wm-caret" aria-hidden="true"></span></h1>
+        <h1 class="wm" style="--n:{{ site_name.size }}"><span class="wm-name">{{ site_name }}</span><span class="wm-caret" aria-hidden="true"></span></h1>
         {%- else %}
-        <p class="wm" style="--n:{{ site_name.size }}"><a href="{% include page-url.html ref='about' %}"><span class="wm-name">{{ site_name | escape }}</span><span class="wm-caret" aria-hidden="true"></span></a></p>
+        <p class="wm" style="--n:{{ site_name.size }}"><a href="{% include page-url.html ref='about' %}"><span class="wm-name">{{ site_name }}</span><span class="wm-caret" aria-hidden="true"></span></a></p>
         {%- endif %}
-        <p class="rail-sub stag" style="--i:0">{{ site_tagline | escape }}</p>
+        <p class="rail-sub stag" style="--i:0">{% include tr.html item=site key="tagline" %}</p>
       </header>
       {%- endfor %}
       {%- comment %} A page without "ref" is a Markdown file in one language: its own ("lang"), or else English. {% endcomment %}
@@ -182,7 +192,10 @@
         {{ content }}
         {%- if page.photo %}
         <figure class="shot stag" style="--i:12">
-          <img src="{{ page.photo.src | relative_url }}" width="{{ page.photo.width }}" height="{{ page.photo.height }}" alt="{{ page.photo.alt | escape }}" data-alt-en="{{ page.photo.alt | escape }}" data-alt-zh="{{ page.photo.alt_zh | default: page.photo.alt | escape }}" loading="lazy" decoding="async">
+          <img src="{{ page.photo.src | relative_url }}" width="{{ page.photo.width }}" height="{{ page.photo.height }}" alt="{{ page.photo.alt | escape }}"
+            {%- for language in site.data.i18n %}
+            {%- assign lang = language[0] %} data-alt-{{ lang }}="{% include tr.html item=page.photo key="alt" en=false %}"
+            {%- endfor %} loading="lazy" decoding="async">
           {%- if page.photo.caption %}
           <figcaption>
             {%- for language in site.data.i18n %}

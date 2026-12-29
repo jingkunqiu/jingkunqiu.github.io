@@ -226,13 +226,14 @@ h2 {
   display: none !important;
 }
 
-/* A page holds its parts in both languages (data-only) and shows the ones in
+/* A page holds its parts in every language (data-only) and shows the ones in
    the language that the layout's script picked (data-lang). Without
-   JavaScript the frame is in English and the content in both languages, one
+   JavaScript the frame is in English and the content in every language, one
    below the other. */
-:root[data-lang="en"] [data-only="zh"],
-:root[data-lang="zh"] [data-only="en"],
-:root:not([data-lang]) :not(main):not(figcaption) > [data-only="zh"],
+:root[data-lang="en"] [data-only]:not([data-only="en"]),
+:root[data-lang="zh"] [data-only]:not([data-only="zh"]),
+:root[data-lang="nl"] [data-only]:not([data-only="nl"]),
+:root:not([data-lang]) :not(main):not(figcaption) > [data-only]:not([data-only="en"]),
 :root[data-lang] .lang-link {
   display: none;
 }
@@ -468,13 +469,13 @@ h2 {
   display: block;
 }
 
-/* The menu hangs from its button with the two other settings, so a choice
-   moves its icon up to the button and the one it replaces down here. The
-   three make one column: each overlaps the one above by the 1px of its
-   outline, so that two neighbours share one line. The background keeps
-   that line from being drawn twice. (Not with .btn + .btn: the setting in
-   use is hidden here, but still counts.) The one under the pointer or in
-   focus is drawn in front of the others. */
+/* The menu hangs from its button with the other settings, so a choice moves
+   its icon up to the button and the one it replaces down here. They make one
+   column: each overlaps the one above by the 1px of its outline, so that two
+   neighbours share one line. The background keeps that line from being drawn
+   twice. (Not with .btn + .btn: the setting in use is hidden here, but still
+   counts.) The one under the pointer or in focus is drawn in front of the
+   others. */
 .pick-menu {
   position: absolute;
   top: 100%;
@@ -503,6 +504,7 @@ h2 {
 :root:not([data-lang-chosen]) [data-lang-set="auto"],
 :root[data-lang-chosen="zh"] [data-lang-set="zh"],
 :root[data-lang-chosen="en"] [data-lang-set="en"],
+:root[data-lang-chosen="nl"] [data-lang-set="nl"],
 :root:not([data-theme]) [data-theme-set="system"],
 :root[data-theme="light"] [data-theme-set="light"],
 :root[data-theme="dark"] [data-theme-set="dark"] {
@@ -1012,8 +1014,8 @@ html:not(.js) .nav-panel .k,
   border-top: 1px solid var(--line-soft);
 }
 
-/* overflow-anchor: the two languages share the photo, and a browser that held
-   on to it when the language changes would scroll the page. */
+/* overflow-anchor: the languages share the photo, and a browser that held on
+   to it when the language changes would scroll the page. */
 .shot {
   margin-top: 72px;
   border: 1px solid var(--line-soft);
@@ -1762,11 +1764,18 @@ main[lang] pre {
   .nav-burger {
     --reach: -5px -4px;
   }
+
+  /* "sept. 2021 – juni 2026", longer than in the other languages. */
+  .row-when:lang(nl) {
+    white-space: normal;
+    text-wrap: balance;
+  }
 }
 
 /* Narrower still, as when a phone's browser enlarges the page to 150% or
-   more: the buttons of the top bar move under its first row, the name and the
-   dates may wrap, and the footer has one column, so that nothing is cut off. */
+   more: the buttons of the top bar move under its first row, the name, the
+   dates and the labels may wrap, and the footer has one column, so that
+   nothing is cut off. */
 @media (max-width: 17.4375em) { /* 279px */
   :root {
     --gutter: 1rem;
@@ -1793,8 +1802,13 @@ main[lang] pre {
   .rail .wm,
   .wm-name,
   .row-when,
-  .tabs > * {
+  .tabs > *,
+  .email-show:lang(nl) {
     white-space: normal;
+  }
+
+  .tabs button {
+    --reach: -3px 0;
   }
 
   /* The name is there at once: typed out letter by letter, it would wrap all

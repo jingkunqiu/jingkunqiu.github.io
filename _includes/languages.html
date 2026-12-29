@@ -1,0 +1,17 @@
+{%- comment -%}
+  Prints the content of a page, _includes/pages/<page>.html, once in each
+  language of _data/i18n.yml; "lang" says which one to the includes. The
+  stylesheet shows the one in use (data-only; see the layout). Without
+  JavaScript only the English footer shows, so the note about a translation,
+  which stands in the footer of its language, follows the content here.
+  Usage: {% include languages.html page="awards" %}
+{%- endcomment -%}
+{%- for language in site.data.i18n %}
+{%- assign lang = language[0] %}
+<div id="{{ lang }}" lang="{{ language[1].html_lang }}" data-only="{{ lang }}">
+{% include pages/{{ include.page }}.html %}
+{%- if language[1].translation_note %}
+<noscript><p class="fn-note">{{ language[1].translation_note }}</p></noscript>
+{%- endif %}
+</div>
+{%- endfor %}

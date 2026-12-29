@@ -4,8 +4,9 @@
 # ":" safe. The intro text and the experience title and text may contain
 # Markdown links, written [text](https://...); other values are shown exactly
 # as typed. Inside a value, write \" for a double quote and \\ for a backslash.
-# A field ending in _zh is shown in Chinese instead of the field
-# before it; without one, the Chinese version shows the English text.
+# A field ending in _zh is shown in Chinese, and one ending in _nl in Dutch,
+# instead of the field before it; without one, that version shows the English
+# text.
 # "icon" is the name of a pixel icon from _dev/icons.txt.
 
 intro:
@@ -15,50 +16,68 @@ intro:
   chips_zh:
     - "博士后"
     - "鲁汶大学"
+  chips_nl:
+    - "Postdoc"
+    - "KU Leuven"
   title: "Hi! My name is Jingkun Qiu."
   title_zh: "你好！我是丘竞昆。"
+  title_nl: "Hallo! Ik ben Jingkun Qiu."
   text: "I am a Postdoc at [KU Leuven](https://www.kuleuven.be/wieiswie/en/person/00187394) under the supervision of Professor [Ingrid Van Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)."
   text_zh: "目前在[鲁汶大学](https://www.kuleuven.be/wieiswie/en/person/00187394)从事博士后研究，合作导师为 [Ingrid&nbsp;Van&nbsp;Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)&nbsp;教授。"
+  text_nl: "Ik ben postdoc aan de [KU Leuven](https://www.kuleuven.be/wieiswie/nl/person/00187394), onder supervisie van professor [Ingrid Van Keilegom](https://www.kuleuven.be/wieiswie/nl/person/00062045)."
 
 # Newest first. Leave out "end" for a position you still hold.
 experience:
   - start: "Aug 2026"
     start_zh: "2026.08"
+    start_nl: "aug. 2026"
     icon: "building"
     title: "Postdoc at [KU Leuven](https://www.kuleuven.be/wieiswie/en/person/00187394)"
     title_zh: "[鲁汶大学](https://www.kuleuven.be/wieiswie/en/person/00187394)博士后"
+    title_nl: "Postdoc aan de [KU Leuven](https://www.kuleuven.be/wieiswie/nl/person/00187394)"
     text: "Under the supervision of Professor [Ingrid Van Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)"
     text_zh: "合作导师：[Ingrid&nbsp;Van&nbsp;Keilegom](https://www.kuleuven.be/wieiswie/en/person/00062045)&nbsp;教授"
+    text_nl: "Onder supervisie van professor [Ingrid Van Keilegom](https://www.kuleuven.be/wieiswie/nl/person/00062045)"
 
   - start: "Sep 2021"
     start_zh: "2021.09"
+    start_nl: "sept. 2021"
     end: "Jun 2026"
     end_zh: "2026.06"
+    end_nl: "juni 2026"
     icon: "cap"
     title: "Ph.D. in Statistics at [Peking University](https://www.gsm.pku.edu.cn/statistic/)"
     title_zh: "[北京大学](https://www.gsm.pku.edu.cn/statistic/)统计学博士"
+    title_nl: "Doctor in de statistiek, [Universiteit van Peking](https://www.gsm.pku.edu.cn/statistic/)"
     text: "Under the supervision of Professor [Song Xi Chen](https://www.songxichen.com)"
     text_zh: "导师：[陈松蹊](https://www.songxichen.com)教授"
+    text_nl: "Promotor: professor [Song Xi Chen](https://www.songxichen.com)"
 
   - start: "Sep 2017"
     start_zh: "2017.09"
+    start_nl: "sept. 2017"
     end: "Jun 2021"
     end_zh: "2021.06"
+    end_nl: "juni 2021"
     icon: "book"
     title: "B.Sc. in Statistics at [Xiamen University](https://stats.xmu.edu.cn/)"
     title_zh: "[厦门大学](https://stats.xmu.edu.cn/)统计学学士"
+    title_nl: "Bachelor in de statistiek, [Universiteit van Xiamen](https://stats.xmu.edu.cn/)"
 
 interests:
   - title: "Limit theorems"
     title_zh: "极限理论"
+    title_nl: "Limietstellingen"
     icon: "infinity"
 
   - title: "High dimensional statistical inference"
     title_zh: "高维统计推断"
+    title_nl: "Hoogdimensionale statistische inferentie"
     icon: "tesseract"
 
   - title: "Statistical theory for climate change studies"
     title_zh: "气候变化研究中的统计理论"
+    title_nl: "Statistische theorie voor onderzoek naar klimaatverandering"
     icon: "thermo"
 
 # Shown only after a visitor clicks "Show e-mail"; the pages never contain
@@ -67,11 +86,14 @@ emails:
   - address: "jingkun.qiu@kuleuven.be"
     note: "Primary"
     note_zh: "主要"
+    note_nl: "Hoofdadres"
 
   - address: "jkqiu@stu.pku.edu.cn"
     note: "Valid until Mar 2027"
     note_zh: "有效期至2027年3月"
+    note_nl: "Geldig tot maart 2027"
 
   - address: "jkqiu@stu.xmu.edu.cn"
     note: "Permanent"
     note_zh: "长期有效"
+    note_nl: "Permanent"

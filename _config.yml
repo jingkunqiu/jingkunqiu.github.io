@@ -1,11 +1,14 @@
 # Site-wide settings. Page content lives in _data/ (see README.md).
-# A field ending in _zh is the Chinese version of the field before it.
+# A field ending in _zh is the Chinese version of the field before it, and one
+# ending in _nl the Dutch version (the name is the same as in English).
 
 title: "Jingkun Qiu"
 title_zh: "丘竞昆"
 tagline: "Postdoc at KU Leuven."
 tagline_zh: "鲁汶大学博士后。"
-# For search engines and link previews, which see the two one after the other.
+tagline_nl: "Postdoc aan de KU Leuven."
+# For search engines and link previews, which see the two one after the other
+# (and no Dutch).
 description: >-
   Jingkun Qiu is a Postdoc at KU Leuven. Research interests: limit theorems,
   high dimensional statistical inference, and statistical theory for climate

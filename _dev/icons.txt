@@ -8,9 +8,10 @@
 #   python3 _dev/build_icons.py
 #
 # Every row of an icon must have the same width. Most icons are 16 x 16, those
-# in the top bar 13 x 12. Only lang-zh is drawn in cells half that size,
-# 26 x 24, with strokes of two cells: so both its characters are 12 cells
-# wide and 16 high, and look alike.
+# in the top bar 13 x 12. Only lang-zh and lang-nl are drawn in cells half
+# that size, 26 x 24, with strokes of two cells: so both characters of the one
+# are 12 cells wide and 16 high, and look alike, and the N of the other has a
+# thin slant.
 
 == hi
 ................
@@ -431,6 +432,32 @@
 ............#
 .........###.
 .............
+
+== lang-nl
+..........................
+..........................
+..........................
+..........................
+..........................
+##....##................##
+##....##................##
+###...##................##
+###...##................##
+####..##...####.....######
+####..##...####.....######
+##.##.##.##....##.##....##
+##.##.##.##....##.##....##
+##..####.########.##....##
+##..####.########.##....##
+##...###.##.......##....##
+##...###.##.......##....##
+##....##...######...######
+##....##...######...######
+..........................
+..........................
+..........................
+..........................
+..........................
 
 == arrow-ne
 ..#####
